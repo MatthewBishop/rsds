@@ -27,8 +27,8 @@ class ModelSaverThread extends Thread {
                                         .append("Saving all models - ")
                                         .append(completed).append("&")
                                         .toString(), completed);
-                        byte[] buffer = GUI.cache.getFileSystems()[7]
-                                .getFile(i_0_, 0);
+
+                        byte[] buffer = GUI.cache.data(7, i_0_, 0);
                         FileUtils.write(new StringBuilder().append(mainPath)
                                 .append("/").append(i_0_).append(".dat")
                                 .toString(), buffer);

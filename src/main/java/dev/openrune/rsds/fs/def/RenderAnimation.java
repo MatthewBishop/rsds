@@ -3,7 +3,7 @@
  */
 package dev.openrune.rsds.fs.def;
 
-import dev.openrune.rsds.fs.Cache;
+import com.displee.cache.CacheLibrary;
 import dev.openrune.rsds.io.Buffer;
 
 import java.util.HashMap;
@@ -13,12 +13,12 @@ public class RenderAnimation {
     @SuppressWarnings("rawtypes")
     public static HashMap caches = new HashMap();
 
-    public static RenderAnimation get(Cache cache, int i) {
+    public static RenderAnimation get(CacheLibrary cache, int i) {
         return get(cache, i, true);
     }
 
     @SuppressWarnings("unchecked")
-    public static RenderAnimation get(Cache cache, int id, boolean bool) {
+    public static RenderAnimation get(CacheLibrary cache, int id, boolean bool) {
         if (caches.containsKey(Integer.valueOf(id))) {
             return (RenderAnimation) caches.get(Integer.valueOf(id));
         }
@@ -70,11 +70,11 @@ public class RenderAnimation {
     public int anInt_407;
     public int anInt_408;
 
-    public RenderAnimation(Cache cache, int file) {
+    public RenderAnimation(CacheLibrary cache, int file) {
         this(cache, file, true);
     }
 
-    public RenderAnimation(Cache cache, int file,
+    public RenderAnimation(CacheLibrary cache, int file,
                            boolean loadingRequired) {
         anInt_369 = -1;
         anInt_407 = 0;
@@ -272,9 +272,9 @@ public class RenderAnimation {
         anInt_382 = 0;
     }
 
-    private void load(Cache cache) {
+    private void load(CacheLibrary cache) {
         byte[] data;
-        if ((data = cache.getFileSystems()[2].getFile(32, file)) == null) {
+        if ((data = cache.data(2, 32, file)) == null) {
             System.out.println(new StringBuilder()
                     .append("FAILED LOADING RENDERANIM ").append(file)
                     .toString());

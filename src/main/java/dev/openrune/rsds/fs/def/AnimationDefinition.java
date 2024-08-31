@@ -2,7 +2,7 @@ package dev.openrune.rsds.fs.def;
 
 import java.util.HashMap;
 
-import dev.openrune.rsds.fs.Cache;
+import com.displee.cache.CacheLibrary;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 
@@ -22,12 +22,12 @@ public class AnimationDefinition {
         return i >>> 7;
     }
 
-    public static AnimationDefinition getDefinition(Cache cache, int id) {
+    public static AnimationDefinition getDefinition(CacheLibrary cache, int id) {
         return getDefinition(cache, id, true);
     }
 
     @SuppressWarnings("unchecked")
-    public static AnimationDefinition getDefinition(Cache cache,
+    public static AnimationDefinition getDefinition(CacheLibrary cache,
                                                     int key, boolean bool) {
         if (caches.containsKey(Integer.valueOf(key))) {
             return (AnimationDefinition) caches.get(Integer.valueOf(key));
@@ -60,11 +60,11 @@ public class AnimationDefinition {
     public int loopDelay;
     public int frameCount;
 
-    public AnimationDefinition(Cache cache, int file) {
+    public AnimationDefinition(CacheLibrary cache, int file) {
         this(cache, file, true);
     }
 
-    public AnimationDefinition(Cache cache, int file,
+    public AnimationDefinition(CacheLibrary cache, int file,
                                boolean loadingRequired) {
         aBoolean_465 = false;
         this.file = file;
@@ -317,9 +317,9 @@ public class AnimationDefinition {
         rightHandEquip = -1;
     }
 
-    private void loadAnimationDefinitions(Cache cache) {
+    private void loadAnimationDefinitions(CacheLibrary cache) {
         byte[] buffer;
-        if ((buffer = cache.getFileSystems()[20].getFile(getParentFile(file),
+        if ((buffer = cache.data(20, getParentFile(file),
                 getChildFile(file))) == null) {
             System.out.println(new StringBuilder()
                     .append("FAILED LOADING ANIMDEF ").append(file).toString());

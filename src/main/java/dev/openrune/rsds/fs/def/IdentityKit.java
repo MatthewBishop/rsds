@@ -2,7 +2,7 @@ package dev.openrune.rsds.fs.def;
 
 import java.util.HashMap;
 
-import dev.openrune.rsds.fs.Cache;
+import com.displee.cache.CacheLibrary;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.client.Model;
@@ -14,7 +14,7 @@ public class IdentityKit {
     public static HashMap caches = new HashMap();
 
     @SuppressWarnings("unchecked")
-    public static IdentityKit get(Cache cache, int id, boolean bool) {
+    public static IdentityKit get(CacheLibrary cache, int id, boolean bool) {
         if (caches.containsKey(Integer.valueOf(id))) {
             return (IdentityKit) caches.get(Integer.valueOf(id));
         }
@@ -23,7 +23,7 @@ public class IdentityKit {
         return class_i;
     }
 
-    public static IdentityKit get(Cache cache, int file) {
+    public static IdentityKit get(CacheLibrary cache, int file) {
         return get(cache, file, true);
     }
 
@@ -38,11 +38,11 @@ public class IdentityKit {
     public int file;
     public int bodyPartId;
 
-    public IdentityKit(Cache cache, int file) {
+    public IdentityKit(CacheLibrary cache, int file) {
         this(cache, file, true);
     }
 
-    public IdentityKit(Cache cache, int file, boolean loadingRequired) {
+    public IdentityKit(CacheLibrary cache, int file, boolean loadingRequired) {
         this.file = file;
         method3();
         if (loadingRequired) {
@@ -184,9 +184,9 @@ public class IdentityKit {
         headModelIds = new int[]{-1, -1, -1, -1, -1};
     }
 
-    private void load(Cache cache) {
+    private void load(CacheLibrary cache) {
         byte[] data;
-        if ((data = cache.getFileSystems()[2].getFile(3, file)) == null) {
+        if ((data = cache.data(2, 3, file)) == null) {
             System.out.println(new StringBuilder()
                     .append("FAILED LOADING IDKDEF ").append(file).toString());
         } else {

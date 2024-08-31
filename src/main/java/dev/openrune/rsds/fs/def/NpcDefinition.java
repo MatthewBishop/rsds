@@ -2,7 +2,7 @@ package dev.openrune.rsds.fs.def;
 
 import java.util.HashMap;
 
-import dev.openrune.rsds.fs.Cache;
+import com.displee.cache.CacheLibrary;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.client.Model;
@@ -28,7 +28,7 @@ public class NpcDefinition {
     }
 
     @SuppressWarnings("unchecked")
-    public static NpcDefinition getDefinition(Cache class_n, int id,
+    public static NpcDefinition getDefinition(CacheLibrary class_n, int id,
                                               boolean bool) {
         if (definitionMap.containsKey(Integer.valueOf(id))) {
             return (NpcDefinition) definitionMap.get(Integer.valueOf(id));
@@ -38,7 +38,7 @@ public class NpcDefinition {
         return definition;
     }
 
-    public static NpcDefinition getDefinition(Cache class_n, int i) {
+    public static NpcDefinition getDefinition(CacheLibrary class_n, int i) {
         return getDefinition(class_n, i, true);
     }
 
@@ -94,11 +94,11 @@ public class NpcDefinition {
     public short an_short_531;
     public String name;
 
-    public NpcDefinition(Cache class_n, int i) {
+    public NpcDefinition(CacheLibrary class_n, int i) {
         this(class_n, i, true);
     }
 
-    public NpcDefinition(Cache class_n, int i, boolean bool) {
+    public NpcDefinition(CacheLibrary class_n, int i, boolean bool) {
         an_int_497 = -1;
         an_int_489 = i;
         void_method65();
@@ -439,9 +439,9 @@ public class NpcDefinition {
         }
     }
 
-    private void void_method30(Cache class_n) {
+    private void void_method30(CacheLibrary class_n) {
         byte[] is;
-        if ((is = class_n.getFileSystems()[18].getFile(method178(an_int_489),
+        if ((is = class_n.data(18, method178(an_int_489),
                 method152(an_int_489))) == null) {
             System.out.println(new StringBuilder()
                     .append("FAILED LOADING NPCDEF ").append(an_int_489)

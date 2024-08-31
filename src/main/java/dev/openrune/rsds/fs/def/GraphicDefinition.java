@@ -2,7 +2,7 @@ package dev.openrune.rsds.fs.def;
 
 import java.util.HashMap;
 
-import dev.openrune.rsds.fs.Cache;
+import com.displee.cache.CacheLibrary;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.client.Model;
@@ -21,12 +21,12 @@ public class GraphicDefinition {
         return i >>> 8;
     }
 
-    public static GraphicDefinition getDefinition(Cache cache, int id) {
+    public static GraphicDefinition getDefinition(CacheLibrary cache, int id) {
         return getDefinition(cache, id, true);
     }
 
     @SuppressWarnings("unchecked")
-    public static GraphicDefinition getDefinition(Cache cache, int id,
+    public static GraphicDefinition getDefinition(CacheLibrary cache, int id,
                                                   boolean bool) {
         if (graphicDefinitions.containsKey(Integer.valueOf(id))) {
             return (GraphicDefinition) graphicDefinitions.get(Integer
@@ -52,11 +52,11 @@ public class GraphicDefinition {
     public int client_anInt411 = 128;
     public AnimationDefinition animationDefinition;
 
-    public GraphicDefinition(Cache cache, int i) {
+    public GraphicDefinition(CacheLibrary cache, int i) {
         this(cache, i, true);
     }
 
-    public GraphicDefinition(Cache cache, int file,
+    public GraphicDefinition(CacheLibrary cache, int file,
                              boolean loadingRequired) {
         this.file = file;
         setDefaultValues();
@@ -211,10 +211,9 @@ public class GraphicDefinition {
         }
     }
 
-    private void loadGraphicDefinitions(Cache cache) {
+    private void loadGraphicDefinitions(CacheLibrary cache) {
         byte[] buffer;
-        if ((buffer = cache.getFileSystems()[21].getFile(getParent(file),
-                getChild(file))) == null) {
+        if ((buffer = cache.data(21, getParent(file), getChild(file))) == null) {
             System.out.println(new StringBuilder()
                     .append("FAILED LOADING GXFDEF ").append(file).toString());
         } else {
