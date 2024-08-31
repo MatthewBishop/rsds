@@ -2,7 +2,7 @@ package dev.openrune.rsds.ui;
 
 import java.io.RandomAccessFile;
 
-import dev.openrune.rsds.fs.def.Class_n;
+import dev.openrune.rsds.fs.def.AnimFrameset;
 import dev.openrune.rsds.io.FileUtils;
 import dev.openrune.rsds.GUI;
 
@@ -38,10 +38,10 @@ class SkinSaverThread extends Thread {
                                     .append("Packing All SkinLists - ")
                                     .append(percentage).append("%").toString(),
                             percentage);
-                    Class_n class_n;
-                    (class_n = new Class_n()).method183(GUI.cache, completed,
+                    AnimFrameset class_n;
+                    (class_n = new AnimFrameset()).load(GUI.cache, completed,
                             false);
-                    byte[] vals = class_n.an_y_532.writeValues();
+                    byte[] vals = class_n.base.writeValues();
                     FileUtils.write(new StringBuilder().append(file)
                             .append("/").append(completed).append(".dat")
                             .toString(), vals);
@@ -78,8 +78,8 @@ class SkinSaverThread extends Thread {
                     GUI.skinlistFrame.updateProgressBar(new StringBuilder()
                             .append("Packing All Frames - ").append(percentage)
                             .append("%").toString(), percentage);
-                    Class_n class_n;
-                    (class_n = new Class_n()).method183(GUI.cache, completed,
+                    AnimFrameset class_n;
+                    (class_n = new AnimFrameset()).load(GUI.cache, completed,
                             true);
                     byte[] vals = new byte[class_n.buffer.offset];
                     System.arraycopy(class_n.buffer.payload, 0, vals, 0,
@@ -121,13 +121,13 @@ class SkinSaverThread extends Thread {
                     GUI.skinlistFrame.updateProgressBar(new StringBuilder()
                             .append("Packing All Files - ").append(percentage)
                             .append("%").toString(), percentage);
-                    Class_n class_n;
-                    (class_n = new Class_n()).method183(GUI.cache, completed,
+                    AnimFrameset class_n;
+                    (class_n = new AnimFrameset()).load(GUI.cache, completed,
                             true);
                     byte[] is = new byte[class_n.buffer.offset];
                     System.arraycopy(class_n.buffer.payload, 0, is, 0,
                             class_n.buffer.offset);
-                    byte[] vals = class_n.an_y_532.writeValues();
+                    byte[] vals = class_n.base.writeValues();
                     try {
                         RandomAccessFile file;
                         (file = new RandomAccessFile(new StringBuilder()

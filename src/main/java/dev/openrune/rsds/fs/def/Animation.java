@@ -21,9 +21,9 @@ public final class Animation {
 
     public static void method79(int id) {
         try {
-            Class_n class_n;
-            (class_n = new Class_n()).method183(GUI.cache, id, true);
-            byte[] is = class_n.an_y_532.writeValues();
+            AnimFrameset class_n;
+            (class_n = new AnimFrameset()).load(GUI.cache, id, true);
+            byte[] is = class_n.base.writeValues();
             byte[] is_0_ = new byte[class_n.buffer.offset];
             System.arraycopy(class_n.buffer.payload, 0, is_0_, 0,
                     class_n.buffer.offset);

@@ -20,7 +20,7 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 import dev.openrune.rsds.fs.Cache;
-import dev.openrune.rsds.fs.def.Class_n;
+import dev.openrune.rsds.fs.def.AnimFrameset;
 import dev.openrune.rsds.io.FileUtils;
 import dev.openrune.rsds.GUI;
 
@@ -87,9 +87,9 @@ public class SkinlistFrame extends JFrame {
         if (fileChooser.showOpenDialog(this) == 0) {
             File file = fileChooser.getSelectedFile();
             if (!file.exists() || file.isFile()) {
-                Class_n class_n = new Class_n();
-                class_n.method183(GUI.cache, anInt_69, false);
-                byte[] is = class_n.an_y_532.writeValues();
+                AnimFrameset class_n = new AnimFrameset();
+                class_n.load(GUI.cache, anInt_69, false);
+                byte[] is = class_n.base.writeValues();
                 FileUtils.write(file.getAbsolutePath(), is);
                 System.gc();
             }
@@ -103,12 +103,12 @@ public class SkinlistFrame extends JFrame {
         if (fileChooser.showOpenDialog(this) == 0) {
             File file = fileChooser.getSelectedFile();
             if (!file.exists() || file.isFile()) {
-                Class_n class_n = new Class_n();
-                class_n.method183(GUI.cache, anInt_69, true);
+                AnimFrameset class_n = new AnimFrameset();
+                class_n.load(GUI.cache, anInt_69, true);
                 byte[] is = new byte[class_n.buffer.offset];
                 System.arraycopy(class_n.buffer.payload, 0, is, 0,
                         class_n.buffer.offset);
-                byte[] vals = class_n.an_y_532.writeValues();
+                byte[] vals = class_n.base.writeValues();
                 try {
                     RandomAccessFile raf = new RandomAccessFile(
                             file.getAbsolutePath(), "rw");
@@ -144,8 +144,8 @@ public class SkinlistFrame extends JFrame {
         if (fileChooser.showOpenDialog(this) == 0) {
             File file = fileChooser.getSelectedFile();
             if (!file.exists() || file.isFile()) {
-                Class_n class_n = new Class_n();
-                class_n.method183(GUI.cache, anInt_69, true);
+                AnimFrameset class_n = new AnimFrameset();
+                class_n.load(GUI.cache, anInt_69, true);
                 byte[] vals = new byte[class_n.buffer.offset];
                 System.arraycopy(class_n.buffer.payload, 0, vals, 0,
                         class_n.buffer.offset);

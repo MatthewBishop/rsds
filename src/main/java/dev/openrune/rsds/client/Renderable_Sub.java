@@ -2,7 +2,7 @@ package dev.openrune.rsds.client;
 
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.fs.def.AnimationDefinition;
-import dev.openrune.rsds.fs.def.Class_n;
+import dev.openrune.rsds.fs.def.AnimFrameset;
 
 public class Renderable_Sub extends Renderable {
 
@@ -32,7 +32,7 @@ public class Renderable_Sub extends Renderable {
             frame = animationDefinition.frames[frameId];
         }
         Model model_2;
-        (model_2 = new Model(true, Class_n.frameIsNull(frame), false,
+        (model_2 = new Model(true, AnimFrameset.frameIsNull(frame), false,
                 model)).createBones();
         model_2.transform(frame);
         model_2.anIntArrayArray_173 = null;
