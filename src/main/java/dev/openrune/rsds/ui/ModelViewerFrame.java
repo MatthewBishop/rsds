@@ -45,6 +45,13 @@ public class ModelViewerFrame extends JFrame {
     public static Model getModelFromCache(int file) { // lol naming
         byte[] buffer;
         Model model;
+
+        //TODO start crash fix, if model out of bounds lets not crash
+        if(file > GUI.cache.index(7).archives().length) {
+            System.out.println(file);
+            file = 0;
+        }
+        //end crash fix. Remove after fixing the NPC decoder.
         if ((buffer = GUI.cache.data(7, file, 0))[buffer.length - 1] == -1
                 && buffer[buffer.length - 2] == -1) {
             if ((model = Model.createModel(buffer)).aBoolean_211) {
