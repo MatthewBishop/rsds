@@ -25,7 +25,8 @@ import javax.swing.LayoutStyle;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import dev.openrune.rsds.fs.Cache;
+import com.displee.cache.CacheLibrary;
+import com.displee.cache.index.archive.Archive;
 import dev.openrune.rsds.fs.def.AnimationDefinition;
 import dev.openrune.rsds.GUI;
 
@@ -687,8 +688,9 @@ public class AnimationDefinitionFrame extends JFrame {
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public void method30(Cache cache) {
-        totalAnimationCount = cache.getFileSystems()[20].getFileCount();
+    public void method30(CacheLibrary cache) {
+        Archive lastArchive = cache.index(20).last();
+        totalAnimationCount = (lastArchive.getId() * 128) + lastArchive.files().length;
         an_JLabel_322.setText(new StringBuilder().append("")
                 .append(totalAnimationCount).toString());
         final int count = totalAnimationCount;
@@ -701,8 +703,6 @@ public class AnimationDefinitionFrame extends JFrame {
             i_8_ = ++index;
         }
         an_JList_320.setModel(new AbstractListModel() {
-
-            String[] strings;
 
             public Object getElementAt(int index) {
                 return strings[index];
