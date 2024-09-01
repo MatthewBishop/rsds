@@ -19,7 +19,7 @@ import javax.swing.JOptionPane;
 import javax.swing.LayoutStyle;
 import javax.swing.UIManager;
 
-import dev.openrune.rsds.fs.Cache;
+import com.displee.cache.CacheLibrary;
 import dev.openrune.rsds.ui.AnimationDefinitionFrame;
 import dev.openrune.rsds.ui.GraphicDefinitionFrame;
 import dev.openrune.rsds.ui.IdentityKitDefinitionFrame;
@@ -36,7 +36,7 @@ public class GUI extends JFrame {
     public static int revision = 474;
     public static ModelViewerFrame modelViewerFrame;
     public static SkinlistFrame skinlistFrame;
-    public static Cache cache;
+    public static CacheLibrary cache;
     public static AnimationDefinitionFrame animationDefinitionFrame;
 
     public static void main(String[] strings) {
@@ -189,9 +189,9 @@ public class GUI extends JFrame {
         if (fileChooser.showOpenDialog(this) == 0) {
             File file = fileChooser.getSelectedFile();
             if (file.isDirectory()) {
-                cache = new Cache(file.getAbsolutePath());
+                cache = new CacheLibrary(file.getAbsolutePath(), false, null);
                 managersTypeLabel.setText(new StringBuilder().append("")
-                        .append(cache.getFileSystems().length).toString());
+                        .append(cache.indices().length).toString());
                 int i = 400;
                 int i_10_ = i;
                 while (i_10_ < 900) {
