@@ -1,6 +1,6 @@
 package dev.openrune.rsds.fs.def;
 
-import dev.openrune.rsds.fs.Cache;
+import com.displee.cache.CacheLibrary;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 
@@ -15,7 +15,7 @@ public class AnimFrameset {
 
     public AnimBase base;
 
-    public void load(Cache cache, int file, boolean bool) {
+    public void load(CacheLibrary cache, int file, boolean bool) {
         int size = cache.getFileSystems()[0].getChildCount(file);
         if (bool) {
             buffer = new Buffer(new byte[(size + 1) * 6000]);
@@ -27,7 +27,7 @@ public class AnimFrameset {
         int child = 0;
         int[] is_3_ = children;
         while (is_3_.length > child) {
-            byte[] data = cache.getFileSystems()[0].getFile(file,
+            byte[] data = cache.data(0, file,
                     children[child]);
             int nextFile = (data[0] & 0xff) << 40 | data[1] & 0xff;
             if (GUI.revision >= 605) {
@@ -35,7 +35,7 @@ public class AnimFrameset {
                 (buffer = new Buffer(data)).offset = 1;
                 nextFile = buffer.readUShort();
             }
-            byte[] is_6_ = cache.getFileSystems()[1].getFile(nextFile, 0);
+            byte[] is_6_ = cache.data(1, nextFile, 0);
             AnimBase class_y = new AnimBase(nextFile, is_6_);
             base = class_y;
             if (bool) {
