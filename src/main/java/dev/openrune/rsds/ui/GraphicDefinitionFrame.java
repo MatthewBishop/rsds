@@ -37,7 +37,8 @@ import javax.swing.LayoutStyle;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import dev.openrune.rsds.fs.Cache;
+import com.displee.cache.CacheLibrary;
+import com.displee.cache.index.archive.Archive;
 import dev.openrune.rsds.fs.def.GraphicDefinition;
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.client.AnimableObject;
@@ -803,8 +804,9 @@ public class GraphicDefinitionFrame extends JFrame {
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public void method30(Cache cache) {
-        totalGraphicCount = cache.getFileSystems()[21].getFileCount();
+    public void method30(CacheLibrary cache) {
+        Archive lastArchive = cache.index(21).last();
+        totalGraphicCount = (lastArchive.getId() * 256) + lastArchive.nextId();
         aJLabel_732.setText(new StringBuilder().append("")
                 .append(totalGraphicCount).toString());
         final int count;
