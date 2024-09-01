@@ -16,14 +16,13 @@ public class AnimFrameset {
     public AnimBase base;
 
     public void load(CacheLibrary cache, int file, boolean bool) {
-        int size = cache.getFileSystems()[0].getChildCount(file);
+        int size = cache.index(0).archive(file).files().length;
         if (bool) {
             buffer = new Buffer(new byte[(size + 1) * 6000]);
             buffer.writeShort2(size);
         }
         frames = new AnimFrame[size];
-        int[] children = cache.getFileSystems()[0].getReferenceTable()
-                .getArchiveSubs()[file].method174();
+        int[] children = cache.index(0).archive(file).fileIds();
         int child = 0;
         int[] is_3_ = children;
         while (is_3_.length > child) {
