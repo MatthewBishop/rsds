@@ -19,7 +19,7 @@ import javax.swing.LayoutStyle;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import dev.openrune.rsds.fs.Cache;
+import com.displee.cache.CacheLibrary;
 import dev.openrune.rsds.fs.def.AnimFrameset;
 import dev.openrune.rsds.io.FileUtils;
 import dev.openrune.rsds.GUI;
@@ -484,8 +484,8 @@ public class SkinlistFrame extends JFrame {
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public void method30(Cache class_n) {
-        anInt_82 = class_n.getFileSystems()[0].method139();
+    public void method30(CacheLibrary class_n) {
+        anInt_82 = class_n.index(0).archives().length;
         aJLabel_73.setText(new StringBuilder().append("").append(anInt_82)
                 .toString());
         final int i;
