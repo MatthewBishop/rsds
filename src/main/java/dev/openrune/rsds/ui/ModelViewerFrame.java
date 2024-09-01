@@ -30,7 +30,7 @@ import javax.swing.LayoutStyle;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import dev.openrune.rsds.fs.Cache;
+import com.displee.cache.CacheLibrary;
 import dev.openrune.rsds.io.FileUtils;
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.client.Model;
@@ -45,7 +45,7 @@ public class ModelViewerFrame extends JFrame {
     public static Model getModelFromCache(int file) { // lol naming
         byte[] buffer;
         Model model;
-        if ((buffer = GUI.cache.getFileSystems()[7].getFile(file, 0))[buffer.length - 1] == -1
+        if ((buffer = GUI.cache.data(7, file, 0))[buffer.length - 1] == -1
                 && buffer[buffer.length - 2] == -1) {
             if ((model = Model.createModel(buffer)).aBoolean_211) {
                 model.void_method79(4);
@@ -157,8 +157,7 @@ public class ModelViewerFrame extends JFrame {
         if (fileChooser.showOpenDialog(this) == 0) {
             File file = fileChooser.getSelectedFile();
             if (!file.exists() || file.isFile()) {
-                byte[] is = GUI.cache.getFileSystems()[7]
-                        .getFile(an_int_109, 0);
+                byte[] is = GUI.cache.data(7, an_int_109, 0);
                 FileUtils.write(file.getAbsolutePath(), is);
             }
         }
@@ -178,7 +177,7 @@ public class ModelViewerFrame extends JFrame {
             an_JLabel_96.setText(new StringBuilder().append("")
                     .append(an_int_109).toString());
             byte[] is;
-            if ((is = GUI.cache.getFileSystems()[7].getFile(an_int_109, 0)) == null) {
+            if ((is = GUI.cache.data(7, an_int_109, 0)) == null) {
                 System.out.println(new StringBuilder().append("model")
                         .append(an_int_109).append(" data is null").toString());
             }
@@ -466,8 +465,8 @@ public class ModelViewerFrame extends JFrame {
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public void void_method30(Cache class_n) {
-        an_int_93 = class_n.getFileSystems()[7].method139();
+    public void void_method30(CacheLibrary class_n) {
+        an_int_93 = class_n.index(7).archives().length;
         an_JLabel_89.setText(new StringBuilder().append("").append(an_int_93)
                 .toString());
         final int i;

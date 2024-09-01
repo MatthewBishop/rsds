@@ -37,7 +37,8 @@ import javax.swing.LayoutStyle;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import dev.openrune.rsds.fs.Cache;
+import com.displee.cache.CacheLibrary;
+import com.displee.cache.index.archive.Archive;
 import dev.openrune.rsds.fs.def.NpcDefinition;
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.client.Model;
@@ -505,8 +506,9 @@ public class NpcDefinitionFrame extends JFrame {
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public void method30(Cache cache) {
-        anInt_629 = cache.getFileSystems()[18].getFileCount();
+    public void method30(CacheLibrary cache) {
+        Archive lastArchive = cache.index(18).last();
+        anInt_629 = (lastArchive.getId() * 128) + lastArchive.files().length;
         statusLabel.setText(new StringBuilder().append("").append(anInt_629)
                 .toString());
         final int i;

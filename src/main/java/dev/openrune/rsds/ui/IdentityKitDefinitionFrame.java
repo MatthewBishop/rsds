@@ -39,7 +39,7 @@ import javax.swing.LayoutStyle;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import dev.openrune.rsds.fs.Cache;
+import com.displee.cache.CacheLibrary;
 import dev.openrune.rsds.fs.def.IdentityKit;
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.client.Model;
@@ -463,8 +463,8 @@ public class IdentityKitDefinitionFrame extends JFrame {
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public void method30(Cache cache) {
-        totalDefinitions = cache.getFileSystems()[2].getChildCount(3);
+    public void method30(CacheLibrary cache) {
+        totalDefinitions = cache.index(2).archive(3).files().length;
         aJLabel_252.setText(new StringBuilder().append("")
                 .append(totalDefinitions).toString());
         final int count;
