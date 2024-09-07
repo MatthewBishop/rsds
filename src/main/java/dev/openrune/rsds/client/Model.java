@@ -2954,13 +2954,13 @@ public final class Model extends Renderable {
             anInt_167 = 0;
             int linkIndex;
             int pointer = linkIndex = 0;
-            while (pointer < animation.stepCount) {
-                int opcode = animation.opcodeLinkTable[linkIndex];
+            while (pointer < animation.translatorCount) {
+                int opcode = animation.indexFrameIds[linkIndex];
                 method84(skins.opcodes[opcode],
                         skins.anIntArrayArray_582[opcode],
-                        animation.anIntArray_329[linkIndex],
-                        animation.anIntArray_327[linkIndex],
-                        animation.anIntArray_326[linkIndex]);
+                        animation.translator_x[linkIndex],
+                        animation.translator_y[linkIndex],
+                        animation.translator_z[linkIndex]);
                 pointer = ++linkIndex;
             }
         }

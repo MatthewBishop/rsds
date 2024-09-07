@@ -5,32 +5,27 @@ import dev.openrune.rsds.GUI;
 
 public class AnimFrame {
 
-    public static short[] tempX;
-    public static short[] tempPrevOriginIndices;
-    public static short[] aShortArray_444 = new short[500];
-    public static short[] tempY = new short[500];
-    public static short[] tempZ;
+    public static short[] tempPrevOriginIndices = new short[500];
+    private static short[] indexFrameIds = new short[500];
 
-    static {
-        tempX = new short[500];
-        tempZ = new short[500];
-        tempPrevOriginIndices = new short[500];
-    }
+    private static short[] scratchTranslatorX = new short[500];
+    private static short[] scratchTranslatorY = new short[500];
+    private static short[] scratchTranslatorZ = new short[500];
 
     public short[] aShortArray_540;
     public short[] aShortArray_546;
     public short[] aShortArray_547;
     public short[] aShortArray_549;
     public short[] aShortArray_551;
-    public boolean transformsAlpha;
+    public boolean showing;
     public int anInt_541 = -1;
 
-    public AnimBase base = null;
+    public AnimBase framemap = null;
 
     public AnimFrame(byte[] is, AnimBase class_y, int i, boolean bool,
                      Buffer buffer) {
-        transformsAlpha = false;
-        base = class_y;
+        showing = false;
+        framemap = class_y;
         Buffer buffer_2 = new Buffer(is);
         Buffer bffer_3 = new Buffer(is);
         if (GUI.revision >= 605) {
@@ -51,7 +46,7 @@ public class AnimFrame {
         int i_6_ = i_7_ = 0;
         while (i_6_ < i_2_) {
             int i_8_;
-            if ((i_8_ = base.types[i_7_]) == 0) {
+            if ((i_8_ = framemap.types[i_7_]) == 0) {
                 prevOriginIndex = i_7_;
             }
             int i_9_ = buffer_2.readUByte2();
@@ -62,63 +57,63 @@ public class AnimFrame {
                 if (i_8_ == 0) {
                     prevUsedOriginIndex = i_7_;
                 }
-                aShortArray_444[len] = (short) i_7_;
+                indexFrameIds[len] = (short) i_7_;
                 short i_10_ = 0;
                 if (i_8_ == 3 || i_8_ == 10) {
                     i_10_ = (short) 128;
                 }
                 if ((i_9_ & 0x1) != 0) {
-                    tempX[len] = (short) bffer_3.readSmarts2();
+                    scratchTranslatorX[len] = (short) bffer_3.readSmarts2();
                     if (GUI.revision >= 605) {
                         if (i_8_ == 1) {
-                            tempX[len] = (short) (tempX[len] / 4);
+                            scratchTranslatorX[len] = (short) (scratchTranslatorX[len] / 4);
                         } else if (i_8_ == 2 || i_8_ == 9) {
-                            tempX[len] = (short) (tempX[len] / 16);
+                            scratchTranslatorX[len] = (short) (scratchTranslatorX[len] / 16);
                         }
                     }
                     if (bool) {
-                        buffer.writeShort2(tempX[len]);
+                        buffer.writeShort2(scratchTranslatorX[len]);
                     }
                 } else {
-                    tempX[len] = i_10_;
+                    scratchTranslatorX[len] = i_10_;
                 }
                 if ((i_9_ & 0x2) != 0) {
-                    tempY[len] = (short) bffer_3.readSmarts2();
+                    scratchTranslatorY[len] = (short) bffer_3.readSmarts2();
                     if (GUI.revision >= 605) {
                         if (i_8_ == 1) {
-                            tempY[len] = (short) (tempY[len] / 4);
+                            scratchTranslatorY[len] = (short) (scratchTranslatorY[len] / 4);
                         } else if (i_8_ == 2 || i_8_ == 9) {
-                            tempY[len] = (short) (tempY[len] / 16);
+                            scratchTranslatorY[len] = (short) (scratchTranslatorY[len] / 16);
                         }
                     }
                     if (bool) {
-                        buffer.writeShort2(tempY[len]);
+                        buffer.writeShort2(scratchTranslatorY[len]);
                     }
                 } else {
-                    tempY[len] = i_10_;
+                    scratchTranslatorY[len] = i_10_;
                 }
                 if ((i_9_ & 0x4) != 0) {
-                    tempZ[len] = (short) bffer_3.readSmarts2();
+                    scratchTranslatorZ[len] = (short) bffer_3.readSmarts2();
                     if (GUI.revision >= 605) {
                         if (i_8_ == 1) {
-                            tempZ[len] = (short) (tempZ[len] / 4);
+                            scratchTranslatorZ[len] = (short) (scratchTranslatorZ[len] / 4);
                         } else if (i_8_ == 2 || i_8_ == 9) {
-                            tempZ[len] = (short) (tempZ[len] / 16);
+                            scratchTranslatorZ[len] = (short) (scratchTranslatorZ[len] / 16);
                         }
                     }
                     if (bool) {
-                        buffer.writeShort2(tempZ[len]);
+                        buffer.writeShort2(scratchTranslatorZ[len]);
                     }
                 } else {
-                    tempZ[len] = i_10_;
+                    scratchTranslatorZ[len] = i_10_;
                 }
                 if (i_8_ == 2 || i_8_ == 9) {
-                    tempX[len] = (short) (((tempX[len] & 0xff) << 3) + (tempX[len] >> 8 & 0x7));
-                    tempY[len] = (short) (((tempY[len] & 0xff) << 3) + (tempY[len] >> 8 & 0x7));
-                    tempZ[len] = (short) (((tempZ[len] & 0xff) << 3) + (tempZ[len] >> 8 & 0x7));
-                    tempX[len] <<= 3;
-                    tempY[len] <<= 3;
-                    tempZ[len] <<= 3;
+                    scratchTranslatorX[len] = (short) (((scratchTranslatorX[len] & 0xff) << 3) + (scratchTranslatorX[len] >> 8 & 0x7));
+                    scratchTranslatorY[len] = (short) (((scratchTranslatorY[len] & 0xff) << 3) + (scratchTranslatorY[len] >> 8 & 0x7));
+                    scratchTranslatorZ[len] = (short) (((scratchTranslatorZ[len] & 0xff) << 3) + (scratchTranslatorZ[len] >> 8 & 0x7));
+                    scratchTranslatorX[len] <<= 3;
+                    scratchTranslatorY[len] <<= 3;
+                    scratchTranslatorZ[len] <<= 3;
                 }
                 tempPrevOriginIndices[len] = (short) -1;
                 if (i_8_ == 1 || i_8_ == 2 || i_8_ == 3) {
@@ -127,7 +122,7 @@ public class AnimFrame {
                         prevUsedOriginIndex = prevOriginIndex;
                     }
                 } else if (i_8_ == 5) {
-                    transformsAlpha = true;
+                    showing = true;
                 }
                 len++;
             }

@@ -5,7 +5,7 @@ import dev.openrune.rsds.GUI;
 
 public class AnimBase {
 
-    public int[][] bones;
+    public int[][] frameMaps;
     public boolean[] shadow;
     public int[] types;
     public int[] parts;
@@ -16,7 +16,7 @@ public class AnimBase {
         id = i;
         Buffer buffer = new Buffer(data);
         transforms = buffer.readUByte2();
-        bones = new int[transforms][];
+        frameMaps = new int[transforms][];
         shadow = new boolean[transforms];
         types = new int[transforms];
         parts = new int[transforms];
@@ -49,7 +49,7 @@ public class AnimBase {
         i_0_ = 0;
         AnimBase class_y_4_ = this;
         while (class_y_4_.transforms > i_0_) {
-            bones[i_0_] = new int[buffer.readUByte2()];
+            frameMaps[i_0_] = new int[buffer.readUByte2()];
             i_0_++;
             class_y_4_ = this;
         }
@@ -58,8 +58,8 @@ public class AnimBase {
         while (class_y_5_.transforms > i_0_) {
             int i_6_ = 0;
             AnimBase class_y_7_ = this;
-            while (class_y_7_.bones[i_0_].length > i_6_) {
-                bones[i_0_][i_6_] = buffer.readUByte2();
+            while (class_y_7_.frameMaps[i_0_].length > i_6_) {
+                frameMaps[i_0_][i_6_] = buffer.readUByte2();
                 i_6_++;
                 class_y_7_ = this;
             }
@@ -79,15 +79,15 @@ public class AnimBase {
         }
         int i_9_ = i_8_ = 0;
         while (i_9_ < transforms) {
-            buffer.writeShort2(bones[i_8_].length);
+            buffer.writeShort2(frameMaps[i_8_].length);
             i_9_ = ++i_8_;
         }
         int i_10_ = i_8_ = 0;
         while (i_10_ < transforms) {
             int i_12_;
             int i_11_ = i_12_ = 0;
-            while (i_11_ < bones[i_8_].length) {
-                buffer.writeShort2(bones[i_8_][i_12_]);
+            while (i_11_ < frameMaps[i_8_].length) {
+                buffer.writeShort2(frameMaps[i_8_][i_12_]);
                 i_11_ = ++i_12_;
             }
             i_10_ = ++i_8_;

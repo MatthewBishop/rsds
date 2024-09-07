@@ -32,9 +32,9 @@ public final class Animation {
             int i_1_ = buffer.readUShort3();
             animationList[id] = new Animation[i_1_ * 3];
             int[] is_2_ = new int[500];
-            int[] is_3_ = new int[500];
-            int[] is_4_ = new int[500];
-            int[] is_5_ = new int[500];
+            int[] scratchTranslatorX = new int[500];
+            int[] scratchTranslatorY = new int[500];
+            int[] scratchTranslatorZ = new int[500];
             for (int i_6_ = 0; i_6_ < i_1_; i_6_++) {
                 int frame = buffer.readUShort3();
                 Animation animation;
@@ -53,9 +53,9 @@ public final class Animation {
                             while (i_15_ > i_10_) {
                                 if (skins.opcodes[i_16_] == 0) {
                                     is_2_[i_9_] = i_16_;
-                                    is_3_[i_9_] = 0;
-                                    is_4_[i_9_] = 0;
-                                    is_5_[i_9_] = 0;
+                                    scratchTranslatorX[i_9_] = 0;
+                                    scratchTranslatorY[i_9_] = 0;
+                                    scratchTranslatorZ[i_9_] = 0;
                                     i_9_++;
                                     break;
                                 }
@@ -68,36 +68,36 @@ public final class Animation {
                             i_17_ = 128;
                         }
                         if ((i_13_ & 0x1) != 0) {
-                            is_3_[i_9_] = (short) buffer.readShort3();
+                            scratchTranslatorX[i_9_] = (short) buffer.readShort3();
                         } else {
-                            is_3_[i_9_] = i_17_;
+                            scratchTranslatorX[i_9_] = i_17_;
                         }
                         if ((i_13_ & 0x2) != 0) {
-                            is_4_[i_9_] = buffer.readShort3();
+                            scratchTranslatorY[i_9_] = buffer.readShort3();
                         } else {
-                            is_4_[i_9_] = i_17_;
+                            scratchTranslatorY[i_9_] = i_17_;
                         }
                         if ((i_13_ & 0x4) != 0) {
-                            is_5_[i_9_] = buffer.readShort3();
+                            scratchTranslatorZ[i_9_] = buffer.readShort3();
                         } else {
-                            is_5_[i_9_] = i_17_;
+                            scratchTranslatorZ[i_9_] = i_17_;
                         }
                         i_10_ = i_12_;
                         i_9_++;
                     }
                     i_11_ = ++i_12_;
                 }
-                animation.stepCount = i_9_;
-                animation.opcodeLinkTable = new int[i_9_];
-                animation.anIntArray_329 = new int[i_9_];
-                animation.anIntArray_327 = new int[i_9_];
-                animation.anIntArray_326 = new int[i_9_];
+                animation.translatorCount = i_9_;
+                animation.indexFrameIds = new int[i_9_];
+                animation.translator_x = new int[i_9_];
+                animation.translator_y = new int[i_9_];
+                animation.translator_z = new int[i_9_];
                 int i_18_ = i_12_ = 0;
                 while (i_18_ < i_9_) {
-                    animation.opcodeLinkTable[i_12_] = is_2_[i_12_];
-                    animation.anIntArray_329[i_12_] = is_3_[i_12_];
-                    animation.anIntArray_327[i_12_] = is_4_[i_12_];
-                    animation.anIntArray_326[i_12_] = is_5_[i_12_];
+                    animation.indexFrameIds[i_12_] = is_2_[i_12_];
+                    animation.translator_x[i_12_] = scratchTranslatorX[i_12_];
+                    animation.translator_y[i_12_] = scratchTranslatorY[i_12_];
+                    animation.translator_z[i_12_] = scratchTranslatorZ[i_12_];
                     i_18_ = ++i_12_;
                 }
             }
@@ -132,12 +132,12 @@ public final class Animation {
         return animation;
     }
 
-    public int[] anIntArray_326;
-    public int[] anIntArray_327;
-    public int[] opcodeLinkTable;
-    public int[] anIntArray_329;
+    public int[] translator_z;
+    public int[] translator_y;
+    public int[] indexFrameIds;
+    public int[] translator_x;
     public Skins skins;
-    public int stepCount;
+    public int translatorCount;
     public int anInt_325;
 
     private Animation() {
