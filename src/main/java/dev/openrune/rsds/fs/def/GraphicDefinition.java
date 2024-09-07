@@ -177,36 +177,44 @@ public class GraphicDefinition {
             ambient = buffer.readUByte();
         } else if (opcode == 8) {
             contrast = buffer.readUByte();
-        } else if (opcode != 9 && opcode != 10 && opcode != 11 && opcode != 12
-                && opcode != 13) {
-            if (opcode == 14) {
-            } else if (opcode == 15) {
-                buffer.readUShort();
-            } else if (opcode == 16) {
-                buffer.readInt3();
-            } else if (opcode == 40) {
-                int i_6_ = buffer.readUByte();
-                recolorToFind = new short[i_6_];
-                recolorToReplace = new short[i_6_];
-                int i_8_;
-                int i_7_ = i_8_ = 0;
-                while (i_7_ < i_6_) {
-                    recolorToFind[i_8_] = (short) buffer.readUShort();
-                    recolorToReplace[i_8_] = (short) buffer.readUShort();
-                    i_7_ = ++i_8_;
-                }
-            } else if (opcode == 41) {
-                int i_9_ = buffer.readUByte();
-                textureToReplace = new short[i_9_];
-                textureToFind = new short[i_9_];
-                int i_10_ = 0;
-                int i_11_ = i_9_;
-                while (i_11_ > i_10_) {
-                    textureToFind[i_10_] = (short) buffer.readUShort();
-                    textureToReplace[i_10_] = (short) buffer.readUShort();
-                    i_10_++;
-                    i_11_ = i_9_;
-                }
+        } else if (opcode == 9) {
+            return;
+        } else if (opcode == 10) {
+            return;
+        } else if (opcode == 11) {
+            return;
+        } else if (opcode == 12) {
+            return;
+        } else if (opcode == 13) {
+            return;
+        } else if (opcode == 14) {
+            return;
+        } else if (opcode == 15) {
+            buffer.readUShort();
+        } else if (opcode == 16) {
+            buffer.readInt3();
+        } else if (opcode == 40) {
+            int i_6_ = buffer.readUByte();
+            recolorToFind = new short[i_6_];
+            recolorToReplace = new short[i_6_];
+            int i_8_;
+            int i_7_ = i_8_ = 0;
+            while (i_7_ < i_6_) {
+                recolorToFind[i_8_] = (short) buffer.readUShort();
+                recolorToReplace[i_8_] = (short) buffer.readUShort();
+                i_7_ = ++i_8_;
+            }
+        } else if (opcode == 41) {
+            int i_9_ = buffer.readUByte();
+            textureToReplace = new short[i_9_];
+            textureToFind = new short[i_9_];
+            int i_10_ = 0;
+            int i_11_ = i_9_;
+            while (i_11_ > i_10_) {
+                textureToFind[i_10_] = (short) buffer.readUShort();
+                textureToReplace[i_10_] = (short) buffer.readUShort();
+                i_10_++;
+                i_11_ = i_9_;
             }
         }
     }
