@@ -137,10 +137,10 @@ public class AnimationDefinitionFrame extends JFrame {
                     .append(animFieldText).append("loopDelay = ")
                     .append(definition.loopDelay).append(";\n").toString();
         }
-        if (definition.priority != animationDefinition.priority) {
+        if (definition.forcedPriority != animationDefinition.forcedPriority) {
             definitionAsString = new StringBuilder().append(definitionAsString)
                     .append(animFieldText).append("priority = ")
-                    .append(definition.priority).append(";\n").toString();
+                    .append(definition.forcedPriority).append(";\n").toString();
         }
         if (definition.rightHandEquip != animationDefinition.rightHandEquip) {
             definitionAsString = new StringBuilder().append(definitionAsString)
@@ -152,10 +152,10 @@ public class AnimationDefinitionFrame extends JFrame {
                     .append(animFieldText).append("leftHandEquip = ")
                     .append(definition.leftHandEquip).append(";\n").toString();
         }
-        if (definition.client_aBoolean358 != animationDefinition.client_aBoolean358) {
+        if (definition.stretches != animationDefinition.stretches) {
             definitionAsString = new StringBuilder().append(definitionAsString)
                     .append(animFieldText).append("aBoolean358 = ")
-                    .append(definition.client_aBoolean358).append(";\n")
+                    .append(definition.stretches).append(";\n")
                     .toString();
         }
         if (definition.client_anInt363 != animationDefinition.client_anInt363) {
@@ -210,22 +210,22 @@ public class AnimationDefinitionFrame extends JFrame {
                     .append(definition.frames[definition.frames.length - 1])
                     .append("};\n").toString();
         }
-        if (definition.client_anIntArray357 != null) {
+        if (definition.interleaveLeave != null) {
             definitionAsString = new StringBuilder().append(definitionAsString)
                     .append(animFieldText).append("anIntArray357 = new int[]{")
                     .toString();
             int index;
             int i_21_ = index = 0;
-            while (i_21_ < definition.client_anIntArray357.length - 1) {
+            while (i_21_ < definition.interleaveLeave.length - 1) {
                 definitionAsString = new StringBuilder()
                         .append(definitionAsString)
-                        .append(definition.client_anIntArray357[index])
+                        .append(definition.interleaveLeave[index])
                         .append(", ").toString();
                 i_21_ = ++index;
             }
             definitionAsString = new StringBuilder()
                     .append(definitionAsString)
-                    .append(definition.client_anIntArray357[definition.client_anIntArray357.length - 1])
+                    .append(definition.interleaveLeave[definition.interleaveLeave.length - 1])
                     .append("};\n").toString();
         }
         return definitionAsString = new StringBuilder()

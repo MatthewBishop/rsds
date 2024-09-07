@@ -43,10 +43,10 @@ public class AnimationDefinition {
     public int[] anIntArray_461;
     public int[] anIntArray_468;
     public int[] anIntArray_469;
-    public int[] client_anIntArray357;
+    public int[] interleaveLeave;
     public int[] delays;
     public int[] frames;
-    public boolean client_aBoolean358;
+    public boolean stretches;
     public boolean aBoolean_465;
     private boolean initialized;
     public int rightHandEquip;
@@ -55,7 +55,7 @@ public class AnimationDefinition {
     public int file;
     public int client_anInt364;
     public int loopCycles = 99;
-    public int priority;
+    public int forcedPriority;
     public int client_anInt363;
     public int loopDelay;
     public int frameCount;
@@ -116,22 +116,22 @@ public class AnimationDefinition {
             buffer.writeByte(2);
             buffer.writeShort2(loopDelay);
         }
-        if (client_anIntArray357 != null) {
+        if (interleaveLeave != null) {
             buffer.writeByte(3);
-            buffer.writeByte(client_anIntArray357.length - 1);
+            buffer.writeByte(interleaveLeave.length - 1);
             int i_29_;
             int i = i_29_ = 0;
-            while (i < client_anIntArray357.length - 1) {
-                buffer.writeByte(client_anIntArray357[i_29_]);
+            while (i < interleaveLeave.length - 1) {
+                buffer.writeByte(interleaveLeave[i_29_]);
                 i = ++i_29_;
             }
         }
-        if (client_aBoolean358) {
+        if (stretches) {
             buffer.writeByte(4);
         }
-        if (priority != 5) {
+        if (forcedPriority != 5) {
             buffer.writeByte(5);
-            buffer.writeByte(priority);
+            buffer.writeByte(forcedPriority);
         }
         if (rightHandEquip != -1) {
             buffer.writeByte(6);
@@ -185,18 +185,18 @@ public class AnimationDefinition {
             loopDelay = buffer.readUShort2();
         } else if (opcode == 3) {
             int length = buffer.readUByte2();
-            client_anIntArray357 = new int[length + 1];
+            interleaveLeave = new int[length + 1];
             int index;
             int i_6_ = index = 0;
             while (i_6_ < length) {
-                client_anIntArray357[index] = buffer.readUByte2();
+                interleaveLeave[index] = buffer.readUByte2();
                 i_6_ = ++index;
             }
-            client_anIntArray357[length] = 9999999;
+            interleaveLeave[length] = 9999999;
         } else if (opcode == 4) {
-            client_aBoolean358 = true;
+            stretches = true;
         } else if (opcode == 5) {
-            priority = buffer.readUByte2();
+            forcedPriority = buffer.readUByte2();
         } else if (opcode == 6) {
             rightHandEquip = buffer.readUShort2();
             if (rightHandEquip == 65535) {
@@ -307,13 +307,13 @@ public class AnimationDefinition {
     }
 
     private void resetValues() {
-        client_aBoolean358 = false;
+        stretches = false;
         client_anInt364 = -1;
         leftHandEquip = -1;
         client_anInt363 = -1;
         client_anInt365 = 2;
         loopDelay = -1;
-        priority = 5;
+        forcedPriority = 5;
         rightHandEquip = -1;
     }
 
@@ -331,14 +331,14 @@ public class AnimationDefinition {
 
     public void void_method65() {
         if (client_anInt364 == -1) {
-            if (client_anIntArray357 == null) {
+            if (interleaveLeave == null) {
                 client_anInt364 = 0;
             } else {
                 client_anInt364 = 2;
             }
         }
         if (client_anInt363 == -1) {
-            if (client_anIntArray357 != null) {
+            if (interleaveLeave != null) {
                 client_anInt363 = 2;
             } else {
                 client_anInt363 = 0;
