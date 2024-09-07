@@ -37,19 +37,19 @@ public class GraphicDefinition {
         return definition;
     }
 
-    public short[] aShortArray_555;
-    public short[] originalModelColors;
-    public short[] aShortArray_558;
-    public short[] modifiedModelColors;
+    public short[] textureToFind;
+    public short[] recolorToFind;
+    public short[] textureToReplace;
+    public short[] recolorToReplace;
     private boolean initialize;
-    public int client_anInt413;
-    public int client_anInt406;
-    public int client_anInt410;
-    public int client_anInt414;
+    public int ambient;
+    public int animationId;
+    public int resizeX;
+    public int contrast;
     public int file;
-    public int client_anInt405;
+    public int modelId;
     public int rotation;
-    public int client_anInt411 = 128;
+    public int resizeY = 128;
     public AnimationDefinition animationDefinition;
 
     public GraphicDefinition(CacheLibrary cache, int i) {
@@ -74,16 +74,16 @@ public class GraphicDefinition {
             /* empty */
         }
         Model model;
-        if ((model = ModelViewerFrame.getModelFromCache(client_anInt405)) == null) {
+        if ((model = ModelViewerFrame.getModelFromCache(modelId)) == null) {
             return null;
         }
-        if (originalModelColors != null) {
+        if (recolorToFind != null) {
             int color;
             int i = color = 0;
-            while (i < originalModelColors.length) {
-                if (originalModelColors[0] != 0) {
-                    model.recolor(originalModelColors[color],
-                            modifiedModelColors[color]);
+            while (i < recolorToFind.length) {
+                if (recolorToFind[0] != 0) {
+                    model.recolor(recolorToFind[color],
+                            recolorToReplace[color]);
                 }
                 i = ++color;
             }
@@ -99,50 +99,50 @@ public class GraphicDefinition {
     }
 
     public void writeValues(Buffer buffer) {
-        if (client_anInt405 != 0) {
+        if (modelId != 0) {
             buffer.writeByte(1);
             if (GUI.revision > 700) {
-                buffer.writeInt(client_anInt405);
+                buffer.writeInt(modelId);
             } else {
-                buffer.writeShort(client_anInt405);
+                buffer.writeShort(modelId);
             }
         }
-        if (client_anInt406 != -1) {
+        if (animationId != -1) {
             buffer.writeByte(2);
             if (GUI.revision > 700) {
-                buffer.writeInt(client_anInt406);
+                buffer.writeInt(animationId);
             } else {
-                buffer.writeShort(client_anInt406);
+                buffer.writeShort(animationId);
             }
         }
-        if (client_anInt410 != 128) {
+        if (resizeX != 128) {
             buffer.writeByte(4);
-            buffer.writeShort(client_anInt410);
+            buffer.writeShort(resizeX);
         }
-        if (client_anInt411 != 128) {
+        if (resizeY != 128) {
             buffer.writeByte(5);
-            buffer.writeShort(client_anInt411);
+            buffer.writeShort(resizeY);
         }
         if (rotation != 0) {
             buffer.writeByte(6);
             buffer.writeShort(rotation);
         }
-        if (client_anInt413 != 0) {
+        if (ambient != 0) {
             buffer.writeByte(7);
-            buffer.writeByte(client_anInt413);
+            buffer.writeByte(ambient);
         }
-        if (client_anInt414 != 0) {
+        if (contrast != 0) {
             buffer.writeByte(7);
-            buffer.writeByte(client_anInt414);
+            buffer.writeByte(contrast);
         }
-        if (originalModelColors != null) {
+        if (recolorToFind != null) {
             buffer.writeByte(40);
-            buffer.writeByte(originalModelColors.length);
+            buffer.writeByte(recolorToFind.length);
             int i_13_;
             int i = i_13_ = 0;
-            while (i < originalModelColors.length) {
-                buffer.writeShort(originalModelColors[i_13_]);
-                buffer.writeShort(modifiedModelColors[i_13_]);
+            while (i < recolorToFind.length) {
+                buffer.writeShort(recolorToFind[i_13_]);
+                buffer.writeShort(recolorToReplace[i_13_]);
                 i = ++i_13_;
             }
         }
@@ -152,31 +152,31 @@ public class GraphicDefinition {
     private void readValue(Buffer buffer, int opcode) {
         if (opcode == 1) {
             if (GUI.revision > 700) {
-                client_anInt405 = buffer.method229();
+                modelId = buffer.method229();
             } else {
-                client_anInt405 = buffer.readUShort();
+                modelId = buffer.readUShort();
             }
         } else if (opcode == 2) {
             if (GUI.revision > 700) {
-                client_anInt406 = buffer.method229();
+                animationId = buffer.method229();
             } else {
-                client_anInt406 = buffer.readUShort();
+                animationId = buffer.readUShort();
             }
             try {
                 animationDefinition = AnimationDefinition.getDefinition(
-                        GUI.cache, client_anInt406);
+                        GUI.cache, animationId);
             } catch (Exception exception) {
             }
         } else if (opcode == 4) {
-            client_anInt410 = buffer.readUShort();
+            resizeX = buffer.readUShort();
         } else if (opcode == 5) {
-            client_anInt411 = buffer.readUShort();
+            resizeY = buffer.readUShort();
         } else if (opcode == 6) {
             rotation = buffer.readUShort();
         } else if (opcode == 7) {
-            client_anInt413 = buffer.readUByte();
+            ambient = buffer.readUByte();
         } else if (opcode == 8) {
-            client_anInt414 = buffer.readUByte();
+            contrast = buffer.readUByte();
         } else if (opcode != 9 && opcode != 10 && opcode != 11 && opcode != 12
                 && opcode != 13) {
             if (opcode == 14) {
@@ -186,24 +186,24 @@ public class GraphicDefinition {
                 buffer.readInt3();
             } else if (opcode == 40) {
                 int i_6_ = buffer.readUByte();
-                originalModelColors = new short[i_6_];
-                modifiedModelColors = new short[i_6_];
+                recolorToFind = new short[i_6_];
+                recolorToReplace = new short[i_6_];
                 int i_8_;
                 int i_7_ = i_8_ = 0;
                 while (i_7_ < i_6_) {
-                    originalModelColors[i_8_] = (short) buffer.readUShort();
-                    modifiedModelColors[i_8_] = (short) buffer.readUShort();
+                    recolorToFind[i_8_] = (short) buffer.readUShort();
+                    recolorToReplace[i_8_] = (short) buffer.readUShort();
                     i_7_ = ++i_8_;
                 }
             } else if (opcode == 41) {
                 int i_9_ = buffer.readUByte();
-                aShortArray_558 = new short[i_9_];
-                aShortArray_555 = new short[i_9_];
+                textureToReplace = new short[i_9_];
+                textureToFind = new short[i_9_];
                 int i_10_ = 0;
                 int i_11_ = i_9_;
                 while (i_11_ > i_10_) {
-                    aShortArray_555[i_10_] = (short) buffer.readUShort();
-                    aShortArray_558[i_10_] = (short) buffer.readUShort();
+                    textureToFind[i_10_] = (short) buffer.readUShort();
+                    textureToReplace[i_10_] = (short) buffer.readUShort();
                     i_10_++;
                     i_11_ = i_9_;
                 }
@@ -223,11 +223,11 @@ public class GraphicDefinition {
     }
 
     private void setDefaultValues() {
-        client_anInt410 = 128;
-        client_anInt406 = -1;
+        resizeX = 128;
+        animationId = -1;
         rotation = 0;
-        client_anInt414 = 0;
-        client_anInt413 = 0;
+        contrast = 0;
+        ambient = 0;
     }
 
 }

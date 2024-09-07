@@ -170,28 +170,28 @@ public class GraphicDefinitionFrame extends JFrame {
             graphicDefinition = GraphicDefinition.getDefinition(
                     GUI.cache, 20000, false);
         }
-        if (definition.client_anInt405 != graphicDefinition.client_anInt405) {
+        if (definition.modelId != graphicDefinition.modelId) {
             string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anInt405 = ").append(definition.client_anInt405)
+                    .append("anInt405 = ").append(definition.modelId)
                     .append(";\n").toString();
         }
-        if (definition.client_anInt406 != graphicDefinition.client_anInt406) {
+        if (definition.animationId != graphicDefinition.animationId) {
             string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anInt406 = ").append(definition.client_anInt406)
+                    .append("anInt406 = ").append(definition.animationId)
                     .append(";\n").toString();
             string_2_ = new StringBuilder().append(string_2_).append(string)
                     .append("aAnimation_407 = Animation.anims[")
-                    .append(definition.client_anInt406).append("];\n")
+                    .append(definition.animationId).append("];\n")
                     .toString();
         }
-        if (definition.client_anInt410 != graphicDefinition.client_anInt410) {
+        if (definition.resizeX != graphicDefinition.resizeX) {
             string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anInt410 = ").append(definition.client_anInt410)
+                    .append("anInt410 = ").append(definition.resizeX)
                     .append(";\n").toString();
         }
-        if (definition.client_anInt411 != graphicDefinition.client_anInt411) {
+        if (definition.resizeY != graphicDefinition.resizeY) {
             string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anInt411 = ").append(definition.client_anInt411)
+                    .append("anInt411 = ").append(definition.resizeY)
                     .append(";\n").toString();
         }
         if (definition.rotation != graphicDefinition.rotation) {
@@ -199,46 +199,46 @@ public class GraphicDefinitionFrame extends JFrame {
                     .append("anInt412 = ").append(definition.rotation)
                     .append(";\n").toString();
         }
-        if (definition.client_anInt413 != graphicDefinition.client_anInt413) {
+        if (definition.ambient != graphicDefinition.ambient) {
             string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anInt413 = ").append(definition.client_anInt413)
+                    .append("anInt413 = ").append(definition.ambient)
                     .append(";\n").toString();
         }
-        if (definition.client_anInt414 != graphicDefinition.client_anInt414) {
+        if (definition.contrast != graphicDefinition.contrast) {
             string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anInt414 = ").append(definition.client_anInt414)
+                    .append("anInt414 = ").append(definition.contrast)
                     .append(";\n").toString();
         }
-        if (definition.originalModelColors != null) {
+        if (definition.recolorToFind != null) {
             string_2_ = new StringBuilder().append(string_2_).append(string)
                     .append("anIntArray408 = new int[]{").toString();
             int i_4_;
             int i_3_ = i_4_ = 0;
-            while (i_3_ < definition.originalModelColors.length - 1) {
+            while (i_3_ < definition.recolorToFind.length - 1) {
                 string_2_ = new StringBuilder().append(string_2_)
-                        .append(definition.originalModelColors[i_4_])
+                        .append(definition.recolorToFind[i_4_])
                         .append(", ").toString();
                 i_3_ = ++i_4_;
             }
             string_2_ = new StringBuilder()
                     .append(string_2_)
-                    .append(definition.originalModelColors[definition.originalModelColors.length - 1])
+                    .append(definition.recolorToFind[definition.recolorToFind.length - 1])
                     .append("};\n").toString();
         }
-        if (definition.modifiedModelColors != null) {
+        if (definition.recolorToReplace != null) {
             string_2_ = new StringBuilder().append(string_2_).append(string)
                     .append("anIntArray409 = new int[]{").toString();
             int color;
             int i_5_ = color = 0;
-            while (i_5_ < definition.modifiedModelColors.length - 1) {
+            while (i_5_ < definition.recolorToReplace.length - 1) {
                 string_2_ = new StringBuilder().append(string_2_)
-                        .append(definition.modifiedModelColors[color])
+                        .append(definition.recolorToReplace[color])
                         .append(", ").toString();
                 i_5_ = ++color;
             }
             string_2_ = new StringBuilder()
                     .append(string_2_)
-                    .append(definition.modifiedModelColors[definition.modifiedModelColors.length - 1])
+                    .append(definition.recolorToReplace[definition.recolorToReplace.length - 1])
                     .append("};\n").toString();
         }
         return string_2_ = new StringBuilder().append(string_2_)

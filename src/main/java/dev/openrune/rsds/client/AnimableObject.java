@@ -46,9 +46,9 @@ public class AnimableObject extends Renderable {
         model_2.transform(frame);
         model_2.anIntArrayArray_173 = null;
         model_2.anIntArrayArray_209 = null;
-        if (graphic.client_anInt410 != 128 || graphic.client_anInt411 != 128) {
-            model_2.scale(graphic.client_anInt410, graphic.client_anInt410,
-                    graphic.client_anInt411);
+        if (graphic.resizeX != 128 || graphic.resizeY != 128) {
+            model_2.scale(graphic.resizeX, graphic.resizeX,
+                    graphic.resizeY);
         }
         if (graphic.rotation != 0) {
             if (graphic.rotation == 90) {
