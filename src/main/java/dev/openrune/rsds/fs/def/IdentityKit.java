@@ -27,14 +27,14 @@ public class IdentityKit {
         return get(cache, file, true);
     }
 
-    public int[] headModelIds;
-    public int[] bodyModelIds;
-    public short[] client_aShortArray1251;
-    public short[] client_aShortArray1234;
-    public short[] client_aShortArray1248;
-    public short[] client_aShortArray1230;
+    public int[] chatheadModels;
+    public int[] models;
+    public short[] retextureToReplace;
+    public short[] recolorToFind;
+    public short[] recolorToReplace;
+    public short[] retextureToFind;
     private boolean loaded;
-    public boolean notSelectable = false;
+    public boolean nonSelectable = false;
     public int file;
     public int bodyPartId;
 
@@ -55,19 +55,19 @@ public class IdentityKit {
     }
 
     public Model method190() {
-        if (bodyModelIds == null) {
+        if (models == null) {
             return null;
         }
-        Model[] models = new Model[bodyModelIds.length];
+        Model[] models = new Model[this.models.length];
         int modelId;
         int i = modelId = 0;
-        while (i < bodyModelIds.length) {
+        while (i < this.models.length) {
             Model[] models_2 = models;
             if (GUI.modelViewerFrame != null) {
                 /* empty */
             }
             models_2[modelId] = ModelViewerFrame
-                    .getModelFromCache(bodyModelIds[modelId]);
+                    .getModelFromCache(this.models[modelId]);
             i = ++modelId;
         }
         Model model;
@@ -91,33 +91,33 @@ public class IdentityKit {
             buffer.writeByte(1);
             buffer.writeByte(bodyPartId);
         }
-        if (bodyModelIds != null) {
+        if (models != null) {
             buffer.writeByte(2);
-            buffer.writeByte(bodyModelIds.length);
+            buffer.writeByte(models.length);
             int i_9_;
             int i = i_9_ = 0;
-            while (i < bodyModelIds.length) {
+            while (i < models.length) {
                 if (GUI.revision > 696) {
-                    buffer.writeInt(bodyModelIds[i_9_]);
+                    buffer.writeInt(models[i_9_]);
                 } else {
-                    buffer.writeShort(bodyModelIds[i_9_]);
+                    buffer.writeShort(models[i_9_]);
                 }
                 i = ++i_9_;
             }
         }
-        if (notSelectable) {
+        if (nonSelectable) {
             buffer.writeByte(3);
         }
-        if (headModelIds != null) {
+        if (chatheadModels != null) {
             int i_10_;
             int i = i_10_ = 0;
-            while (i < headModelIds.length) {
-                if (headModelIds[i_10_] != -1) {
+            while (i < chatheadModels.length) {
+                if (chatheadModels[i_10_] != -1) {
                     buffer.writeByte(i_10_ + 60);
                     if (GUI.revision > 696) {
-                        buffer.writeInt(headModelIds[i_10_]);
+                        buffer.writeInt(chatheadModels[i_10_]);
                     } else {
-                        buffer.writeShort(headModelIds[i_10_]);
+                        buffer.writeShort(chatheadModels[i_10_]);
                     }
                 }
                 i = ++i_10_;
@@ -131,46 +131,46 @@ public class IdentityKit {
             bodyPartId = buffer.readUByte2();
         } else if (opcode == 2) {
             int i_0_ = buffer.readUByte2();
-            bodyModelIds = new int[i_0_];
+            models = new int[i_0_];
             int i_2_;
             int i_1_ = i_2_ = 0;
             while (i_1_ < i_0_) {
                 if (GUI.revision >= 696) {
-                    bodyModelIds[i_2_] = buffer.method229();
+                    models[i_2_] = buffer.method229();
                 } else {
-                    bodyModelIds[i_2_] = buffer.readUShort();
+                    models[i_2_] = buffer.readUShort();
                 }
                 i_1_ = ++i_2_;
             }
         } else if (opcode == 3) {
-            notSelectable = true;
+            nonSelectable = true;
         } else if (opcode == 40) {
             int i_3_ = buffer.readUByte2();
-            client_aShortArray1234 = new short[i_3_];
-            client_aShortArray1248 = new short[i_3_];
+            recolorToFind = new short[i_3_];
+            recolorToReplace = new short[i_3_];
             int i_5_;
             int i_4_ = i_5_ = 0;
             while (i_4_ < i_3_) {
-                client_aShortArray1234[i_5_] = (short) buffer.readUShort();
-                client_aShortArray1248[i_5_] = (short) buffer.readUShort();
+                recolorToFind[i_5_] = (short) buffer.readUShort();
+                recolorToReplace[i_5_] = (short) buffer.readUShort();
                 i_4_ = ++i_5_;
             }
         } else if (opcode == 41) {
             int i_6_ = buffer.readUByte2();
-            client_aShortArray1230 = new short[i_6_];
-            client_aShortArray1251 = new short[i_6_];
+            retextureToFind = new short[i_6_];
+            retextureToReplace = new short[i_6_];
             int i_8_;
             int i_7_ = i_8_ = 0;
             while (i_7_ < i_6_) {
-                client_aShortArray1230[i_8_] = (short) buffer.readUShort();
-                client_aShortArray1251[i_8_] = (short) buffer.readUShort();
+                retextureToFind[i_8_] = (short) buffer.readUShort();
+                retextureToReplace[i_8_] = (short) buffer.readUShort();
                 i_7_ = ++i_8_;
             }
         } else if (opcode >= 60 && opcode < 70) {
             if (GUI.revision >= 696) {
-                headModelIds[opcode - 60] = buffer.method229();
+                chatheadModels[opcode - 60] = buffer.method229();
             } else {
-                headModelIds[opcode - 60] = buffer.readUShort();
+                chatheadModels[opcode - 60] = buffer.readUShort();
             }
         } else {
             System.out.println(new StringBuilder()
@@ -181,7 +181,7 @@ public class IdentityKit {
 
     private void method3() {
         bodyPartId = -1;
-        headModelIds = new int[]{-1, -1, -1, -1, -1};
+        chatheadModels = new int[]{-1, -1, -1, -1, -1};
     }
 
     private void load(CacheLibrary cache) {
