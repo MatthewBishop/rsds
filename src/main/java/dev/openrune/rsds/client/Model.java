@@ -151,18 +151,18 @@ public final class Model extends Renderable {
             }
             ModelHeader class_i;
             (class_i = modelHeaders[i] = new ModelHeader()).aByteArray_442 = is;
-            class_i.an_int_436 = class_k.readUShort4();
-            class_i.an_int_440 = class_k.readUShort4();
+            class_i.an_int_436 = class_k.readUnsignedShort();
+            class_i.an_int_440 = class_k.readUnsignedShort();
             class_i.an_int_445 = class_k.readUnsignedByte();
             int i_484_ = class_k.readUnsignedByte();
             int i_485_ = class_k.readUnsignedByte();
             int i_486_ = class_k.readUnsignedByte();
             int i_487_ = class_k.readUnsignedByte();
             int i_488_ = class_k.readUnsignedByte();
-            int i_489_ = class_k.readUShort4();
-            int i_490_ = class_k.readUShort4();
-            int i_491_ = class_k.readUShort4();
-            int i_492_ = class_k.readUShort4();
+            int i_489_ = class_k.readUnsignedShort();
+            int i_490_ = class_k.readUnsignedShort();
+            int i_491_ = class_k.readUnsignedShort();
+            int i_492_ = class_k.readUnsignedShort();
             int i_493_ = 0;
             class_i.an_int_444 = i_493_;
             i_493_ += class_i.an_int_436;
@@ -727,15 +727,15 @@ public final class Model extends Renderable {
                 int i_253_ = class_k.readUnsignedByte();
                 int i_254_ = 0;
                 if ((i_253_ & 0x1) != 0) {
-                    i_254_ = class_k_167_.readSmarts();
+                    i_254_ = class_k_167_.readSmart();
                 }
                 int i_255_ = 0;
                 if ((i_253_ & 0x2) != 0) {
-                    i_255_ = class_k_168_.readSmarts();
+                    i_255_ = class_k_168_.readSmart();
                 }
                 int i_256_ = 0;
                 if ((i_253_ & 0x4) != 0) {
-                    i_256_ = class_k_169_.readSmarts();
+                    i_256_ = class_k_169_.readSmart();
                 }
                 is_237_[i_252_] = i_248_ + i_254_;
                 is_238_[i_252_] = i_249_ + i_255_;
@@ -800,23 +800,23 @@ public final class Model extends Renderable {
             while (i_261_ < i_173_) {
                 int i_263_;
                 if ((i_263_ = class_k_167_.readUnsignedByte()) == 1) {
-                    i_260_ = i_252_ = class_k.readSmarts() + i_260_;
-                    i_260_ = i_258_ = class_k.readSmarts() + i_260_;
-                    i_260_ = i_259_ = class_k.readSmarts() + i_260_;
+                    i_260_ = i_252_ = class_k.readSmart() + i_260_;
+                    i_260_ = i_258_ = class_k.readSmart() + i_260_;
+                    i_260_ = i_259_ = class_k.readSmart() + i_260_;
                     is_240_[i_262_] = i_252_;
                     is_241_[i_262_] = i_258_;
                     is_242_[i_262_] = i_259_;
                 }
                 if (i_263_ == 2) {
                     i_258_ = i_259_;
-                    i_260_ = i_259_ = class_k.readSmarts() + i_260_;
+                    i_260_ = i_259_ = class_k.readSmart() + i_260_;
                     is_240_[i_262_] = i_252_;
                     is_241_[i_262_] = i_258_;
                     is_242_[i_262_] = i_259_;
                 }
                 if (i_263_ == 3) {
                     i_252_ = i_259_;
-                    i_260_ = i_259_ = class_k.readSmarts() + i_260_;
+                    i_260_ = i_259_ = class_k.readSmart() + i_260_;
                     is_240_[i_262_] = i_252_;
                     is_241_[i_262_] = i_258_;
                     is_242_[i_262_] = i_259_;
@@ -825,7 +825,7 @@ public final class Model extends Renderable {
                     int i_264_ = i_252_;
                     i_252_ = i_258_;
                     i_258_ = i_264_;
-                    i_260_ = i_259_ = class_k.readSmarts() + i_260_;
+                    i_260_ = i_259_ = class_k.readSmart() + i_260_;
                     is_240_[i_262_] = i_252_;
                     is_241_[i_262_] = i_258_;
                     is_242_[i_262_] = i_259_;
@@ -853,15 +853,15 @@ public final class Model extends Renderable {
                     if (i_179_ < 15) {
                         is_204_[i_262_] = class_k_168_.readUnsignedShort();
                         if (i_179_ >= 14) {
-                            is_206_[i_262_] = class_k_168_.readMediumInt4();
+                            is_206_[i_262_] = class_k_168_.read24BitInt();
                         } else {
                             is_206_[i_262_] = class_k_168_.readUnsignedShort();
                         }
                         is_205_[i_262_] = class_k_168_.readUnsignedShort();
                     } else {
-                        is_204_[i_262_] = class_k_168_.readMediumInt4();
-                        is_206_[i_262_] = class_k_168_.readMediumInt4();
-                        is_205_[i_262_] = class_k_168_.readMediumInt4();
+                        is_204_[i_262_] = class_k_168_.read24BitInt();
+                        is_206_[i_262_] = class_k_168_.read24BitInt();
+                        is_205_[i_262_] = class_k_168_.read24BitInt();
                     }
                     is_202_[i_262_] = class_k_169_.readByte();
                     is_203_[i_262_] = class_k_170_.readByte();
@@ -872,15 +872,15 @@ public final class Model extends Renderable {
                     is_246_[i_262_] = class_k_167_.readUnsignedShort();
                     is_247_[i_262_] = class_k_167_.readUnsignedShort();
                     if (i_179_ >= 15) {
-                        is_204_[i_262_] = class_k_168_.readMediumInt4();
-                        is_206_[i_262_] = class_k_168_.readMediumInt4();
-                        is_205_[i_262_] = class_k_168_.readMediumInt4();
+                        is_204_[i_262_] = class_k_168_.read24BitInt();
+                        is_206_[i_262_] = class_k_168_.read24BitInt();
+                        is_205_[i_262_] = class_k_168_.read24BitInt();
                     } else {
                         is_204_[i_262_] = class_k_168_.readUnsignedShort();
                         if (i_179_ < 14) {
                             is_206_[i_262_] = class_k_168_.readUnsignedShort();
                         } else {
-                            is_206_[i_262_] = class_k_168_.readMediumInt4();
+                            is_206_[i_262_] = class_k_168_.read24BitInt();
                         }
                         is_205_[i_262_] = class_k_168_.readUnsignedShort();
                     }
@@ -899,13 +899,13 @@ public final class Model extends Renderable {
                         if (i_179_ < 14) {
                             is_206_[i_262_] = class_k_168_.readUnsignedShort();
                         } else {
-                            is_206_[i_262_] = class_k_168_.readMediumInt4();
+                            is_206_[i_262_] = class_k_168_.read24BitInt();
                         }
                         is_205_[i_262_] = class_k_168_.readUnsignedShort();
                     } else {
-                        is_204_[i_262_] = class_k_168_.readMediumInt4();
-                        is_206_[i_262_] = class_k_168_.readMediumInt4();
-                        is_205_[i_262_] = class_k_168_.readMediumInt4();
+                        is_204_[i_262_] = class_k_168_.read24BitInt();
+                        is_206_[i_262_] = class_k_168_.read24BitInt();
+                        is_205_[i_262_] = class_k_168_.read24BitInt();
                     }
                     is_202_[i_262_] = class_k_169_.readByte();
                     is_203_[i_262_] = class_k_170_.readByte();
@@ -995,15 +995,15 @@ public final class Model extends Renderable {
             int i_558_ = class_k.readUnsignedByte();
             int i_559_ = 0;
             if ((i_558_ & 0x1) != 0) {
-                i_559_ = class_k_549_.readSmarts();
+                i_559_ = class_k_549_.readSmart();
             }
             int i_560_ = 0;
             if ((i_558_ & 0x2) != 0) {
-                i_560_ = class_k_550_.readSmarts();
+                i_560_ = class_k_550_.readSmart();
             }
             int i_561_ = 0;
             if ((i_558_ & 0x4) != 0) {
-                i_561_ = class_k_551_.readSmarts();
+                i_561_ = class_k_551_.readSmart();
             }
             anIntArray_205[i_557_] = i_553_ + i_559_;
             anIntArray_191[i_557_] = i_554_ + i_560_;
@@ -1023,7 +1023,7 @@ public final class Model extends Renderable {
         class_k_552_.offset = class_i.an_int_449;
         int i_562_ = i_557_ = 0;
         while (i_562_ < modelCount) {
-            modelColors[i_557_] = class_k.readUShort4();
+            modelColors[i_557_] = class_k.readUnsignedShort();
             if (anIntArray_168 != null) {
                 anIntArray_168[i_557_] = class_k_549_.readUnsignedByte();
             }
@@ -1049,23 +1049,23 @@ public final class Model extends Renderable {
         while (i_566_ < modelCount) {
             int i_568_;
             if ((i_568_ = class_k_549_.readUnsignedByte()) == 1) {
-                i_565_ = i_557_ = class_k.readSmarts() + i_565_;
-                i_565_ = i_563_ = class_k.readSmarts() + i_565_;
-                i_565_ = i_564_ = class_k.readSmarts() + i_565_;
+                i_565_ = i_557_ = class_k.readSmart() + i_565_;
+                i_565_ = i_563_ = class_k.readSmart() + i_565_;
+                i_565_ = i_564_ = class_k.readSmart() + i_565_;
                 anIntArray_204[i_567_] = i_557_;
                 anIntArray_146[i_567_] = i_563_;
                 anIntArray_190[i_567_] = i_564_;
             }
             if (i_568_ == 2) {
                 i_563_ = i_564_;
-                i_565_ = i_564_ = class_k.readSmarts() + i_565_;
+                i_565_ = i_564_ = class_k.readSmart() + i_565_;
                 anIntArray_204[i_567_] = i_557_;
                 anIntArray_146[i_567_] = i_563_;
                 anIntArray_190[i_567_] = i_564_;
             }
             if (i_568_ == 3) {
                 i_557_ = i_564_;
-                i_565_ = i_564_ = class_k.readSmarts() + i_565_;
+                i_565_ = i_564_ = class_k.readSmart() + i_565_;
                 anIntArray_204[i_567_] = i_557_;
                 anIntArray_146[i_567_] = i_563_;
                 anIntArray_190[i_567_] = i_564_;
@@ -1074,7 +1074,7 @@ public final class Model extends Renderable {
                 int i_569_ = i_557_;
                 i_557_ = i_563_;
                 i_563_ = i_569_;
-                i_565_ = i_564_ = class_k.readSmarts() + i_565_;
+                i_565_ = i_564_ = class_k.readSmart() + i_565_;
                 anIntArray_204[i_567_] = i_557_;
                 anIntArray_146[i_567_] = i_563_;
                 anIntArray_190[i_567_] = i_564_;
@@ -1084,9 +1084,9 @@ public final class Model extends Renderable {
         class_k.offset = class_i.an_int_452;
         int i_570_ = i_567_ = 0;
         while (i_570_ < anInt_186) {
-            anIntArray_163[i_567_] = class_k.readUShort4();
-            anIntArray_155[i_567_] = class_k.readUShort4();
-            anIntArray_208[i_567_] = class_k.readUShort4();
+            anIntArray_163[i_567_] = class_k.readUnsignedShort();
+            anIntArray_155[i_567_] = class_k.readUnsignedShort();
+            anIntArray_208[i_567_] = class_k.readUnsignedShort();
             i_570_ = ++i_567_;
         }
     }
@@ -1758,15 +1758,15 @@ public final class Model extends Renderable {
             int i_83_ = buffer.readUnsignedByte();
             int i_84_ = 0;
             if ((i_83_ & 0x1) != 0) {
-                i_84_ = buffer_1.readSmarts();
+                i_84_ = buffer_1.readSmart();
             }
             int i_85_ = 0;
             if ((i_83_ & 0x2) != 0) {
-                i_85_ = buffer_2.readSmarts();
+                i_85_ = buffer_2.readSmart();
             }
             int i_86_ = 0;
             if ((i_83_ & 0x4) != 0) {
-                i_86_ = buffer_3.readSmarts();
+                i_86_ = buffer_3.readSmart();
             }
             is_67_[i_82_] = i_78_ + i_84_;
             is_68_[i_82_] = i_79_ + i_85_;
@@ -1831,23 +1831,23 @@ public final class Model extends Renderable {
         while (i_91_ < i_7_) {
             int i_93_;
             if ((i_93_ = buffer_1.readUnsignedByte()) == 1) {
-                i_90_ = i_82_ = buffer.readSmarts() + i_90_;
-                i_90_ = i_88_ = buffer.readSmarts() + i_90_;
-                i_90_ = i_89_ = buffer.readSmarts() + i_90_;
+                i_90_ = i_82_ = buffer.readSmart() + i_90_;
+                i_90_ = i_88_ = buffer.readSmart() + i_90_;
+                i_90_ = i_89_ = buffer.readSmart() + i_90_;
                 is_70_[i_92_] = i_82_;
                 is_71_[i_92_] = i_88_;
                 is_72_[i_92_] = i_89_;
             }
             if (i_93_ == 2) {
                 i_88_ = i_89_;
-                i_90_ = i_89_ = buffer.readSmarts() + i_90_;
+                i_90_ = i_89_ = buffer.readSmart() + i_90_;
                 is_70_[i_92_] = i_82_;
                 is_71_[i_92_] = i_88_;
                 is_72_[i_92_] = i_89_;
             }
             if (i_93_ == 3) {
                 i_82_ = i_89_;
-                i_90_ = i_89_ = buffer.readSmarts() + i_90_;
+                i_90_ = i_89_ = buffer.readSmart() + i_90_;
                 is_70_[i_92_] = i_82_;
                 is_71_[i_92_] = i_88_;
                 is_72_[i_92_] = i_89_;
@@ -1856,7 +1856,7 @@ public final class Model extends Renderable {
                 int i_94_ = i_82_;
                 i_82_ = i_88_;
                 i_88_ = i_94_;
-                i_90_ = i_89_ = buffer.readSmarts() + i_90_;
+                i_90_ = i_89_ = buffer.readSmart() + i_90_;
                 is_70_[i_92_] = i_82_;
                 is_71_[i_92_] = i_88_;
                 is_72_[i_92_] = i_89_;

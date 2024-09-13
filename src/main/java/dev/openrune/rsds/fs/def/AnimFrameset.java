@@ -19,7 +19,7 @@ public class AnimFrameset {
         int size = cache.index(0).archive(file).files().length;
         if (bool) {
             buffer = new Buffer(new byte[(size + 1) * 6000]);
-            buffer.writeShort2(size);
+            buffer.writeShort(size);
         }
         frames = new AnimFrame[size];
         int[] children = cache.index(0).archive(file).fileIds();
@@ -38,7 +38,7 @@ public class AnimFrameset {
             AnimBase class_y = new AnimBase(nextFile, is_6_);
             base = class_y;
             if (bool) {
-                buffer.writeShort2(children[child]);
+                buffer.writeShort(children[child]);
             }
             frames[children[child]] = new AnimFrame(data, class_y,
                     file, bool, buffer);

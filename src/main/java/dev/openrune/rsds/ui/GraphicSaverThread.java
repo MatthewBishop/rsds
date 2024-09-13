@@ -7,6 +7,7 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 
+import com.displee.io.impl.OutputBuffer;
 import dev.openrune.rsds.fs.def.GraphicDefinition;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.io.FileUtils;
@@ -59,12 +60,12 @@ class GraphicSaverThread extends Thread {
         } else if (saveType == 1) {
             GUI.graphicDefinitionFrame.updateProgessBar("Packing spotanim.dat - 0%",
                     0);
-            Buffer buffer = new Buffer(new byte[3000000]);
+            OutputBuffer buffer = new OutputBuffer(3000000);
             if (GUI.graphicDefinitionFrame != null) {
                 /* empty */
             }
             int i = GraphicDefinitionFrame.totalGraphicCount;
-            buffer.writeShort2(i);
+            buffer.writeShort(i);
             int id;
             int i_3_ = id = 0;
             while (i_3_ < i) {
@@ -75,10 +76,8 @@ class GraphicSaverThread extends Thread {
                         .writeValues(buffer);
                 i_3_ = ++id;
             }
-            byte[] bytes = new byte[buffer.offset];
-            System.arraycopy(buffer.payload, 0, bytes, 0, buffer.offset);
-            System.out.println("spotanim.dat size: " + buffer.offset / 1024 +
-                    "KB");
+            byte[] bytes = buffer.array();
+            System.out.println("spotanim.dat size: " + bytes.length / 1024 + "KB");
             FileUtils.write(file.getAbsolutePath(), bytes);
         }
         file = null;

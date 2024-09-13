@@ -63,7 +63,7 @@ public class AnimFrame {
                     i_10_ = (short) 128;
                 }
                 if ((i_9_ & 0x1) != 0) {
-                    scratchTranslatorX[len] = (short) bffer_3.readSmarts2();
+                    scratchTranslatorX[len] = (short) bffer_3.readSmart();
                     if (GUI.revision >= 605) {
                         if (i_8_ == 1) {
                             scratchTranslatorX[len] = (short) (scratchTranslatorX[len] / 4);
@@ -72,13 +72,13 @@ public class AnimFrame {
                         }
                     }
                     if (bool) {
-                        buffer.writeShort2(scratchTranslatorX[len]);
+                        buffer.writeShort(scratchTranslatorX[len]);
                     }
                 } else {
                     scratchTranslatorX[len] = i_10_;
                 }
                 if ((i_9_ & 0x2) != 0) {
-                    scratchTranslatorY[len] = (short) bffer_3.readSmarts2();
+                    scratchTranslatorY[len] = (short) bffer_3.readSmart();
                     if (GUI.revision >= 605) {
                         if (i_8_ == 1) {
                             scratchTranslatorY[len] = (short) (scratchTranslatorY[len] / 4);
@@ -87,13 +87,13 @@ public class AnimFrame {
                         }
                     }
                     if (bool) {
-                        buffer.writeShort2(scratchTranslatorY[len]);
+                        buffer.writeShort(scratchTranslatorY[len]);
                     }
                 } else {
                     scratchTranslatorY[len] = i_10_;
                 }
                 if ((i_9_ & 0x4) != 0) {
-                    scratchTranslatorZ[len] = (short) bffer_3.readSmarts2();
+                    scratchTranslatorZ[len] = (short) bffer_3.readSmart();
                     if (GUI.revision >= 605) {
                         if (i_8_ == 1) {
                             scratchTranslatorZ[len] = (short) (scratchTranslatorZ[len] / 4);
@@ -102,7 +102,7 @@ public class AnimFrame {
                         }
                     }
                     if (bool) {
-                        buffer.writeShort2(scratchTranslatorZ[len]);
+                        buffer.writeShort(scratchTranslatorZ[len]);
                     }
                 } else {
                     scratchTranslatorZ[len] = i_10_;

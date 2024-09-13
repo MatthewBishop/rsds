@@ -4,6 +4,7 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 
+import com.displee.io.impl.OutputBuffer;
 import dev.openrune.rsds.fs.def.AnimationDefinition;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.io.FileUtils;
@@ -56,11 +57,11 @@ class AnimationDefinitionSaverThread extends Thread {
         } else if (saveOpcode == 1) {
             GUI.animationDefinitionFrame.updateProgressBar(
                     "Packing seq.dat - 0%", 0);
-            Buffer buffer = new Buffer(new byte[3000000]);
+            OutputBuffer buffer = new OutputBuffer(3000000);
             if (GUI.animationDefinitionFrame != null) {
             }
             int count = AnimationDefinitionFrame.totalAnimationCount;
-            buffer.writeShort2(count);
+            buffer.writeShort(count);
             int tmp;
             int completed = tmp = 0;
             while (completed < count) {
@@ -68,14 +69,11 @@ class AnimationDefinitionSaverThread extends Thread {
                 GUI.animationDefinitionFrame.updateProgressBar(
                         "Packing seq.dat - " +
                                 packed + "%", packed);
-                AnimationDefinition.getDefinition(GUI.cache, tmp, true)
-                        .void_method157(buffer);
+                AnimationDefinition.getDefinition(GUI.cache, tmp, true).void_method157(buffer);
                 completed = ++tmp;
             }
-            byte[] bytes = new byte[buffer.offset];
-            System.arraycopy(buffer.payload, 0, bytes, 0, buffer.offset);
-            System.out.println("seq.dat size: " +
-                    buffer.offset / 1024 + "KB");
+            byte[] bytes = buffer.array();
+            System.out.println("seq.dat size: " + bytes.length / 1024 + "KB");
             FileUtils.write(outFile.getAbsolutePath(), bytes);
         }
         outFile = null;

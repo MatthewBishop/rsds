@@ -69,17 +69,17 @@ public final class Animation {
                             i_17_ = 128;
                         }
                         if ((i_13_ & 0x1) != 0) {
-                            scratchTranslatorX[i_9_] = (short) buffer.readShort3();
+                            scratchTranslatorX[i_9_] = (short) buffer.readShort();
                         } else {
                             scratchTranslatorX[i_9_] = i_17_;
                         }
                         if ((i_13_ & 0x2) != 0) {
-                            scratchTranslatorY[i_9_] = buffer.readShort3();
+                            scratchTranslatorY[i_9_] = buffer.readShort();
                         } else {
                             scratchTranslatorY[i_9_] = i_17_;
                         }
                         if ((i_13_ & 0x4) != 0) {
-                            scratchTranslatorZ[i_9_] = buffer.readShort3();
+                            scratchTranslatorZ[i_9_] = buffer.readShort();
                         } else {
                             scratchTranslatorZ[i_9_] = i_17_;
                         }

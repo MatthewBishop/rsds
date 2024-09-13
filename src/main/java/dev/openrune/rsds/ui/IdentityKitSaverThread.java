@@ -4,6 +4,7 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 
+import com.displee.io.impl.OutputBuffer;
 import dev.openrune.rsds.fs.def.IdentityKit;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.io.FileUtils;
@@ -56,12 +57,12 @@ class IdentityKitSaverThread extends Thread {
         } else if (saveType == 1) {
             GUI.identityKitDefinitionFrame.updateProgressBar(
                     "Packing idk.dat - 0%", 0);
-            Buffer buffer = new Buffer(new byte[3000000]);
+            OutputBuffer buffer = new OutputBuffer(3000000);
             if (GUI.identityKitDefinitionFrame != null) {
                 /* empty */
             }
             int total = IdentityKitDefinitionFrame.totalDefinitions;
-            buffer.writeShort2(total);
+            buffer.writeShort(total);
             int completed;
             int i_3_ = completed = 0;
             while (i_3_ < total) {
@@ -73,10 +74,8 @@ class IdentityKitSaverThread extends Thread {
                 IdentityKit.get(GUI.cache, completed, true).writeValues(buffer);
                 i_3_ = ++completed;
             }
-            byte[] is = new byte[buffer.offset];
-            System.arraycopy(buffer.payload, 0, is, 0, buffer.offset);
-            System.out.println("idk.dat size: " +
-                    buffer.offset / 1024 + "KB");
+            byte[] is = buffer.array();
+            System.out.println("idk.dat size: " + is.length / 1024 + "KB");
             FileUtils.write(file.getAbsolutePath(), is);
         }
         file = null;

@@ -4,6 +4,7 @@ import java.util.HashMap;
 
 import com.displee.cache.CacheLibrary;
 import com.displee.io.impl.InputBuffer;
+import com.displee.io.impl.OutputBuffer;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 
@@ -97,14 +98,14 @@ public class AnimationDefinition {
         }
     }
 
-    public void void_method157(Buffer buffer) {
+    public void void_method157(OutputBuffer buffer) {
         if (frames != null) {
             buffer.writeByte(1);
-            buffer.writeShort2(frameCount);
+            buffer.writeShort(frameCount);
             int i_27_;
             int i = i_27_ = 0;
             while (i < frameCount) {
-                buffer.writeInt2(frames[i_27_]);
+                buffer.writeInt(frames[i_27_]);
                 i = ++i_27_;
             }
             int i_28_ = i_27_ = 0;
@@ -115,7 +116,7 @@ public class AnimationDefinition {
         }
         if (loopDelay != -1) {
             buffer.writeByte(2);
-            buffer.writeShort2(loopDelay);
+            buffer.writeShort(loopDelay);
         }
         if (interleaveLeave != null) {
             buffer.writeByte(3);
@@ -136,11 +137,11 @@ public class AnimationDefinition {
         }
         if (rightHandEquip != -1) {
             buffer.writeByte(6);
-            buffer.writeShort2(rightHandEquip);
+            buffer.writeShort(rightHandEquip);
         }
         if (leftHandEquip != -1) {
             buffer.writeByte(7);
-            buffer.writeShort2(leftHandEquip);
+            buffer.writeShort(leftHandEquip);
         }
         if (loopCycles != 99) {
             buffer.writeByte(8);
