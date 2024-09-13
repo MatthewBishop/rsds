@@ -78,9 +78,9 @@ class SkinSaverThread extends Thread {
                     AnimFrameset class_n;
                     (class_n = new AnimFrameset()).load(GUI.cache, completed,
                             true);
-                    byte[] vals = new byte[class_n.buffer.offset];
+                    byte[] vals = new byte[class_n.buffer.getOffset()];
                     System.arraycopy(class_n.buffer.payload, 0, vals, 0,
-                            class_n.buffer.offset);
+                            class_n.buffer.getOffset());
                     FileUtils.write(file +
                             "/" + completed + ".dat", vals);
                     class_n.buffer = null;
@@ -119,9 +119,9 @@ class SkinSaverThread extends Thread {
                     AnimFrameset class_n;
                     (class_n = new AnimFrameset()).load(GUI.cache, completed,
                             true);
-                    byte[] is = new byte[class_n.buffer.offset];
+                    byte[] is = new byte[class_n.buffer.getOffset()];
                     System.arraycopy(class_n.buffer.payload, 0, is, 0,
-                            class_n.buffer.offset);
+                            class_n.buffer.getOffset());
                     byte[] vals = class_n.base.writeValues();
                     try {
                         RandomAccessFile file;

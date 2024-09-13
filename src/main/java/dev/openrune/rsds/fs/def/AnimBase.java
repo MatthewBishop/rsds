@@ -1,5 +1,6 @@
 package dev.openrune.rsds.fs.def;
 
+import com.displee.io.impl.InputBuffer;
 import com.displee.io.impl.OutputBuffer;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
@@ -15,7 +16,7 @@ public class AnimBase {
 
     public AnimBase(int i, byte[] data) {
         id = i;
-        Buffer buffer = new Buffer(data);
+        InputBuffer buffer = new InputBuffer(data);
         transforms = buffer.readUnsignedByte();
         frameMaps = new int[transforms][];
         shadow = new boolean[transforms];

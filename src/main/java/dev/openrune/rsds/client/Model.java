@@ -1,5 +1,6 @@
 package dev.openrune.rsds.client;
 
+import com.displee.io.impl.InputBuffer;
 import dev.openrune.rsds.fs.def.Animation;
 import dev.openrune.rsds.fs.def.Skins;
 import dev.openrune.rsds.io.Buffer;
@@ -144,8 +145,8 @@ public final class Model extends Renderable {
             class_i.an_int_440 = 0;
             class_i.an_int_445 = 0;
         } else {
-            Buffer class_k;
-            (class_k = new Buffer(is)).offset = is.length - 18;
+            InputBuffer class_k;
+            (class_k = new InputBuffer(is)).setOffset(is.length - 18);
             if (modelHeaders == null) {
                 resetModelHeaders(1);
             }
@@ -529,14 +530,14 @@ public final class Model extends Renderable {
     }
 
     public Model(byte[] is) {
-        Buffer class_k = new Buffer(is);
-        Buffer class_k_167_ = new Buffer(is);
-        Buffer class_k_168_ = new Buffer(is);
-        Buffer class_k_169_ = new Buffer(is);
-        Buffer class_k_170_ = new Buffer(is);
-        Buffer class_k_171_ = new Buffer(is);
-        Buffer class_k_172_ = new Buffer(is);
-        class_k.offset = is.length - 23;
+        InputBuffer class_k = new InputBuffer(is);
+        InputBuffer class_k_167_ = new InputBuffer(is);
+        InputBuffer class_k_168_ = new InputBuffer(is);
+        InputBuffer class_k_169_ = new InputBuffer(is);
+        InputBuffer class_k_170_ = new InputBuffer(is);
+        InputBuffer class_k_171_ = new InputBuffer(is);
+        InputBuffer class_k_172_ = new InputBuffer(is);
+        class_k.setOffset(is.length - 23);
         int i = class_k.readUnsignedShort();
         int i_173_ = class_k.readUnsignedShort();
         int i_174_ = class_k.readUnsignedByte();
@@ -556,9 +557,9 @@ public final class Model extends Renderable {
         } else {
             int i_179_ = 0;
             if (bool_178_) {
-                class_k.offset -= 7;
+                class_k.setOffset(class_k.getOffset() - 7);
                 i_179_ = class_k.readUnsignedByte();
-                class_k.offset += 6;
+                class_k.setOffset(class_k.getOffset() + 6);
             }
             if (i_179_ == 15) {
                 aBoolean_211 = true;
@@ -590,7 +591,7 @@ public final class Model extends Renderable {
             int[] is_208_ = new int[i_173_];
             if (i_174_ > 0) {
                 is_198_ = new byte[i_174_];
-                class_k.offset = 0;
+                class_k.setOffset(0);
                 int i_210_;
                 int i_209_ = i_210_ = 0;
                 while (i_209_ < i_174_) {
@@ -713,11 +714,11 @@ public final class Model extends Renderable {
                     is_199_ = new byte[i_192_];
                 }
             }
-            class_k.offset = i_212_;
-            class_k_167_.offset = i_224_;
-            class_k_168_.offset = i_225_;
-            class_k_169_.offset = i_226_;
-            class_k_170_.offset = i_218_;
+            class_k.setOffset(i_212_);
+            class_k_167_.setOffset(i_224_);
+            class_k_168_.setOffset(i_225_);
+            class_k_169_.setOffset(i_226_);
+            class_k_170_.setOffset(i_218_);
             int i_248_ = 0;
             int i_249_ = 0;
             int i_250_ = 0;
@@ -748,13 +749,13 @@ public final class Model extends Renderable {
                 }
                 i_251_ = ++i_252_;
             }
-            class_k.offset = i_223_;
-            class_k_167_.offset = i_214_;
-            class_k_168_.offset = i_216_;
-            class_k_169_.offset = i_219_;
-            class_k_170_.offset = i_217_;
-            class_k_171_.offset = i_221_;
-            class_k_172_.offset = i_222_;
+            class_k.setOffset(i_223_);
+            class_k_167_.setOffset(i_214_);
+            class_k_168_.setOffset(i_216_);
+            class_k_169_.setOffset(i_219_);
+            class_k_170_.setOffset(i_217_);
+            class_k_171_.setOffset(i_221_);
+            class_k_172_.setOffset(i_222_);
             int i_257_ = i_252_ = 0;
             while (i_257_ < i_173_) {
                 is_208_[i_252_] = class_k.readUnsignedShort();
@@ -789,8 +790,8 @@ public final class Model extends Renderable {
                 }
                 i_257_ = ++i_252_;
             }
-            class_k.offset = i_220_;
-            class_k_167_.offset = i_215_;
+            class_k.setOffset(i_220_);
+            class_k_167_.setOffset(i_215_);
             i_252_ = 0;
             int i_258_ = 0;
             int i_259_ = 0;
@@ -832,12 +833,12 @@ public final class Model extends Renderable {
                 }
                 i_261_ = ++i_262_;
             }
-            class_k.offset = i_227_;
-            class_k_167_.offset = i_228_;
-            class_k_168_.offset = i_230_;
-            class_k_169_.offset = i_231_;
-            class_k_170_.offset = i_232_;
-            class_k_171_.offset = i_233_;
+            class_k.setOffset(i_227_);
+            class_k_167_.setOffset(i_228_);
+            class_k_168_.setOffset(i_230_);
+            class_k_169_.setOffset(i_231_);
+            class_k_170_.setOffset(i_232_);
+            class_k_171_.setOffset(i_233_);
             int i_265_ = i_262_ = 0;
             while (i_265_ < i_174_) {
                 int i_266_;
@@ -976,16 +977,16 @@ public final class Model extends Renderable {
             anIntArray_153 = new int[modelCount];
         }
         modelColors = new int[modelCount];
-        Buffer class_k;
-        (class_k = new Buffer(class_i.aByteArray_442)).offset = class_i.an_int_444;
-        Buffer class_k_549_;
-        (class_k_549_ = new Buffer(class_i.aByteArray_442)).offset = class_i.an_int_439;
-        Buffer class_k_550_;
-        (class_k_550_ = new Buffer(class_i.aByteArray_442)).offset = class_i.an_int_441;
-        Buffer class_k_551_;
-        (class_k_551_ = new Buffer(class_i.aByteArray_442)).offset = class_i.an_int_448;
-        Buffer class_k_552_;
-        (class_k_552_ = new Buffer(class_i.aByteArray_442)).offset = class_i.an_int_451;
+        InputBuffer class_k;
+        (class_k = new InputBuffer(class_i.aByteArray_442)).setOffset(class_i.an_int_444);
+        InputBuffer class_k_549_;
+        (class_k_549_ = new InputBuffer(class_i.aByteArray_442)).setOffset(class_i.an_int_439);
+        InputBuffer class_k_550_;
+        (class_k_550_ = new InputBuffer(class_i.aByteArray_442)).setOffset(class_i.an_int_441);
+        InputBuffer class_k_551_;
+        (class_k_551_ = new InputBuffer(class_i.aByteArray_442)).setOffset(class_i.an_int_448);
+        InputBuffer class_k_552_;
+        (class_k_552_ = new InputBuffer(class_i.aByteArray_442)).setOffset(class_i.an_int_451);
         int i_553_ = 0;
         int i_554_ = 0;
         int i_555_ = 0;
@@ -1016,11 +1017,11 @@ public final class Model extends Renderable {
             }
             i_556_ = ++i_557_;
         }
-        class_k.offset = class_i.an_int_443;
-        class_k_549_.offset = class_i.an_int_438;
-        class_k_550_.offset = class_i.an_int_446;
-        class_k_551_.offset = class_i.an_int_447;
-        class_k_552_.offset = class_i.an_int_449;
+        class_k.setOffset(class_i.an_int_443);
+        class_k_549_.setOffset(class_i.an_int_438);
+        class_k_550_.setOffset(class_i.an_int_446);
+        class_k_551_.setOffset(class_i.an_int_447);
+        class_k_552_.setOffset(class_i.an_int_449);
         int i_562_ = i_557_ = 0;
         while (i_562_ < modelCount) {
             modelColors[i_557_] = class_k.readUnsignedShort();
@@ -1038,8 +1039,8 @@ public final class Model extends Renderable {
             }
             i_562_ = ++i_557_;
         }
-        class_k.offset = class_i.an_int_437;
-        class_k_549_.offset = class_i.an_int_450;
+        class_k.setOffset(class_i.an_int_437);
+        class_k_549_.setOffset(class_i.an_int_450);
         i_557_ = 0;
         int i_563_ = 0;
         int i_564_ = 0;
@@ -1081,7 +1082,7 @@ public final class Model extends Renderable {
             }
             i_566_ = ++i_567_;
         }
-        class_k.offset = class_i.an_int_452;
+        class_k.setOffset(class_i.an_int_452);
         int i_570_ = i_567_ = 0;
         while (i_570_ < anInt_186) {
             anIntArray_163[i_567_] = class_k.readUnsignedShort();
@@ -1588,14 +1589,14 @@ public final class Model extends Renderable {
     }
 
     public void method66(byte[] data, int i) {
-        Buffer buffer = new Buffer(data);
-        Buffer buffer_1 = new Buffer(data);
-        Buffer buffer_2 = new Buffer(data);
-        Buffer buffer_3 = new Buffer(data);
-        Buffer buffer_4 = new Buffer(data);
-        Buffer buffer_5 = new Buffer(data);
-        Buffer buffer_6 = new Buffer(data);
-        buffer.offset = data.length - 23;
+        InputBuffer buffer = new InputBuffer(data);
+        InputBuffer buffer_1 = new InputBuffer(data);
+        InputBuffer buffer_2 = new InputBuffer(data);
+        InputBuffer buffer_3 = new InputBuffer(data);
+        InputBuffer buffer_4 = new InputBuffer(data);
+        InputBuffer buffer_5 = new InputBuffer(data);
+        InputBuffer buffer_6 = new InputBuffer(data);
+        buffer.setOffset(data.length - 23);
         int i_6_ = buffer.readUnsignedShort();
         int i_7_ = buffer.readUnsignedShort();
         int i_8_ = buffer.readUnsignedByte();
@@ -1633,7 +1634,7 @@ public final class Model extends Renderable {
         int[] is_39_ = new int[i_7_];
         if (i_8_ > 0) {
             is_29_ = new byte[i_8_];
-            buffer.offset = 0;
+            buffer.setOffset(0);
             int i_41_;
             int i_40_ = i_41_ = 0;
             while (i_40_ < i_8_) {
@@ -1744,11 +1745,11 @@ public final class Model extends Renderable {
                 is_30_ = new byte[i_23_];
             }
         }
-        buffer.offset = i_43_;
-        buffer_1.offset = i_55_;
-        buffer_2.offset = i_56_;
-        buffer_3.offset = i_57_;
-        buffer_4.offset = i_49_;
+        buffer.setOffset(i_43_);
+        buffer_1.setOffset(i_55_);
+        buffer_2.setOffset(i_56_);
+        buffer_3.setOffset(i_57_);
+        buffer_4.setOffset(i_49_);
         int i_78_ = 0;
         int i_79_ = 0;
         int i_80_ = 0;
@@ -1779,13 +1780,13 @@ public final class Model extends Renderable {
             }
             i_81_ = ++i_82_;
         }
-        buffer.offset = i_54_;
-        buffer_1.offset = i_45_;
-        buffer_2.offset = i_47_;
-        buffer_3.offset = i_50_;
-        buffer_4.offset = i_48_;
-        buffer_5.offset = i_52_;
-        buffer_6.offset = i_53_;
+        buffer.setOffset(i_54_);
+        buffer_1.setOffset(i_45_);
+        buffer_2.setOffset(i_47_);
+        buffer_3.setOffset(i_50_);
+        buffer_4.setOffset(i_48_);
+        buffer_5.setOffset(i_52_);
+        buffer_6.setOffset(i_53_);
         int i_87_ = i_82_ = 0;
         while (i_87_ < i_7_) {
             is_39_[i_82_] = buffer.readUnsignedShort();
@@ -1820,8 +1821,8 @@ public final class Model extends Renderable {
             }
             i_87_ = ++i_82_;
         }
-        buffer.offset = i_51_;
-        buffer_1.offset = i_46_;
+        buffer.setOffset(i_51_);
+        buffer_1.setOffset(i_46_);
         i_82_ = 0;
         int i_88_ = 0;
         int i_89_ = 0;
@@ -1863,12 +1864,12 @@ public final class Model extends Renderable {
             }
             i_91_ = ++i_92_;
         }
-        buffer.offset = i_58_;
-        buffer_1.offset = i_59_;
-        buffer_2.offset = i_60_;
-        buffer_3.offset = i_61_;
-        buffer_4.offset = i_62_;
-        buffer_5.offset = i_63_;
+        buffer.setOffset(i_58_);
+        buffer_1.setOffset(i_59_);
+        buffer_2.setOffset(i_60_);
+        buffer_3.setOffset(i_61_);
+        buffer_4.setOffset(i_62_);
+        buffer_5.setOffset(i_63_);
         int i_95_ = i_92_ = 0;
         while (i_95_ < i_8_) {
             int i_96_;

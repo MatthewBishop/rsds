@@ -1,7 +1,6 @@
 package dev.openrune.rsds.fs.def;
 
 import com.displee.io.impl.InputBuffer;
-import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 
 public final class Animation {
@@ -25,10 +24,10 @@ public final class Animation {
             AnimFrameset class_n;
             (class_n = new AnimFrameset()).load(GUI.cache, id, true);
             byte[] is = class_n.base.writeValues();
-            byte[] is_0_ = new byte[class_n.buffer.offset];
+            byte[] is_0_ = new byte[class_n.buffer.getOffset()];
             System.arraycopy(class_n.buffer.payload, 0, is_0_, 0,
-                    class_n.buffer.offset);
-            Buffer buffer = new Buffer(is_0_);
+                    class_n.buffer.getOffset());
+            InputBuffer buffer = new InputBuffer(is_0_);
             Skins skins = new Skins(new InputBuffer(is));
             int i_1_ = buffer.readUnsignedShort();
             animationList[id] = new Animation[i_1_ * 3];

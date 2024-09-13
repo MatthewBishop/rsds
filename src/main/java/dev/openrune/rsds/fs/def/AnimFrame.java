@@ -1,5 +1,6 @@
 package dev.openrune.rsds.fs.def;
 
+import com.displee.io.impl.InputBuffer;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 
@@ -26,13 +27,13 @@ public class AnimFrame {
                      Buffer buffer) {
         showing = false;
         framemap = class_y;
-        Buffer buffer_2 = new Buffer(is);
-        Buffer bffer_3 = new Buffer(is);
+        InputBuffer buffer_2 = new InputBuffer(is);
+        InputBuffer bffer_3 = new InputBuffer(is);
         if (GUI.revision >= 605) {
             buffer_2.readUnsignedByte();
-            buffer_2.offset += 2;
+            buffer_2.setOffset(buffer_2.getOffset() + 2);
         } else {
-            buffer_2.offset = 2;
+            buffer_2.setOffset(2);
         }
         int i_2_ = buffer_2.readUnsignedByte();
         if (bool) {
@@ -41,7 +42,7 @@ public class AnimFrame {
         int len = 0;
         int prevOriginIndex = -1;
         int prevUsedOriginIndex = -1;
-        bffer_3.offset = buffer_2.offset + i_2_;
+        bffer_3.setOffset(buffer_2.getOffset() + i_2_);
         int i_7_;
         int i_6_ = i_7_ = 0;
         while (i_6_ < i_2_) {
@@ -128,7 +129,7 @@ public class AnimFrame {
             }
             i_6_ = ++i_7_;
         }
-        if (bffer_3.offset != is.length) {
+        if (bffer_3.getOffset() != is.length) {
             throw new RuntimeException();
         }
     }

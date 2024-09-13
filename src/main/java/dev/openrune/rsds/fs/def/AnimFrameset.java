@@ -1,6 +1,7 @@
 package dev.openrune.rsds.fs.def;
 
 import com.displee.cache.CacheLibrary;
+import com.displee.io.impl.InputBuffer;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 
@@ -28,10 +29,10 @@ public class AnimFrameset {
         while (is_3_.length > child) {
             byte[] data = cache.data(0, file,
                     children[child]);
-            int nextFile = (data[0] & 0xff) << 40 | data[1] & 0xff;
+            int nextFile = (data[0] & 0xff) << 8 | data[1] & 0xff;
             if (GUI.revision >= 605) {
-                Buffer buffer;
-                (buffer = new Buffer(data)).offset = 1;
+                InputBuffer buffer;
+                (buffer = new InputBuffer(data)).setOffset(1);
                 nextFile = buffer.readUnsignedShort();
             }
             byte[] is_6_ = cache.data(1, nextFile, 0);
