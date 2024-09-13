@@ -136,7 +136,7 @@ public class IdentityKit {
             int i_1_ = i_2_ = 0;
             while (i_1_ < i_0_) {
                 if (GUI.revision >= 696) {
-                    models[i_2_] = buffer.method229();
+                    models[i_2_] = buffer.readBigSmart();
                 } else {
                     models[i_2_] = buffer.readUnsignedShort();
                 }
@@ -168,7 +168,7 @@ public class IdentityKit {
             }
         } else if (opcode >= 60 && opcode < 70) {
             if (GUI.revision >= 696) {
-                chatheadModels[opcode - 60] = buffer.method229();
+                chatheadModels[opcode - 60] = buffer.readBigSmart();
             } else {
                 chatheadModels[opcode - 60] = buffer.readUnsignedShort();
             }

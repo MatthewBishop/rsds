@@ -152,13 +152,13 @@ public class GraphicDefinition {
     private void readValue(Buffer buffer, int opcode) {
         if (opcode == 1) {
             if (GUI.revision > 700) {
-                modelId = buffer.method229();
+                modelId = buffer.readBigSmart();
             } else {
                 modelId = buffer.readUnsignedShort();
             }
         } else if (opcode == 2) {
             if (GUI.revision > 700) {
-                animationId = buffer.method229();
+                animationId = buffer.readBigSmart();
             } else {
                 animationId = buffer.readUnsignedShort();
             }

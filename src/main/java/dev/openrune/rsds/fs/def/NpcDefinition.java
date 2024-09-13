@@ -179,7 +179,7 @@ public class NpcDefinition {
             int i_7_ = i_8_ = 0;
             while (i_7_ < i_6_) {
                 if (GUI.revision >= 667) {
-                    models[i_8_] = buffer.method229();
+                    models[i_8_] = buffer.readBigSmart();
                     if (models[i_8_] == 65535) {
                         models[i_8_] = -1;
                     }
@@ -247,7 +247,7 @@ public class NpcDefinition {
             int i_19_ = i_20_ = 0;
             while (i_19_ < i_18_) {
                 if (GUI.revision >= 667) {
-                    chatheadModels[i_20_] = buffer.method229();
+                    chatheadModels[i_20_] = buffer.readBigSmart();
                 } else {
                     chatheadModels[i_20_] = buffer.readUnsignedShort();
                 }
@@ -334,7 +334,7 @@ public class NpcDefinition {
             }
         } else if (opcode == 122) {
             if (GUI.revision >= 667) {
-                an_int_508 = buffer.method229();
+                an_int_508 = buffer.readBigSmart();
             } else {
                 an_int_508 = buffer.readUnsignedShort();
             }
@@ -370,13 +370,13 @@ public class NpcDefinition {
             buffer.readUnsignedShort();
         } else if (opcode == 137) {
             if (GUI.revision >= 667) {
-                buffer.method229();
+                buffer.readBigSmart();
             } else {
                 buffer.readUnsignedShort();
             }
         } else if (opcode == 138) {
             if (GUI.revision >= 667) {
-                buffer.method229();
+                buffer.readBigSmart();
             } else {
                 buffer.readUnsignedShort();
             }

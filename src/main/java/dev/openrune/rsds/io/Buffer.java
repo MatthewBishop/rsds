@@ -48,7 +48,7 @@ public class Buffer {
                 + (payload[offset - 1] & 0xff);
     }
 
-    public final int method229() {
+    public final int readBigSmart() {
         if (payload[offset] < 0) {
             return readInt3() & 0x7fffffff;
         }
