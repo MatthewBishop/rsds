@@ -91,7 +91,7 @@ public class AnimationDefinition {
 
     private void init(Buffer buffer) {
         int opcode;
-        while ((opcode = buffer.readUByte()) != 0) {
+        while ((opcode = buffer.readUnsignedByte()) != 0) {
             readValues(buffer, opcode);
         }
     }
@@ -241,7 +241,7 @@ public class AnimationDefinition {
                 int i_13_ = 0;
                 int i_14_ = i_12_;
                 while (i_14_ > i_13_) {
-                    is[i_13_] = buffer.readMediumInt3();
+                    is[i_13_] = buffer.read24BitInt();
                     i_13_++;
                     i_14_ = i_12_;
                 }
@@ -254,7 +254,7 @@ public class AnimationDefinition {
                     int i_18_;
                     if ((i_18_ = buffer.readUByte2()) > 0) {
                         anIntArrayArray_459[i_17_] = new int[i_18_];
-                        anIntArrayArray_459[i_17_][0] = buffer.readMediumInt3();
+                        anIntArrayArray_459[i_17_][0] = buffer.read24BitInt();
                         int i_20_;
                         int i_19_ = i_20_ = 1;
                         while (i_19_ < i_18_) {

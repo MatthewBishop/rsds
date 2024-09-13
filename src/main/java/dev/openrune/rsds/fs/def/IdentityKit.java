@@ -81,7 +81,7 @@ public class IdentityKit {
 
     private void readValues(Buffer buffer) {
         int opcode;
-        while ((opcode = buffer.readUByte()) != 0) {
+        while ((opcode = buffer.readUnsignedByte()) != 0) {
             readValue(buffer, opcode);
         }
     }

@@ -166,14 +166,14 @@ public class NpcDefinition {
 
     private void readValues(Buffer buffer) {
         int i;
-        while ((i = buffer.readUByte()) != 0) {
+        while ((i = buffer.readUnsignedByte()) != 0) {
             readValues(buffer, i);
         }
     }
 
     private void readValues(Buffer buffer, int opcode) {
         if (opcode == 1) {
-            int i_6_ = buffer.readUByte();
+            int i_6_ = buffer.readUnsignedByte();
             models = new int[i_6_];
             int i_8_;
             int i_7_ = i_8_ = 0;
@@ -191,7 +191,7 @@ public class NpcDefinition {
         } else if (opcode == 2) {
             name = buffer.readJString();
         } else if (opcode == 12) {
-            size = buffer.readUByte();
+            size = buffer.readUnsignedByte();
         } else if (opcode == 13) {
             standingAnimation = buffer.readUShort();
         } else if (opcode == 14) {
@@ -208,7 +208,7 @@ public class NpcDefinition {
         } else if (opcode >= 30 && opcode < 35) {
             actions[opcode - 30] = buffer.readJString();
         } else if (opcode == 40) {
-            int i_9_ = buffer.readUByte();
+            int i_9_ = buffer.readUnsignedByte();
             recolorToFind = new short[i_9_];
             recolorToReplace = new short[i_9_];
             int i_10_ = 0;
@@ -220,7 +220,7 @@ public class NpcDefinition {
                 i_11_ = i_9_;
             }
         } else if (opcode == 41) {
-            int i_12_ = buffer.readUByte();
+            int i_12_ = buffer.readUnsignedByte();
             retextureToFind = new short[i_12_];
             retextureToReplace = new short[i_12_];
             int i_14_;
@@ -231,7 +231,7 @@ public class NpcDefinition {
                 i_13_ = ++i_14_;
             }
         } else if (opcode == 42) {
-            int i_15_ = buffer.readUByte();
+            int i_15_ = buffer.readUnsignedByte();
             an_an_byte_array481_481 = new byte[i_15_];
             int i_16_ = 0;
             int i_17_ = i_15_;
@@ -241,7 +241,7 @@ public class NpcDefinition {
                 i_17_ = i_15_;
             }
         } else if (opcode == 60) {
-            int i_18_ = buffer.readUByte();
+            int i_18_ = buffer.readUnsignedByte();
             chatheadModels = new int[i_18_];
             int i_20_;
             int i_19_ = i_20_ = 0;
@@ -284,7 +284,7 @@ public class NpcDefinition {
             if (opcode == 118 && (i_21_ = buffer.readUShort()) == 65535) {
                 i_21_ = -1;
             }
-            int i_22_ = buffer.readUByte();
+            int i_22_ = buffer.readUnsignedByte();
             configs = new int[i_22_ + 2];
             int i_24_;
             int i_23_ = i_24_ = 0;
@@ -309,22 +309,22 @@ public class NpcDefinition {
             an_byte_485 = buffer.readByte();
             an_byte_522 = buffer.readByte();
         } else if (opcode == 115) {
-            an_short_490 = (short) (buffer.readUByte() * 4);
-            an_short_531 = (short) (buffer.readUByte() * 4);
+            an_short_490 = (short) (buffer.readUnsignedByte() * 4);
+            an_short_531 = (short) (buffer.readUnsignedByte() * 4);
         } else if (opcode == 119) {
             an_byte_483 = buffer.readByte();
         } else if (opcode == 120) {
             an_int_524 = buffer.readUShort();
             an_int_509 = buffer.readUShort();
             an_int_506 = buffer.readUShort();
-            an_int_494 = buffer.readUByte();
+            an_int_494 = buffer.readUnsignedByte();
         } else if (opcode == 121) {
             an_an_2Dims_int_array502_502 = new int[models.length][];
-            int i_25_ = buffer.readUByte();
+            int i_25_ = buffer.readUnsignedByte();
             int i_27_;
             int i_26_ = i_27_ = 0;
             while (i_26_ < i_25_) {
-                int i_28_ = buffer.readUByte();
+                int i_28_ = buffer.readUnsignedByte();
                 int[] is;
                 (is = an_an_2Dims_int_array502_502[i_28_] = new int[3])[0] = buffer
                         .readByte();
@@ -351,7 +351,7 @@ public class NpcDefinition {
             standingAnimation = class_a.anInt_383;
             walkingAnimation = class_a.anInt_381;
         } else if (opcode == 128) {
-            buffer.readUByte();
+            buffer.readUnsignedByte();
         } else if (opcode == 134) {
             if ((buffer.readUShort()) == 65535) {
             }
@@ -361,12 +361,12 @@ public class NpcDefinition {
             }
             if ((buffer.readUShort()) == 65535) {
             }
-            buffer.readUByte();
+            buffer.readUnsignedByte();
         } else if (opcode == 135) {
-            buffer.readUByte();
+            buffer.readUnsignedByte();
             buffer.readUShort();
         } else if (opcode == 136) {
-            buffer.readUByte();
+            buffer.readUnsignedByte();
             buffer.readUShort();
         } else if (opcode == 137) {
             if (GUI.revision >= 667) {
@@ -383,7 +383,7 @@ public class NpcDefinition {
         } else if (opcode == 139) {
             buffer.readUShort();
         } else if (opcode == 140) {
-            buffer.readUByte();
+            buffer.readUnsignedByte();
         } else if (opcode == 141) {
         } else if (opcode == 142) {
             buffer.readUShort();
@@ -398,7 +398,7 @@ public class NpcDefinition {
         } else if (opcode != 158 && opcode != 159) {
             if (opcode == 160) {
                 int i_45_;
-                int[] is = new int[i_45_ = buffer.readUByte()];
+                int[] is = new int[i_45_ = buffer.readUnsignedByte()];
                 int i_46_ = 0;
                 int i_47_ = i_45_;
                 while (i_47_ > i_46_) {
@@ -409,20 +409,20 @@ public class NpcDefinition {
             } else if (opcode == 161) {
             } else if (opcode == 162) {
             } else if (opcode == 163) {
-                buffer.readUByte();
+                buffer.readUnsignedByte();
             } else if (opcode == 164) {
                 buffer.readUShort();
                 buffer.readUShort();
             } else if (opcode == 165) {
-                buffer.readUByte();
+                buffer.readUnsignedByte();
             } else if (opcode == 168) {
-                buffer.readUByte();
+                buffer.readUnsignedByte();
             } else if (opcode == 249) {
-                int i_53_ = buffer.readUByte();
+                int i_53_ = buffer.readUnsignedByte();
                 int i_55_;
                 int i_54_ = i_55_ = 0;
                 while (i_54_ < i_53_) {
-                    boolean bool = buffer.readUByte() == 1;
+                    boolean bool = buffer.readUnsignedByte() == 1;
                     buffer.readMediumInt2();
                     if (!bool) {
                         buffer.int_method138();

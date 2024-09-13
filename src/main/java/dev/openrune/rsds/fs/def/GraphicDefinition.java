@@ -93,7 +93,7 @@ public class GraphicDefinition {
 
     private void readValues(Buffer buffer) {
         int opcode;
-        while ((opcode = buffer.readUByte()) != 0) {
+        while ((opcode = buffer.readUnsignedByte()) != 0) {
             readValue(buffer, opcode);
         }
     }
@@ -174,9 +174,9 @@ public class GraphicDefinition {
         } else if (opcode == 6) {
             rotation = buffer.readUShort();
         } else if (opcode == 7) {
-            ambient = buffer.readUByte();
+            ambient = buffer.readUnsignedByte();
         } else if (opcode == 8) {
-            contrast = buffer.readUByte();
+            contrast = buffer.readUnsignedByte();
         } else if (opcode == 9) {
             return;
         } else if (opcode == 10) {
@@ -194,7 +194,7 @@ public class GraphicDefinition {
         } else if (opcode == 16) {
             buffer.readInt3();
         } else if (opcode == 40) {
-            int i_6_ = buffer.readUByte();
+            int i_6_ = buffer.readUnsignedByte();
             recolorToFind = new short[i_6_];
             recolorToReplace = new short[i_6_];
             int i_8_;
@@ -205,7 +205,7 @@ public class GraphicDefinition {
                 i_7_ = ++i_8_;
             }
         } else if (opcode == 41) {
-            int i_9_ = buffer.readUByte();
+            int i_9_ = buffer.readUnsignedByte();
             textureToReplace = new short[i_9_];
             textureToFind = new short[i_9_];
             int i_10_ = 0;

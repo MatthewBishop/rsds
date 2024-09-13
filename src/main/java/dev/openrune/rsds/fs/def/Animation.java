@@ -29,14 +29,14 @@ public final class Animation {
                     class_n.buffer.offset);
             Buffer buffer = new Buffer(is_0_);
             Skins skins = new Skins(new Buffer(is));
-            int i_1_ = buffer.readUShort3();
+            int i_1_ = buffer.readUShort();
             animationList[id] = new Animation[i_1_ * 3];
             int[] is_2_ = new int[500];
             int[] scratchTranslatorX = new int[500];
             int[] scratchTranslatorY = new int[500];
             int[] scratchTranslatorZ = new int[500];
             for (int i_6_ = 0; i_6_ < i_1_; i_6_++) {
-                int frame = buffer.readUShort3();
+                int frame = buffer.readUShort();
                 Animation animation;
                 (animation = animationList[id][frame] = new Animation()).skins = skins;
                 int i_8_ = buffer.readUByte2();
