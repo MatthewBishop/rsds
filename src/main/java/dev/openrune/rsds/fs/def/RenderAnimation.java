@@ -275,9 +275,7 @@ public class RenderAnimation {
     private void load(CacheLibrary cache) {
         byte[] data;
         if ((data = cache.data(2, 32, file)) == null) {
-            System.out.println(new StringBuilder()
-                    .append("FAILED LOADING RENDERANIM ").append(file)
-                    .toString());
+            System.out.println("FAILED LOADING RENDERANIM " + file);
         } else {
             readValues(new Buffer(data));
             loaded = true;

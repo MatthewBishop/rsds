@@ -35,10 +35,8 @@ class NpcSaverThread extends Thread {
                         }
                         int completed = i_1_ / (NpcDefinitionFrame.anInt_629 - 1);
                         GUI.npcDefinitionFrame.setProgressBarValues(
-                                new StringBuilder()
-                                        .append("Dumping all npcs - ")
-                                        .append(completed).append("%")
-                                        .toString(), completed);
+                                "Dumping all npcs - " +
+                                        completed + "%", completed);
                         String string = GUI.npcDefinitionFrame
                                 .getNpcDefinitionAsString(i_0_);
                         BufferedWriter bufferedwriter;

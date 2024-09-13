@@ -17,10 +17,8 @@ class Thread_sub_130 extends Thread {
                     GUI.identityKitDefinitionFrame.model = GUI.identityKitDefinitionFrame.aRenderable_Sub_259
                             .getRotatedModel();
                     GUI.identityKitDefinitionFrame.aJLabel_43
-                            .setText(new StringBuilder()
-                                    .append("")
-                                    .append(GUI.identityKitDefinitionFrame.aRenderable_Sub_259.frameId)
-                                    .toString());
+                            .setText("" +
+                                    GUI.identityKitDefinitionFrame.aRenderable_Sub_259.frameId);
                     if (GUI.identityKitDefinitionFrame != null) {
 
                     }

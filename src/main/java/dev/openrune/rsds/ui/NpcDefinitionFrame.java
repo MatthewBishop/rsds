@@ -193,221 +193,208 @@ public class NpcDefinitionFrame extends JFrame {
                 .getText()
                 .replaceAll("tab/", "\t")
                 .replaceAll("id/",
-                        new StringBuilder().append("").append(id).toString());
+                        "" + id);
         String start = startTextField
                 .getText()
                 .replaceAll("tab/", "\t")
                 .replaceAll("id/",
-                        new StringBuilder().append("").append(id).toString());
+                        "" + id);
         String end = endTextField
                 .getText()
                 .replaceAll("tab/", "\t")
                 .replaceAll("id/",
-                        new StringBuilder().append("").append(id).toString());
+                        "" + id);
         NpcDefinition definition = NpcDefinition
                 .getDefinition(GUI.cache, id, true);
         String toWrite = "";
-        toWrite = new StringBuilder().append(toWrite).append(start)
-                .append("\n").toString();
+        toWrite = toWrite + start +
+                "\n";
         if (definition.name != null) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("name = \"").append(definition.name)
-                    .append("\";\n").toString();
+            toWrite = toWrite + prefix +
+                    "name = \"" + definition.name +
+                    "\";\n";
         }
         if (definition.models != null) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("componentModels = new int[]{").toString();
+            toWrite = toWrite + prefix +
+                    "componentModels = new int[]{";
             int model;
             int i_3_ = model = 0;
             while (i_3_ < definition.models.length - 1) {
-                toWrite = new StringBuilder().append(toWrite)
-                        .append(definition.models[model]).append(", ")
-                        .toString();
+                toWrite = toWrite +
+                        definition.models[model] + ", ";
                 i_3_ = ++model;
             }
-            toWrite = new StringBuilder()
-                    .append(toWrite)
-                    .append(definition.models[definition.models.length - 1])
-                    .append("};\n").toString();
+            toWrite = toWrite +
+                    definition.models[definition.models.length - 1] +
+                    "};\n";
         }
         if (definition.size != 1) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("aByte68 = ").append(definition.size)
-                    .append(";\n").toString();
+            toWrite = toWrite + prefix +
+                    "aByte68 = " + definition.size +
+                    ";\n";
         }
         if (definition.standingAnimation != -1) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("standAnimation = ")
-                    .append(definition.standingAnimation).append(";\n")
-                    .toString();
+            toWrite = toWrite + prefix +
+                    "standAnimation = " +
+                    definition.standingAnimation + ";\n";
         }
         if (definition.walkingAnimation != -1) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("walkAnimation = ")
-                    .append(definition.walkingAnimation).append(";\n")
-                    .toString();
+            toWrite = toWrite + prefix +
+                    "walkAnimation = " +
+                    definition.walkingAnimation + ";\n";
         }
         if (definition.rotate180Animation != -1) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("anInt58 = ").append(definition.rotate180Animation)
-                    .append(";\n").toString();
+            toWrite = toWrite + prefix +
+                    "anInt58 = " + definition.rotate180Animation +
+                    ";\n";
         }
         if (definition.rotateLeftAnimation != -1) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("anInt83 = ").append(definition.rotateLeftAnimation)
-                    .append(";\n").toString();
+            toWrite = toWrite + prefix +
+                    "anInt83 = " + definition.rotateLeftAnimation +
+                    ";\n";
         }
         if (definition.rotateRightAnimation != -1) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("anInt55 = ").append(definition.rotateRightAnimation)
-                    .append(";\n").toString();
+            toWrite = toWrite + prefix +
+                    "anInt55 = " + definition.rotateRightAnimation +
+                    ";\n";
         }
         if (definition.actions != null) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("actions = new String[]{").toString();
+            toWrite = toWrite + prefix +
+                    "actions = new String[]{";
             int action;
             int i_5_ = action = 0;
             while (i_5_ < definition.actions.length - 1) {
-                toWrite = new StringBuilder()
-                        .append(toWrite)
-                        .append(definition.actions[action] == null ? "null"
-                                : new StringBuilder().append("\"")
-                                .append(definition.actions[action])
-                                .append("\"").toString()).append(", ")
-                        .toString();
+                toWrite = toWrite +
+                        (definition.actions[action] == null ? "null"
+                                : "\"" +
+                                definition.actions[action] +
+                                "\"") +
+                        ", ";
                 i_5_ = ++action;
             }
-            toWrite = new StringBuilder().append(toWrite)
-                    .append(definition.actions[definition.actions.length - 1])
-                    .append("};\n").toString();
+            toWrite = toWrite +
+                    definition.actions[definition.actions.length - 1] +
+                    "};\n";
         }
         if (definition.recolorToFind != null) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("colour1 = new int[]{").toString();
+            toWrite = toWrite + prefix +
+                    "colour1 = new int[]{";
             int colour;
             int i_7_ = colour = 0;
             while (i_7_ < definition.recolorToFind.length - 1) {
-                toWrite = new StringBuilder().append(toWrite)
-                        .append(definition.recolorToFind[colour]).append(", ")
-                        .toString();
+                toWrite = toWrite +
+                        definition.recolorToFind[colour] + ", ";
                 i_7_ = ++colour;
             }
-            toWrite = new StringBuilder().append(toWrite)
-                    .append(definition.recolorToFind[definition.recolorToFind.length - 1])
-                    .append("};\n").toString();
+            toWrite = toWrite +
+                    definition.recolorToFind[definition.recolorToFind.length - 1] +
+                    "};\n";
         }
         if (definition.recolorToReplace != null) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("colour2 = new int[]{").toString();
+            toWrite = toWrite + prefix +
+                    "colour2 = new int[]{";
             int colour;
             int i_9_ = colour = 0;
             while (i_9_ < definition.recolorToReplace.length - 1) {
-                toWrite = new StringBuilder().append(toWrite)
-                        .append(definition.recolorToReplace[colour]).append(", ")
-                        .toString();
+                toWrite = toWrite +
+                        definition.recolorToReplace[colour] + ", ";
                 i_9_ = ++colour;
             }
-            toWrite = new StringBuilder().append(toWrite)
-                    .append(definition.recolorToReplace[definition.recolorToReplace.length - 1])
-                    .append("};\n").toString();
+            toWrite = toWrite +
+                    definition.recolorToReplace[definition.recolorToReplace.length - 1] +
+                    "};\n";
         }
         if (definition.chatheadModels != null) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("anIntArray73 = new int[]{").toString();
+            toWrite = toWrite + prefix +
+                    "anIntArray73 = new int[]{";
             int index;
             int i_11_ = index = 0;
             while (i_11_ < definition.chatheadModels.length - 1) {
-                toWrite = new StringBuilder().append(toWrite)
-                        .append(definition.chatheadModels[index])
-                        .append(", ").toString();
+                toWrite = toWrite +
+                        definition.chatheadModels[index] +
+                        ", ";
                 i_11_ = ++index;
             }
-            toWrite = new StringBuilder()
-                    .append(toWrite)
-                    .append(definition.chatheadModels[definition.chatheadModels.length - 1])
-                    .append(";\n").toString();
+            toWrite = toWrite +
+                    definition.chatheadModels[definition.chatheadModels.length - 1] +
+                    ";\n";
         }
         if (!definition.isMinimapVisible) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("aBoolean87 = ")
-                    .append(definition.isMinimapVisible).append(";\n")
-                    .toString();
+            toWrite = toWrite + prefix +
+                    "aBoolean87 = " +
+                    definition.isMinimapVisible + ";\n";
         }
         if (definition.combatLevel != -1) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("combatLevel = ").append(definition.combatLevel)
-                    .append(";\n").toString();
+            toWrite = toWrite + prefix +
+                    "combatLevel = " + definition.combatLevel +
+                    ";\n";
         }
         if (definition.widthScale != 128) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("anInt91 = ").append(definition.widthScale)
-                    .append(";\n").toString();
+            toWrite = toWrite + prefix +
+                    "anInt91 = " + definition.widthScale +
+                    ";\n";
         }
         if (definition.heightScale != 128) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("anInt86 = ").append(definition.heightScale)
-                    .append(";\n").toString();
+            toWrite = toWrite + prefix +
+                    "anInt86 = " + definition.heightScale +
+                    ";\n";
         }
         if (definition.hasRenderPriority) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("aBoolean93 = ")
-                    .append(definition.hasRenderPriority).append(";\n")
-                    .toString();
+            toWrite = toWrite + prefix +
+                    "aBoolean93 = " +
+                    definition.hasRenderPriority + ";\n";
         }
         if (definition.ambient != 0) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("anInt85 = ").append(definition.ambient)
-                    .append(";\n").toString();
+            toWrite = toWrite + prefix +
+                    "anInt85 = " + definition.ambient +
+                    ";\n";
         }
         if (definition.contrast != 0) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("anInt92 = ").append(definition.contrast)
-                    .append(";\n").toString();
+            toWrite = toWrite + prefix +
+                    "anInt92 = " + definition.contrast +
+                    ";\n";
         }
         if (definition.headIconSprite != -1) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("anInt75 = ").append(definition.headIconSprite)
-                    .append(";\n").toString();
+            toWrite = toWrite + prefix +
+                    "anInt75 = " + definition.headIconSprite +
+                    ";\n";
         }
         if (definition.rotationSpeed != 32) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("anInt79 = ").append(definition.rotationSpeed)
-                    .append(";\n").toString();
+            toWrite = toWrite + prefix +
+                    "anInt79 = " + definition.rotationSpeed +
+                    ";\n";
         }
         if (definition.varbitId != -1) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("anInt57 = ").append(definition.varbitId)
-                    .append(";\n").toString();
+            toWrite = toWrite + prefix +
+                    "anInt57 = " + definition.varbitId +
+                    ";\n";
         }
         if (definition.varpIndex != -1) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("anInt59 = ").append(definition.varpIndex)
-                    .append(";\n").toString();
+            toWrite = toWrite + prefix +
+                    "anInt59 = " + definition.varpIndex +
+                    ";\n";
         }
         if (definition.configs != null) {
-            toWrite = new StringBuilder().append(toWrite).append(prefix)
-                    .append("childrenIDs = new int[]{").toString();
+            toWrite = toWrite + prefix +
+                    "childrenIDs = new int[]{";
             int childId;
             int i_13_ = childId = 0;
             while (i_13_ < definition.configs.length - 1) {
-                toWrite = new StringBuilder().append(toWrite)
-                        .append(definition.configs[childId]).append(", ")
-                        .toString();
+                toWrite = toWrite +
+                        definition.configs[childId] + ", ";
                 i_13_ = ++childId;
             }
-            toWrite = new StringBuilder()
-                    .append(toWrite)
-                    .append(definition.configs[definition.configs.length - 1])
-                    .append("};\n").toString();
+            toWrite = toWrite +
+                    definition.configs[definition.configs.length - 1] +
+                    "};\n";
             if (!definition.isInteractable) {
-                toWrite = new StringBuilder().append(toWrite).append(prefix)
-                        .append("aBoolean84 = ")
-                        .append(definition.isInteractable).append(";\n")
-                        .toString();
+                toWrite = toWrite + prefix +
+                        "aBoolean84 = " +
+                        definition.isInteractable + ";\n";
             }
         }
-        return toWrite = new StringBuilder().append(toWrite).append(end)
-                .append("\n").toString();
+        return toWrite = toWrite + end +
+                "\n";
     }
 
     private void writeNpcDefinition(ActionEvent actionevent) {
@@ -453,8 +440,7 @@ public class NpcDefinitionFrame extends JFrame {
 
     private void void_method15(ActionEvent actionevent) {
         int i = Integer.parseInt(an_JTextField_628.getText()) - 1;
-        an_JTextField_628.setText(new StringBuilder().append(i).append("")
-                .toString());
+        an_JTextField_628.setText(i + "");
         an_g_601 = new Renderable_Sub(definition.o_method159(),
                 Integer.parseInt(an_JTextField_628.getText()));
     }
@@ -487,12 +473,11 @@ public class NpcDefinitionFrame extends JFrame {
                     .getElementAt(an_JList_619.getAnchorSelectionIndex())
                     .toString();
             npcId = Integer.parseInt(string);
-            an_JLabel_631.setText(new StringBuilder().append("").append(npcId)
-                    .toString());
+            an_JLabel_631.setText("" + npcId);
             definition = NpcDefinition.getDefinition(GUI.cache,
                     npcId, true);
-            an_JTextField_628.setText(new StringBuilder().append("")
-                    .append(definition.standingAnimation).toString());
+            an_JTextField_628.setText("" +
+                    definition.standingAnimation);
             displayDefinitionOnScreen();
             an_g_601 = new Renderable_Sub(definition.o_method159(),
                     Integer.parseInt(an_JTextField_628.getText()));
@@ -509,15 +494,13 @@ public class NpcDefinitionFrame extends JFrame {
     public void method30(CacheLibrary cache) {
         Archive lastArchive = cache.index(18).last();
         anInt_629 = (lastArchive.getId() * 128) + lastArchive.files().length;
-        statusLabel.setText(new StringBuilder().append("").append(anInt_629)
-                .toString());
+        statusLabel.setText("" + anInt_629);
         final int i;
         final String[] strings = new String[i = anInt_629];
         int i_35_;
         int i_34_ = i_35_ = 0;
         while (i_34_ < i) {
-            strings[i_35_] = new StringBuilder().append("").append(i_35_)
-                    .toString();
+            strings[i_35_] = "" + i_35_;
             i_34_ = ++i_35_;
         }
         an_JList_619.setModel(new AbstractListModel() {
@@ -541,8 +524,7 @@ public class NpcDefinitionFrame extends JFrame {
         });
         npcId = 0;
         an_JList_619.setSelectedIndex(npcId);
-        an_JLabel_631.setText(new StringBuilder().append("").append(npcId)
-                .toString());
+        an_JLabel_631.setText("" + npcId);
         NpcDefinition.definitionMap = new HashMap();
         void_method65();
         Model.resetModelHeaders(1);
@@ -1206,8 +1188,7 @@ public class NpcDefinitionFrame extends JFrame {
 
     private void void_method9(ActionEvent actionevent) {
         int i = Integer.parseInt(an_JTextField_628.getText()) + 1;
-        an_JTextField_628.setText(new StringBuilder().append(i).append("")
-                .toString());
+        an_JTextField_628.setText(i + "");
         an_g_601 = new Renderable_Sub(definition.o_method159(),
                 Integer.parseInt(an_JTextField_628.getText()));
     }

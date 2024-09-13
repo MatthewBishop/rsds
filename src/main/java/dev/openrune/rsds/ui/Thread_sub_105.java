@@ -17,10 +17,8 @@ class Thread_sub_105 extends Thread {
                     GUI.graphicDefinitionFrame.model = GUI.graphicDefinitionFrame.animableObject
                             .getRotatedModel();
                     GUI.graphicDefinitionFrame.aJLabel_738
-                            .setText(new StringBuilder()
-                                    .append("")
-                                    .append(GUI.graphicDefinitionFrame.animableObject.elapsedFrames)
-                                    .toString());
+                            .setText("" +
+                                    GUI.graphicDefinitionFrame.animableObject.elapsedFrames);
                     if (GUI.graphicDefinitionFrame != null) {
                         /* empty */
                     }

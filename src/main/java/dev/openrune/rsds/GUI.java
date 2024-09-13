@@ -130,8 +130,8 @@ public class GUI extends JFrame {
                 return;
             }
             GUI.revision = revision;
-            buildTypeLabel.setText(new StringBuilder().append("")
-                    .append(GUI.revision).toString());
+            buildTypeLabel.setText("" +
+                    GUI.revision);
         }
     }
 
@@ -190,18 +190,17 @@ public class GUI extends JFrame {
             File file = fileChooser.getSelectedFile();
             if (file.isDirectory()) {
                 cache = new CacheLibrary(file.getAbsolutePath(), false, null);
-                managersTypeLabel.setText(new StringBuilder().append("")
-                        .append(cache.indices().length).toString());
+                managersTypeLabel.setText("" +
+                        cache.indices().length);
                 int i = 400;
                 int i_10_ = i;
                 while (i_10_ < 900) {
                     if (file.getAbsolutePath()
                             .contains(
-                                    new StringBuilder().append("").append(i)
-                                            .toString())) {
+                                    "" + i)) {
                         revision = i;
-                        buildTypeLabel.setText(new StringBuilder().append("")
-                                .append(revision).toString());
+                        buildTypeLabel.setText("" +
+                                revision);
                     }
                     i_10_ = ++i;
                 }

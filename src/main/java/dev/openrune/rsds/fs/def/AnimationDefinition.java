@@ -300,9 +300,7 @@ public class AnimationDefinition {
             anIntArray_456[i_26_] = buffer.readUShort2();
             anIntArray_468[i_26_] = buffer.readUShort2();
         } else {
-            System.out.println(new StringBuilder()
-                    .append("Unrecognized AnimDef opcode: ").append(opcode)
-                    .toString());
+            System.out.println("Unrecognized AnimDef opcode: " + opcode);
         }
     }
 
@@ -321,8 +319,7 @@ public class AnimationDefinition {
         byte[] buffer;
         if ((buffer = cache.data(20, getParentFile(file),
                 getChildFile(file))) == null) {
-            System.out.println(new StringBuilder()
-                    .append("FAILED LOADING ANIMDEF ").append(file).toString());
+            System.out.println("FAILED LOADING ANIMDEF " + file);
         } else {
             init(new Buffer(buffer));
             initialized = true;

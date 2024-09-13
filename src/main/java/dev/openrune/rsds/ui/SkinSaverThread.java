@@ -34,17 +34,15 @@ class SkinSaverThread extends Thread {
                     }
                     int percentage = tmp / (SkinlistFrame.anInt_82 - 1);
                     GUI.skinlistFrame.updateProgressBar(
-                            new StringBuilder()
-                                    .append("Packing All SkinLists - ")
-                                    .append(percentage).append("%").toString(),
+                            "Packing All SkinLists - " +
+                                    percentage + "%",
                             percentage);
                     AnimFrameset class_n;
                     (class_n = new AnimFrameset()).load(GUI.cache, completed,
                             false);
                     byte[] vals = class_n.base.writeValues();
-                    FileUtils.write(new StringBuilder().append(file)
-                            .append("/").append(completed).append(".dat")
-                            .toString(), vals);
+                    FileUtils.write(file +
+                            "/" + completed + ".dat", vals);
                 } catch (Exception exception) {
                     exception.printStackTrace();
                 }
@@ -75,18 +73,16 @@ class SkinSaverThread extends Thread {
                         /* empty */
                     }
                     int percentage = tmp / (SkinlistFrame.anInt_82 - 1);
-                    GUI.skinlistFrame.updateProgressBar(new StringBuilder()
-                            .append("Packing All Frames - ").append(percentage)
-                            .append("%").toString(), percentage);
+                    GUI.skinlistFrame.updateProgressBar("Packing All Frames - " + percentage +
+                            "%", percentage);
                     AnimFrameset class_n;
                     (class_n = new AnimFrameset()).load(GUI.cache, completed,
                             true);
                     byte[] vals = new byte[class_n.buffer.offset];
                     System.arraycopy(class_n.buffer.payload, 0, vals, 0,
                             class_n.buffer.offset);
-                    FileUtils.write(new StringBuilder().append(file)
-                            .append("/").append(completed).append(".dat")
-                            .toString(), vals);
+                    FileUtils.write(file +
+                            "/" + completed + ".dat", vals);
                     class_n.buffer = null;
                 } catch (Exception exception) {
                     exception.printStackTrace();
@@ -118,9 +114,8 @@ class SkinSaverThread extends Thread {
                         /* empty */
                     }
                     int percentage = tmp / (SkinlistFrame.anInt_82 - 1);
-                    GUI.skinlistFrame.updateProgressBar(new StringBuilder()
-                            .append("Packing All Files - ").append(percentage)
-                            .append("%").toString(), percentage);
+                    GUI.skinlistFrame.updateProgressBar("Packing All Files - " + percentage +
+                            "%", percentage);
                     AnimFrameset class_n;
                     (class_n = new AnimFrameset()).load(GUI.cache, completed,
                             true);
@@ -130,9 +125,8 @@ class SkinSaverThread extends Thread {
                     byte[] vals = class_n.base.writeValues();
                     try {
                         RandomAccessFile file;
-                        (file = new RandomAccessFile(new StringBuilder()
-                                .append(this.file).append("/")
-                                .append(completed).append(".dat").toString(),
+                        (file = new RandomAccessFile(this.file + "/" +
+                                completed + ".dat",
                                 "rw")).write(vals);
                         file.write(is);
                         file.close();

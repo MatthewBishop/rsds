@@ -41,9 +41,8 @@ class GraphicSaverThread extends Thread {
                     int percentage = tmp
                             / (GraphicDefinitionFrame.totalGraphicCount - 1);
                     GUI.graphicDefinitionFrame.updateProgessBar(
-                            new StringBuilder()
-                                    .append("Dumping all graphics - ")
-                                    .append(percentage).append("%").toString(),
+                            "Dumping all graphics - " +
+                                    percentage + "%",
                             percentage);
                     String string = GUI.graphicDefinitionFrame
                             .getDefinitionAsCode(completed);
@@ -70,18 +69,16 @@ class GraphicSaverThread extends Thread {
             int i_3_ = id = 0;
             while (i_3_ < i) {
                 int completed = id * 100 / (i - 1);
-                GUI.graphicDefinitionFrame.updateProgessBar(new StringBuilder()
-                        .append("Packing spotanim.dat - ").append(completed)
-                        .append("%").toString(), completed);
+                GUI.graphicDefinitionFrame.updateProgessBar("Packing spotanim.dat - " + completed +
+                        "%", completed);
                 GraphicDefinition.getDefinition(GUI.cache, id, true)
                         .writeValues(buffer);
                 i_3_ = ++id;
             }
             byte[] bytes = new byte[buffer.offset];
             System.arraycopy(buffer.payload, 0, bytes, 0, buffer.offset);
-            System.out.println(new StringBuilder()
-                    .append("spotanim.dat size: ").append(buffer.offset / 1024)
-                    .append("KB").toString());
+            System.out.println("spotanim.dat size: " + buffer.offset / 1024 +
+                    "KB");
             FileUtils.write(file.getAbsolutePath(), bytes);
         }
         file = null;

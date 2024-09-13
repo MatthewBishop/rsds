@@ -173,9 +173,7 @@ public class IdentityKit {
                 chatheadModels[opcode - 60] = buffer.readUnsignedShort();
             }
         } else {
-            System.out.println(new StringBuilder()
-                    .append("Unrecognized IDKdef opcode: ").append(opcode)
-                    .toString());
+            System.out.println("Unrecognized IDKdef opcode: " + opcode);
         }
     }
 
@@ -187,8 +185,7 @@ public class IdentityKit {
     private void load(CacheLibrary cache) {
         byte[] data;
         if ((data = cache.data(2, 3, file)) == null) {
-            System.out.println(new StringBuilder()
-                    .append("FAILED LOADING IDKDEF ").append(file).toString());
+            System.out.println("FAILED LOADING IDKDEF " + file);
         } else {
             readValues(new Buffer(data));
             loaded = true;

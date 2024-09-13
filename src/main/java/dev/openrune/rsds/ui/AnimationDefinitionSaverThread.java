@@ -38,9 +38,8 @@ class AnimationDefinitionSaverThread extends Thread {
                     int percentage = compl
                             / (AnimationDefinitionFrame.totalAnimationCount - 1);
                     GUI.animationDefinitionFrame.updateProgressBar(
-                            new StringBuilder()
-                                    .append("Dumping all animations - ")
-                                    .append(percentage).append("%").toString(),
+                            "Dumping all animations - " +
+                                    percentage + "%",
                             percentage);
                     String string = GUI.animationDefinitionFrame
                             .getDefinitionAsJavaCode(completed);
@@ -67,16 +66,16 @@ class AnimationDefinitionSaverThread extends Thread {
             while (completed < count) {
                 int packed = tmp * 100 / (count - 1);
                 GUI.animationDefinitionFrame.updateProgressBar(
-                        new StringBuilder().append("Packing seq.dat - ")
-                                .append(packed).append("%").toString(), packed);
+                        "Packing seq.dat - " +
+                                packed + "%", packed);
                 AnimationDefinition.getDefinition(GUI.cache, tmp, true)
                         .void_method157(buffer);
                 completed = ++tmp;
             }
             byte[] bytes = new byte[buffer.offset];
             System.arraycopy(buffer.payload, 0, bytes, 0, buffer.offset);
-            System.out.println(new StringBuilder().append("seq.dat size: ")
-                    .append(buffer.offset / 1024).append("KB").toString());
+            System.out.println("seq.dat size: " +
+                    buffer.offset / 1024 + "KB");
             FileUtils.write(outFile.getAbsolutePath(), bytes);
         }
         outFile = null;

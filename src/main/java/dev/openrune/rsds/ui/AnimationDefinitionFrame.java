@@ -109,128 +109,111 @@ public class AnimationDefinitionFrame extends JFrame {
         AnimationDefinition definition = AnimationDefinition
                 .getDefinition(GUI.cache, id, true);
         String definitionAsString = "";
-        definitionAsString = new StringBuilder().append(definitionAsString)
-                .append(idFieldText).append("\n").toString();
-        definitionAsString = new StringBuilder().append(definitionAsString)
-                .append(animFieldText).append("id = ").append(id).append(";\n")
-                .toString();
+        definitionAsString = definitionAsString +
+                idFieldText + "\n";
+        definitionAsString = definitionAsString +
+                animFieldText + "id = " + id + ";\n";
         if (definition.frames != null) {
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(animFieldText).append("fileId = ")
-                    .append(definition.frames[0] >> 16).append(";\n")
-                    .toString();
+            definitionAsString = definitionAsString +
+                    animFieldText + "fileId = " +
+                    (definition.frames[0] >> 16) + ";\n";
         }
-        definitionAsString = new StringBuilder().append(definitionAsString)
-                .append(animFieldText).append("frameCount = ")
-                .append(definition.frameCount).append(";\n").toString();
+        definitionAsString = definitionAsString +
+                animFieldText + "frameCount = " +
+                definition.frameCount + ";\n";
         if (animationDefinition == null) {
             animationDefinition = AnimationDefinition.getDefinition(
                     GUI.cache, 20000, false);
         }
         if (definition.loopCycles != animationDefinition.loopCycles) {
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(animFieldText).append("loopCycles = ")
-                    .append(definition.loopCycles).append(";\n").toString();
+            definitionAsString = definitionAsString +
+                    animFieldText + "loopCycles = " +
+                    definition.loopCycles + ";\n";
         }
         if (definition.loopDelay != animationDefinition.loopDelay) {
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(animFieldText).append("loopDelay = ")
-                    .append(definition.loopDelay).append(";\n").toString();
+            definitionAsString = definitionAsString +
+                    animFieldText + "loopDelay = " +
+                    definition.loopDelay + ";\n";
         }
         if (definition.forcedPriority != animationDefinition.forcedPriority) {
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(animFieldText).append("priority = ")
-                    .append(definition.forcedPriority).append(";\n").toString();
+            definitionAsString = definitionAsString +
+                    animFieldText + "priority = " +
+                    definition.forcedPriority + ";\n";
         }
         if (definition.rightHandEquip != animationDefinition.rightHandEquip) {
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(animFieldText).append("rightHandEquip = ")
-                    .append(definition.rightHandEquip).append(";\n").toString();
+            definitionAsString = definitionAsString +
+                    animFieldText + "rightHandEquip = " +
+                    definition.rightHandEquip + ";\n";
         }
         if (definition.leftHandEquip != animationDefinition.leftHandEquip) {
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(animFieldText).append("leftHandEquip = ")
-                    .append(definition.leftHandEquip).append(";\n").toString();
+            definitionAsString = definitionAsString +
+                    animFieldText + "leftHandEquip = " +
+                    definition.leftHandEquip + ";\n";
         }
         if (definition.stretches != animationDefinition.stretches) {
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(animFieldText).append("aBoolean358 = ")
-                    .append(definition.stretches).append(";\n")
-                    .toString();
+            definitionAsString = definitionAsString +
+                    animFieldText + "aBoolean358 = " +
+                    definition.stretches + ";\n";
         }
         if (definition.client_anInt363 != animationDefinition.client_anInt363) {
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(animFieldText).append("anInt363 = ")
-                    .append(definition.client_anInt363).append(";\n")
-                    .toString();
+            definitionAsString = definitionAsString +
+                    animFieldText + "anInt363 = " +
+                    definition.client_anInt363 + ";\n";
         }
         if (definition.client_anInt364 != animationDefinition.client_anInt364) {
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(animFieldText).append("anInt364 = ")
-                    .append(definition.client_anInt364).append(";\n")
-                    .toString();
+            definitionAsString = definitionAsString +
+                    animFieldText + "anInt364 = " +
+                    definition.client_anInt364 + ";\n";
         }
         if (definition.client_anInt365 != animationDefinition.client_anInt365) {
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(animFieldText).append("anInt365 = ")
-                    .append(definition.client_anInt365).append(";\n")
-                    .toString();
+            definitionAsString = definitionAsString +
+                    animFieldText + "anInt365 = " +
+                    definition.client_anInt365 + ";\n";
         }
         if (definition.delays != null) {
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(animFieldText).append("delays = new int[]{")
-                    .toString();
+            definitionAsString = definitionAsString +
+                    animFieldText + "delays = new int[]{";
             int delay;
             int i_17_ = delay = 0;
             while (i_17_ < definition.delays.length - 1) {
-                definitionAsString = new StringBuilder()
-                        .append(definitionAsString)
-                        .append(definition.delays[delay]).append(", ")
-                        .toString();
+                definitionAsString = definitionAsString +
+                        definition.delays[delay] + ", ";
                 i_17_ = ++delay;
             }
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(definition.delays[definition.delays.length - 1])
-                    .append("};\n").toString();
+            definitionAsString = definitionAsString +
+                    definition.delays[definition.delays.length - 1] +
+                    "};\n";
         }
         if (definition.frames != null) {
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(animFieldText).append("frames = new int[]{")
-                    .toString();
+            definitionAsString = definitionAsString +
+                    animFieldText + "frames = new int[]{";
             int frame;
             int i_19_ = frame = 0;
             while (i_19_ < definition.frames.length - 1) {
-                definitionAsString = new StringBuilder()
-                        .append(definitionAsString)
-                        .append(definition.frames[frame]).append(", ")
-                        .toString();
+                definitionAsString = definitionAsString +
+                        definition.frames[frame] + ", ";
                 i_19_ = ++frame;
             }
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(definition.frames[definition.frames.length - 1])
-                    .append("};\n").toString();
+            definitionAsString = definitionAsString +
+                    definition.frames[definition.frames.length - 1] +
+                    "};\n";
         }
         if (definition.interleaveLeave != null) {
-            definitionAsString = new StringBuilder().append(definitionAsString)
-                    .append(animFieldText).append("anIntArray357 = new int[]{")
-                    .toString();
+            definitionAsString = definitionAsString +
+                    animFieldText + "anIntArray357 = new int[]{";
             int index;
             int i_21_ = index = 0;
             while (i_21_ < definition.interleaveLeave.length - 1) {
-                definitionAsString = new StringBuilder()
-                        .append(definitionAsString)
-                        .append(definition.interleaveLeave[index])
-                        .append(", ").toString();
+                definitionAsString = definitionAsString +
+                        definition.interleaveLeave[index] +
+                        ", ";
                 i_21_ = ++index;
             }
-            definitionAsString = new StringBuilder()
-                    .append(definitionAsString)
-                    .append(definition.interleaveLeave[definition.interleaveLeave.length - 1])
-                    .append("};\n").toString();
+            definitionAsString = definitionAsString +
+                    definition.interleaveLeave[definition.interleaveLeave.length - 1] +
+                    "};\n";
         }
-        return definitionAsString = new StringBuilder()
-                .append(definitionAsString).append(breakFieldText).append("\n")
-                .toString();
+        return definitionAsString = definitionAsString + breakFieldText + "\n";
     }
 
     private void void_method102(KeyEvent keyevent) {
@@ -300,8 +283,8 @@ public class AnimationDefinitionFrame extends JFrame {
                     .getElementAt(an_JList_320.getAnchorSelectionIndex())
                     .toString();
             anInt_313 = Integer.parseInt(string);
-            an_JLabel_308.setText(new StringBuilder().append("")
-                    .append(anInt_313).toString());
+            an_JLabel_308.setText("" +
+                    anInt_313);
             setViewAsCompilableCode();
         }
     }
@@ -691,15 +674,14 @@ public class AnimationDefinitionFrame extends JFrame {
     public void method30(CacheLibrary cache) {
         Archive lastArchive = cache.index(20).last();
         totalAnimationCount = (lastArchive.getId() * 128) + lastArchive.files().length;
-        an_JLabel_322.setText(new StringBuilder().append("")
-                .append(totalAnimationCount).toString());
+        an_JLabel_322.setText("" +
+                totalAnimationCount);
         final int count = totalAnimationCount;
         final String[] strings = new String[count];
         int index;
         int i_8_ = index = 0;
         while (i_8_ < count) {
-            strings[index] = new StringBuilder().append("").append(index)
-                    .toString();
+            strings[index] = "" + index;
             i_8_ = ++index;
         }
         an_JList_320.setModel(new AbstractListModel() {
@@ -714,8 +696,7 @@ public class AnimationDefinitionFrame extends JFrame {
         });
         anInt_313 = 0;
         an_JList_320.setSelectedIndex(anInt_313);
-        an_JLabel_308.setText(new StringBuilder().append("").append(anInt_313)
-                .toString());
+        an_JLabel_308.setText("" + anInt_313);
         AnimationDefinition.caches = new HashMap();
         animationDefinition = AnimationDefinition.getDefinition(
                 GUI.cache, 20000, false);

@@ -194,8 +194,7 @@ public class SkinlistFrame extends JFrame {
                     .getElementAt(aJList_72.getAnchorSelectionIndex())
                     .toString();
             anInt_69 = Integer.parseInt(string);
-            aJLabel_80.setText(new StringBuilder().append("").append(anInt_69)
-                    .toString());
+            aJLabel_80.setText("" + anInt_69);
         }
     }
 
@@ -486,15 +485,13 @@ public class SkinlistFrame extends JFrame {
     @SuppressWarnings({"rawtypes", "unchecked"})
     public void method30(CacheLibrary class_n) {
         anInt_82 = class_n.index(0).archives().length;
-        aJLabel_73.setText(new StringBuilder().append("").append(anInt_82)
-                .toString());
+        aJLabel_73.setText("" + anInt_82);
         final int i;
         final String[] strings = new String[i = anInt_82];
         int i_10_;
         int i_9_ = i_10_ = 0;
         while (i_9_ < i) {
-            strings[i_10_] = new StringBuilder().append("").append(i_10_)
-                    .toString();
+            strings[i_10_] = "" + i_10_;
             i_9_ = ++i_10_;
         }
         aJList_72.setModel(new AbstractListModel() {
@@ -518,7 +515,6 @@ public class SkinlistFrame extends JFrame {
         });
         anInt_69 = 0;
         aJList_72.setSelectedIndex(anInt_69);
-        aJLabel_80.setText(new StringBuilder().append("").append(anInt_69)
-                .toString());
+        aJLabel_80.setText("" + anInt_69);
     }
 }

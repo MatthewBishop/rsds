@@ -22,8 +22,8 @@ public class FileUtils {
             datainputstream.close();
             is = bytes;
         } catch (Exception exception) {
-            System.out.println(new StringBuilder().append("Read Error: ")
-                    .append(string).toString());
+            System.out.println("Read Error: " +
+                    string);
             return null;
         }
         return is;
@@ -37,8 +37,8 @@ public class FileUtils {
             fileoutputstream.close();
         } catch (Throwable throwable) {
             throwable.printStackTrace();
-            System.out.println(new StringBuilder().append("Write Error: ")
-                    .append(file).toString());
+            System.out.println("Write Error: " +
+                    file);
         }
     }
 

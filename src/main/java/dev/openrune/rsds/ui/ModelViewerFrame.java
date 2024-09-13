@@ -181,12 +181,12 @@ public class ModelViewerFrame extends JFrame {
                     .getElementAt(an_JList_87.getAnchorSelectionIndex())
                     .toString();
             an_int_109 = Integer.parseInt(string);
-            an_JLabel_96.setText(new StringBuilder().append("")
-                    .append(an_int_109).toString());
+            an_JLabel_96.setText("" +
+                    an_int_109);
             byte[] is;
             if ((is = GUI.cache.data(7, an_int_109, 0)) == null) {
-                System.out.println(new StringBuilder().append("model")
-                        .append(an_int_109).append(" data is null").toString());
+                System.out.println("model" +
+                        an_int_109 + " data is null");
             }
             Model var_a_sub_46;
             if (is[is.length - 1] == -1 && is[is.length - 2] == -1) {
@@ -474,15 +474,13 @@ public class ModelViewerFrame extends JFrame {
     @SuppressWarnings({"rawtypes", "unchecked"})
     public void void_method30(CacheLibrary class_n) {
         an_int_93 = class_n.index(7).archives().length;
-        an_JLabel_89.setText(new StringBuilder().append("").append(an_int_93)
-                .toString());
+        an_JLabel_89.setText("" + an_int_93);
         final int i;
         final String[] strings = new String[i = an_int_93];
         int i_11_;
         int i_10_ = i_11_ = 0;
         while (i_10_ < i) {
-            strings[i_11_] = new StringBuilder().append("").append(i_11_)
-                    .toString();
+            strings[i_11_] = "" + i_11_;
             i_10_ = ++i_11_;
         }
         an_JList_87.setModel(new AbstractListModel() {
@@ -506,8 +504,7 @@ public class ModelViewerFrame extends JFrame {
         });
         an_int_109 = 0;
         an_JList_87.setSelectedIndex(an_int_109);
-        an_JLabel_96.setText(new StringBuilder().append("").append(an_int_109)
-                .toString());
+        an_JLabel_96.setText("" + an_int_109);
         void_method38();
         Model.resetModelHeaders(1);
         thread = new Thread_sub_27();

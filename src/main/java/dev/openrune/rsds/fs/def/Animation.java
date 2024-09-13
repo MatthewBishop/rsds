@@ -123,10 +123,10 @@ public final class Animation {
             }
             animation = animationList[id][frame];
         } catch (Exception exception) {
-            System.out.println(new StringBuilder().append("animationlist[")
-                    .append(id).append("].length:")
-                    .append(animationList[id].length).append(", req frame:")
-                    .append(frame).toString());
+            System.out.println("animationlist[" +
+                    id + "].length:" +
+                    animationList[id].length + ", req frame:" +
+                    frame);
             return null;
         }
         return animation;

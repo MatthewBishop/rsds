@@ -432,8 +432,7 @@ public class NpcDefinition {
                     i_54_ = ++i_55_;
                 }
             } else {
-                System.out.println(new StringBuilder()
-                        .append("UNRECOGNIZED NPCDEF OPCODE: ").append(opcode));
+                System.out.println("UNRECOGNIZED NPCDEF OPCODE: " + opcode);
             }
         }
     }

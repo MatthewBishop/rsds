@@ -222,8 +222,7 @@ public class GraphicDefinition {
     private void loadGraphicDefinitions(CacheLibrary cache) {
         byte[] buffer;
         if ((buffer = cache.data(21, getParent(file), getChild(file))) == null) {
-            System.out.println(new StringBuilder()
-                    .append("FAILED LOADING GXFDEF ").append(file).toString());
+            System.out.println("FAILED LOADING GXFDEF " + file);
         } else {
             readValues(new Buffer(buffer));
             initialize = true;

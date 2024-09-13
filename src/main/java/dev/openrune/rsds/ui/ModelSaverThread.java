@@ -23,15 +23,12 @@ class ModelSaverThread extends Thread {
                         int completed = i_0_ * 100
                                 / (GUI.modelViewerFrame.an_int_93 - 1);
                         GUI.modelViewerFrame.void_method23(
-                                new StringBuilder()
-                                        .append("Saving all models - ")
-                                        .append(completed).append("&")
-                                        .toString(), completed);
+                                "Saving all models - " +
+                                        completed + "&", completed);
 
                         byte[] buffer = GUI.cache.data(7, i_0_, 0);
-                        FileUtils.write(new StringBuilder().append(mainPath)
-                                .append("/").append(i_0_).append(".dat")
-                                .toString(), buffer);
+                        FileUtils.write(mainPath +
+                                "/" + i_0_ + ".dat", buffer);
                     } catch (Exception exception) {
                         exception.printStackTrace();
                     }

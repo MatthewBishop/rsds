@@ -38,8 +38,8 @@ class IdentityKitSaverThread extends Thread {
                     int percentage = tmp
                             / (IdentityKitDefinitionFrame.totalDefinitions - 1);
                     GUI.identityKitDefinitionFrame.updateProgressBar(
-                            new StringBuilder().append("Dumping all idk - ")
-                                    .append(percentage).append("%").toString(),
+                            "Dumping all idk - " +
+                                    percentage + "%",
                             percentage);
                     String string = GUI.identityKitDefinitionFrame
                             .method105(completed);
@@ -67,16 +67,16 @@ class IdentityKitSaverThread extends Thread {
             while (i_3_ < total) {
                 int percentage = completed * 100 / (total - 1);
                 GUI.identityKitDefinitionFrame.updateProgressBar(
-                        new StringBuilder().append("Packing idk.dat - ")
-                                .append(percentage).append("%").toString(),
+                        "Packing idk.dat - " +
+                                percentage + "%",
                         percentage);
                 IdentityKit.get(GUI.cache, completed, true).writeValues(buffer);
                 i_3_ = ++completed;
             }
             byte[] is = new byte[buffer.offset];
             System.arraycopy(buffer.payload, 0, is, 0, buffer.offset);
-            System.out.println(new StringBuilder().append("idk.dat size: ")
-                    .append(buffer.offset / 1024).append("KB").toString());
+            System.out.println("idk.dat size: " +
+                    buffer.offset / 1024 + "KB");
             FileUtils.write(file.getAbsolutePath(), is);
         }
         file = null;

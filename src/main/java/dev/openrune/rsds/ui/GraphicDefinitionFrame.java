@@ -164,85 +164,82 @@ public class GraphicDefinitionFrame extends JFrame {
         GraphicDefinition definition = GraphicDefinition
                 .getDefinition(GUI.cache, id, true);
         String string_2_ = "";
-        string_2_ = new StringBuilder().append(string_2_).append(string_2)
-                .append("\n").toString();
+        string_2_ = string_2_ + string_2 +
+                "\n";
         if (graphicDefinition == null) {
             graphicDefinition = GraphicDefinition.getDefinition(
                     GUI.cache, 20000, false);
         }
         if (definition.modelId != graphicDefinition.modelId) {
-            string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anInt405 = ").append(definition.modelId)
-                    .append(";\n").toString();
+            string_2_ = string_2_ + string +
+                    "anInt405 = " + definition.modelId +
+                    ";\n";
         }
         if (definition.animationId != graphicDefinition.animationId) {
-            string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anInt406 = ").append(definition.animationId)
-                    .append(";\n").toString();
-            string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("aAnimation_407 = Animation.anims[")
-                    .append(definition.animationId).append("];\n")
-                    .toString();
+            string_2_ = string_2_ + string +
+                    "anInt406 = " + definition.animationId +
+                    ";\n";
+            string_2_ = string_2_ + string +
+                    "aAnimation_407 = Animation.anims[" +
+                    definition.animationId + "];\n";
         }
         if (definition.resizeX != graphicDefinition.resizeX) {
-            string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anInt410 = ").append(definition.resizeX)
-                    .append(";\n").toString();
+            string_2_ = string_2_ + string +
+                    "anInt410 = " + definition.resizeX +
+                    ";\n";
         }
         if (definition.resizeY != graphicDefinition.resizeY) {
-            string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anInt411 = ").append(definition.resizeY)
-                    .append(";\n").toString();
+            string_2_ = string_2_ + string +
+                    "anInt411 = " + definition.resizeY +
+                    ";\n";
         }
         if (definition.rotation != graphicDefinition.rotation) {
-            string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anInt412 = ").append(definition.rotation)
-                    .append(";\n").toString();
+            string_2_ = string_2_ + string +
+                    "anInt412 = " + definition.rotation +
+                    ";\n";
         }
         if (definition.ambient != graphicDefinition.ambient) {
-            string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anInt413 = ").append(definition.ambient)
-                    .append(";\n").toString();
+            string_2_ = string_2_ + string +
+                    "anInt413 = " + definition.ambient +
+                    ";\n";
         }
         if (definition.contrast != graphicDefinition.contrast) {
-            string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anInt414 = ").append(definition.contrast)
-                    .append(";\n").toString();
+            string_2_ = string_2_ + string +
+                    "anInt414 = " + definition.contrast +
+                    ";\n";
         }
         if (definition.recolorToFind != null) {
-            string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anIntArray408 = new int[]{").toString();
+            string_2_ = string_2_ + string +
+                    "anIntArray408 = new int[]{";
             int i_4_;
             int i_3_ = i_4_ = 0;
             while (i_3_ < definition.recolorToFind.length - 1) {
-                string_2_ = new StringBuilder().append(string_2_)
-                        .append(definition.recolorToFind[i_4_])
-                        .append(", ").toString();
+                string_2_ = string_2_ +
+                        definition.recolorToFind[i_4_] +
+                        ", ";
                 i_3_ = ++i_4_;
             }
-            string_2_ = new StringBuilder()
-                    .append(string_2_)
-                    .append(definition.recolorToFind[definition.recolorToFind.length - 1])
-                    .append("};\n").toString();
+            string_2_ = string_2_ +
+                    definition.recolorToFind[definition.recolorToFind.length - 1] +
+                    "};\n";
         }
         if (definition.recolorToReplace != null) {
-            string_2_ = new StringBuilder().append(string_2_).append(string)
-                    .append("anIntArray409 = new int[]{").toString();
+            string_2_ = string_2_ + string +
+                    "anIntArray409 = new int[]{";
             int color;
             int i_5_ = color = 0;
             while (i_5_ < definition.recolorToReplace.length - 1) {
-                string_2_ = new StringBuilder().append(string_2_)
-                        .append(definition.recolorToReplace[color])
-                        .append(", ").toString();
+                string_2_ = string_2_ +
+                        definition.recolorToReplace[color] +
+                        ", ";
                 i_5_ = ++color;
             }
-            string_2_ = new StringBuilder()
-                    .append(string_2_)
-                    .append(definition.recolorToReplace[definition.recolorToReplace.length - 1])
-                    .append("};\n").toString();
+            string_2_ = string_2_ +
+                    definition.recolorToReplace[definition.recolorToReplace.length - 1] +
+                    "};\n";
         }
-        return string_2_ = new StringBuilder().append(string_2_)
-                .append(string_4).append("\n").toString();
+        return string_2_ = string_2_ +
+                string_4 + "\n";
     }
 
     private void method102(KeyEvent keyevent) {
@@ -310,8 +307,8 @@ public class GraphicDefinitionFrame extends JFrame {
                     .getElementAt(aJList_725.getAnchorSelectionIndex())
                     .toString();
             graphicId = Integer.parseInt(string);
-            graphicLabel.setText(new StringBuilder().append("")
-                    .append(graphicId).toString());
+            graphicLabel.setText("" +
+                    graphicId);
             definition = GraphicDefinition.getDefinition(GUI.cache,
                     graphicId, true);
             displayDefinitionAsJavaCode();
@@ -807,15 +804,14 @@ public class GraphicDefinitionFrame extends JFrame {
     public void method30(CacheLibrary cache) {
         Archive lastArchive = cache.index(21).last();
         totalGraphicCount = (lastArchive.getId() * 256) + lastArchive.nextId();
-        aJLabel_732.setText(new StringBuilder().append("")
-                .append(totalGraphicCount).toString());
+        aJLabel_732.setText("" +
+                totalGraphicCount);
         final int count;
         final String[] strings = new String[count = totalGraphicCount];
         int index;
         int i = index = 0;
         while (i < count) {
-            strings[index] = new StringBuilder().append("").append(index)
-                    .toString();
+            strings[index] = "" + index;
             i = ++index;
         }
         aJList_725.setModel(new AbstractListModel() {
@@ -836,8 +832,7 @@ public class GraphicDefinitionFrame extends JFrame {
         });
         graphicId = 0;
         aJList_725.setSelectedIndex(graphicId);
-        graphicLabel.setText(new StringBuilder().append("").append(graphicId)
-                .toString());
+        graphicLabel.setText("" + graphicId);
         GraphicDefinition.graphicDefinitions = new HashMap();
         graphicDefinition = GraphicDefinition.getDefinition(
                 GUI.cache, 20000, false);

@@ -17,9 +17,7 @@ class Thread_sub_19 extends Thread {
                 try {
                     GUI.npcDefinitionFrame.an_g_601.method38();
                     GUI.npcDefinitionFrame.an_o_632 = GUI.npcDefinitionFrame.an_g_601.getRotatedModel();
-                    GUI.npcDefinitionFrame.an_JLabel_615.setText(new StringBuilder()
-                            .append("").append(GUI.npcDefinitionFrame.an_g_601.frameId)
-                            .toString());
+                    GUI.npcDefinitionFrame.an_JLabel_615.setText("" + GUI.npcDefinitionFrame.an_g_601.frameId);
                     if (GUI.npcDefinitionFrame != null) {
                         /* empty */
                     }

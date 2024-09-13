@@ -223,132 +223,124 @@ public class IdentityKitDefinitionFrame extends JFrame {
                 .getText()
                 .replaceAll("tab/", "\t")
                 .replaceAll("id/",
-                        new StringBuilder().append("").append(i).toString());
+                        "" + i);
         String string_4_ = aJTextField_245
                 .getText()
                 .replaceAll("tab/", "\t")
                 .replaceAll("id/",
-                        new StringBuilder().append("").append(i).toString());
+                        "" + i);
         String string_5_ = aJTextField_251
                 .getText()
                 .replaceAll("tab/", "\t")
                 .replaceAll("id/",
-                        new StringBuilder().append("").append(i).toString());
+                        "" + i);
         IdentityKit identityKit = IdentityKit.get(GUI.cache, i, true);
         String string_6_ = "";
-        string_6_ = new StringBuilder().append(string_6_).append(string_4_)
-                .append("\n").toString();
+        string_6_ = string_6_ + string_4_ +
+                "\n";
         if (an_IdentityKit_269 == null) {
             an_IdentityKit_269 = IdentityKit.get(GUI.cache, 20000, false);
         }
         if (identityKit.bodyPartId != an_IdentityKit_269.bodyPartId) {
-            string_6_ = new StringBuilder().append(string_6_).append(string)
-                    .append("bodyPartId = ").append(identityKit.bodyPartId)
-                    .append(";\n").toString();
+            string_6_ = string_6_ + string +
+                    "bodyPartId = " + identityKit.bodyPartId +
+                    ";\n";
         }
         if (identityKit.nonSelectable != an_IdentityKit_269.nonSelectable) {
-            string_6_ = new StringBuilder().append(string_6_).append(string)
-                    .append("notSelectable = ")
-                    .append(identityKit.nonSelectable).append(";\n").toString();
+            string_6_ = string_6_ + string +
+                    "notSelectable = " +
+                    identityKit.nonSelectable + ";\n";
         }
         if (identityKit.models != null) {
-            string_6_ = new StringBuilder().append(string_6_).append(string)
-                    .append("bodyModelIds = new int[]{").toString();
+            string_6_ = string_6_ + string +
+                    "bodyModelIds = new int[]{";
             int i_8_;
             int i_7_ = i_8_ = 0;
             while (i_7_ < identityKit.models.length - 1) {
-                string_6_ = new StringBuilder().append(string_6_)
-                        .append(identityKit.models[i_8_]).append(", ")
-                        .toString();
+                string_6_ = string_6_ +
+                        identityKit.models[i_8_] + ", ";
                 i_7_ = ++i_8_;
             }
-            string_6_ = new StringBuilder()
-                    .append(string_6_)
-                    .append(identityKit.models[identityKit.models.length - 1])
-                    .append("};\n").toString();
+            string_6_ = string_6_ +
+                    identityKit.models[identityKit.models.length - 1] +
+                    "};\n";
         }
         if (identityKit.recolorToFind != null) {
-            string_6_ = new StringBuilder().append(string_6_).append(string)
-                    .append("aShortArray1234 = new int[]{").toString();
+            string_6_ = string_6_ + string +
+                    "aShortArray1234 = new int[]{";
             int i_10_;
             int i_9_ = i_10_ = 0;
             while (i_9_ < identityKit.recolorToFind.length - 1) {
-                string_6_ = new StringBuilder().append(string_6_)
-                        .append(identityKit.recolorToFind[i_10_])
-                        .append(", ").toString();
+                string_6_ = string_6_ +
+                        identityKit.recolorToFind[i_10_] +
+                        ", ";
                 i_9_ = ++i_10_;
             }
-            string_6_ = new StringBuilder()
-                    .append(string_6_)
-                    .append(identityKit.recolorToFind[identityKit.recolorToFind.length - 1])
-                    .append("};\n").toString();
+            string_6_ = string_6_ +
+                    identityKit.recolorToFind[identityKit.recolorToFind.length - 1] +
+                    "};\n";
         }
         if (identityKit.recolorToReplace != null) {
-            string_6_ = new StringBuilder().append(string_6_).append(string)
-                    .append("aShortArray1248 = new int[]{").toString();
+            string_6_ = string_6_ + string +
+                    "aShortArray1248 = new int[]{";
             int i_12_;
             int i_11_ = i_12_ = 0;
             while (i_11_ < identityKit.recolorToReplace.length - 1) {
-                string_6_ = new StringBuilder().append(string_6_)
-                        .append(identityKit.recolorToReplace[i_12_])
-                        .append(", ").toString();
+                string_6_ = string_6_ +
+                        identityKit.recolorToReplace[i_12_] +
+                        ", ";
                 i_11_ = ++i_12_;
             }
-            string_6_ = new StringBuilder()
-                    .append(string_6_)
-                    .append(identityKit.recolorToReplace[identityKit.recolorToReplace.length - 1])
-                    .append("};\n").toString();
+            string_6_ = string_6_ +
+                    identityKit.recolorToReplace[identityKit.recolorToReplace.length - 1] +
+                    "};\n";
         }
         if (identityKit.retextureToFind != null) {
-            string_6_ = new StringBuilder().append(string_6_).append(string)
-                    .append("aShortArray1230 = new int[]{").toString();
+            string_6_ = string_6_ + string +
+                    "aShortArray1230 = new int[]{";
             int i_14_;
             int i_13_ = i_14_ = 0;
             while (i_13_ < identityKit.retextureToFind.length - 1) {
-                string_6_ = new StringBuilder().append(string_6_)
-                        .append(identityKit.retextureToFind[i_14_])
-                        .append(", ").toString();
+                string_6_ = string_6_ +
+                        identityKit.retextureToFind[i_14_] +
+                        ", ";
                 i_13_ = ++i_14_;
             }
-            string_6_ = new StringBuilder()
-                    .append(string_6_)
-                    .append(identityKit.retextureToFind[identityKit.retextureToFind.length - 1])
-                    .append("};\n").toString();
+            string_6_ = string_6_ +
+                    identityKit.retextureToFind[identityKit.retextureToFind.length - 1] +
+                    "};\n";
         }
         if (identityKit.retextureToReplace != null) {
-            string_6_ = new StringBuilder().append(string_6_).append(string)
-                    .append("aShortArray1251 = new int[]{").toString();
+            string_6_ = string_6_ + string +
+                    "aShortArray1251 = new int[]{";
             int i_16_;
             int i_15_ = i_16_ = 0;
             while (i_15_ < identityKit.retextureToReplace.length - 1) {
-                string_6_ = new StringBuilder().append(string_6_)
-                        .append(identityKit.retextureToReplace[i_16_])
-                        .append(", ").toString();
+                string_6_ = string_6_ +
+                        identityKit.retextureToReplace[i_16_] +
+                        ", ";
                 i_15_ = ++i_16_;
             }
-            string_6_ = new StringBuilder()
-                    .append(string_6_)
-                    .append(identityKit.retextureToReplace[identityKit.retextureToReplace.length - 1])
-                    .append("};\n").toString();
+            string_6_ = string_6_ +
+                    identityKit.retextureToReplace[identityKit.retextureToReplace.length - 1] +
+                    "};\n";
         }
         if (identityKit.chatheadModels != an_IdentityKit_269.chatheadModels) {
-            string_6_ = new StringBuilder().append(string_6_).append(string)
-                    .append("headModelIds = new int[]{").toString();
+            string_6_ = string_6_ + string +
+                    "headModelIds = new int[]{";
             int i_18_;
             int i_17_ = i_18_ = 0;
             while (i_17_ < identityKit.chatheadModels.length - 1) {
-                string_6_ = new StringBuilder().append(string_6_)
-                        .append(identityKit.chatheadModels[i_18_]).append(", ")
-                        .toString();
+                string_6_ = string_6_ +
+                        identityKit.chatheadModels[i_18_] + ", ";
                 i_17_ = ++i_18_;
             }
-            string_6_ = new StringBuilder()
-                    .append(string_6_)
-                    .append(identityKit.chatheadModels[identityKit.chatheadModels.length - 1])
-                    .append("};\n").toString();
+            string_6_ = string_6_ +
+                    identityKit.chatheadModels[identityKit.chatheadModels.length - 1] +
+                    "};\n";
         }
-        return string_6_ = new StringBuilder().append(string_6_)
-                .append(string_5_).append("\n").toString();
+        return string_6_ = string_6_ +
+                string_5_ + "\n";
     }
 
     private void method10(ActionEvent actionevent) {
@@ -371,16 +363,14 @@ public class IdentityKitDefinitionFrame extends JFrame {
 
     private void method14(ActionEvent actionevent) {
         int i = Integer.parseInt(aJTextField_284.getText()) + 1;
-        aJTextField_284.setText(new StringBuilder().append(i).append("")
-                .toString());
+        aJTextField_284.setText(i + "");
         aRenderable_Sub_259 = new Renderable_Sub(method97(),
                 Integer.parseInt(aJTextField_284.getText()));
     }
 
     private void method15(ActionEvent actionevent) {
         int i = Integer.parseInt(aJTextField_284.getText()) - 1;
-        aJTextField_284.setText(new StringBuilder().append(i).append("")
-                .toString());
+        aJTextField_284.setText(i + "");
         aRenderable_Sub_259 = new Renderable_Sub(method97(),
                 Integer.parseInt(aJTextField_284.getText()));
     }
@@ -424,8 +414,7 @@ public class IdentityKitDefinitionFrame extends JFrame {
                     .getElementAt(aJList_254.getAnchorSelectionIndex())
                     .toString();
             aInt_248 = Integer.parseInt(string);
-            aJLabel_272.setText(new StringBuilder().append("").append(aInt_248)
-                    .toString());
+            aJLabel_272.setText("" + aInt_248);
             an_IdentityKit_285 = IdentityKit.get(GUI.cache, aInt_248, true);
             method64();
             method3();
@@ -465,15 +454,14 @@ public class IdentityKitDefinitionFrame extends JFrame {
     @SuppressWarnings({"rawtypes", "unchecked"})
     public void method30(CacheLibrary cache) {
         totalDefinitions = cache.index(2).archive(3).files().length;
-        aJLabel_252.setText(new StringBuilder().append("")
-                .append(totalDefinitions).toString());
+        aJLabel_252.setText("" +
+                totalDefinitions);
         final int count;
         final String[] strings = new String[count = totalDefinitions];
         int i_20_;
         int i_19_ = i_20_ = 0;
         while (i_19_ < count) {
-            strings[i_20_] = new StringBuilder().append("").append(i_20_)
-                    .toString();
+            strings[i_20_] = "" + i_20_;
             i_19_ = ++i_20_;
         }
         aJList_254.setModel(new AbstractListModel() {
@@ -490,8 +478,7 @@ public class IdentityKitDefinitionFrame extends JFrame {
         });
         aInt_248 = 0;
         aJList_254.setSelectedIndex(aInt_248);
-        aJLabel_272.setText(new StringBuilder().append("").append(aInt_248)
-                .toString());
+        aJLabel_272.setText("" + aInt_248);
         IdentityKit.caches = new HashMap();
         an_IdentityKit_269 = IdentityKit.get(GUI.cache, 20000, false);
         void_method38();
