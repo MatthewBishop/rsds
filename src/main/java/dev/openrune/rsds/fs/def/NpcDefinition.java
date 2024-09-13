@@ -3,6 +3,7 @@ package dev.openrune.rsds.fs.def;
 import java.util.HashMap;
 
 import com.displee.cache.CacheLibrary;
+import com.displee.io.impl.InputBuffer;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.client.Model;
@@ -164,14 +165,14 @@ public class NpcDefinition {
         /* empty */
     }
 
-    private void readValues(Buffer buffer) {
+    private void readValues(InputBuffer buffer) {
         int i;
         while ((i = buffer.readUnsignedByte()) != 0) {
             readValues(buffer, i);
         }
     }
 
-    private void readValues(Buffer buffer, int opcode) {
+    private void readValues(InputBuffer buffer, int opcode) {
         if (opcode == 1) {
             int i_6_ = buffer.readUnsignedByte();
             models = new int[i_6_];
@@ -443,7 +444,7 @@ public class NpcDefinition {
                 method152(an_int_489))) == null) {
             System.out.println("FAILED LOADING NPCDEF " + an_int_489);
         } else {
-            readValues(new Buffer(is));
+            readValues(new InputBuffer(is));
             aBoolean527 = true;
         }
     }

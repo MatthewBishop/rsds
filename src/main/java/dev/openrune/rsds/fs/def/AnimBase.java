@@ -16,7 +16,7 @@ public class AnimBase {
     public AnimBase(int i, byte[] data) {
         id = i;
         Buffer buffer = new Buffer(data);
-        transforms = buffer.readUByte2();
+        transforms = buffer.readUnsignedByte();
         frameMaps = new int[transforms][];
         shadow = new boolean[transforms];
         types = new int[transforms];
@@ -24,7 +24,7 @@ public class AnimBase {
         int i_0_ = 0;
         AnimBase class_y_1_ = this;
         while (class_y_1_.transforms > i_0_) {
-            types[i_0_] = buffer.readUByte2();
+            types[i_0_] = buffer.readUnsignedByte();
             if (types[i_0_] == 6) {
                 types[i_0_] = 2;
             }
@@ -34,7 +34,7 @@ public class AnimBase {
         i_0_ = 0;
         AnimBase class_y_2_ = this;
         while (class_y_2_.transforms > i_0_) {
-            shadow[i_0_] = buffer.readUByte2() == 1;
+            shadow[i_0_] = buffer.readUnsignedByte() == 1;
             i_0_++;
             class_y_2_ = this;
         }
@@ -50,7 +50,7 @@ public class AnimBase {
         i_0_ = 0;
         AnimBase class_y_4_ = this;
         while (class_y_4_.transforms > i_0_) {
-            frameMaps[i_0_] = new int[buffer.readUByte2()];
+            frameMaps[i_0_] = new int[buffer.readUnsignedByte()];
             i_0_++;
             class_y_4_ = this;
         }
@@ -60,7 +60,7 @@ public class AnimBase {
             int i_6_ = 0;
             AnimBase class_y_7_ = this;
             while (class_y_7_.frameMaps[i_0_].length > i_6_) {
-                frameMaps[i_0_][i_6_] = buffer.readUByte2();
+                frameMaps[i_0_][i_6_] = buffer.readUnsignedByte();
                 i_6_++;
                 class_y_7_ = this;
             }

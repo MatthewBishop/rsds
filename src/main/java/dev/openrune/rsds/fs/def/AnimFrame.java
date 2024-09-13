@@ -29,12 +29,12 @@ public class AnimFrame {
         Buffer buffer_2 = new Buffer(is);
         Buffer bffer_3 = new Buffer(is);
         if (GUI.revision >= 605) {
-            buffer_2.readUByte2();
+            buffer_2.readUnsignedByte();
             buffer_2.offset += 2;
         } else {
             buffer_2.offset = 2;
         }
-        int i_2_ = buffer_2.readUByte2();
+        int i_2_ = buffer_2.readUnsignedByte();
         if (bool) {
             buffer.writeByte(i_2_);
         }
@@ -49,7 +49,7 @@ public class AnimFrame {
             if ((i_8_ = framemap.types[i_7_]) == 0) {
                 prevOriginIndex = i_7_;
             }
-            int i_9_ = buffer_2.readUByte2();
+            int i_9_ = buffer_2.readUnsignedByte();
             if (bool) {
                 buffer.writeByte(i_9_);
             }

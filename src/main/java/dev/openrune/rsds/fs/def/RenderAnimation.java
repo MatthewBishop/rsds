@@ -4,6 +4,7 @@
 package dev.openrune.rsds.fs.def;
 
 import com.displee.cache.CacheLibrary;
+import com.displee.io.impl.InputBuffer;
 import dev.openrune.rsds.io.Buffer;
 
 import java.util.HashMap;
@@ -90,18 +91,18 @@ public class RenderAnimation {
         return loaded;
     }
 
-    private void readValues(Buffer buffer) {
+    private void readValues(InputBuffer buffer) {
         int opcode;
         while ((opcode = buffer.readUnsignedByte()) != 0) {
             readValue(buffer, opcode);
         }
     }
 
-    private void readValue(Buffer buffer, int i) {
+    private void readValue(InputBuffer buffer, int i) {
         if (i == 54) {
         } else if (i == 1) {
-            anInt_383 = buffer.readUShort2();
-            anInt_381 = buffer.readUShort2();
+            anInt_383 = buffer.readUnsignedShort();
+            anInt_381 = buffer.readUnsignedShort();
             if (anInt_383 == 65535) {
                 anInt_383 = -1;
             }
@@ -109,29 +110,29 @@ public class RenderAnimation {
                 anInt_381 = -1;
             }
         } else if (i == 2) {
-            anInt_408 = buffer.readUShort2();
+            anInt_408 = buffer.readUnsignedShort();
         } else if (i == 3) {
-            anInt_398 = buffer.readUShort2();
+            anInt_398 = buffer.readUnsignedShort();
         } else if (i == 4) {
-            anInt_399 = buffer.readUShort2();
+            anInt_399 = buffer.readUnsignedShort();
         } else if (i == 5) {
-            anInt_389 = buffer.readUShort2();
+            anInt_389 = buffer.readUnsignedShort();
         } else if (i == 6) {
-            anInt_380 = buffer.readUShort2();
+            anInt_380 = buffer.readUnsignedShort();
         } else if (i == 7) {
-            anInt_390 = buffer.readUShort2();
+            anInt_390 = buffer.readUnsignedShort();
         } else if (i == 8) {
-            anInt_372 = buffer.readUShort2();
+            anInt_372 = buffer.readUnsignedShort();
         } else if (i == 9) {
-            anInt_386 = buffer.readUShort2();
+            anInt_386 = buffer.readUnsignedShort();
         } else if (i == 26) {
-            anInt_405 = (short) (buffer.readUByte2() * 4);
-            anInt_374 = (short) (buffer.readUByte2() * 4);
+            anInt_405 = (short) (buffer.readUnsignedByte() * 4);
+            anInt_374 = (short) (buffer.readUnsignedByte() * 4);
         } else if (i == 27) {
             if (anIntArrayArray_409 == null) {
                 anIntArrayArray_409 = new int[12][];
             }
-            int i_2_ = buffer.readUByte2();
+            int i_2_ = buffer.readUnsignedByte();
             anIntArrayArray_409[i_2_] = new int[6];
             int i_4_;
             int i_3_ = i_4_ = 0;
@@ -145,87 +146,87 @@ public class RenderAnimation {
             int i_6_;
             int i_5_ = i_6_ = 0;
             while (i_5_ < 12) {
-                anIntArray_410[i_6_] = buffer.readUByte2();
+                anIntArray_410[i_6_] = buffer.readUnsignedByte();
                 if (anIntArray_410[i_6_] == 255) {
                     anIntArray_410[i_6_] = -1;
                 }
                 i_5_ = ++i_6_;
             }
         } else if (i == 29) {
-            anInt_384 = buffer.readUByte2();
+            anInt_384 = buffer.readUnsignedByte();
         } else if (i == 30) {
-            anInt_401 = buffer.readUShort2();
+            anInt_401 = buffer.readUnsignedShort();
         } else if (i == 31) {
-            anInt_391 = buffer.readUByte2();
+            anInt_391 = buffer.readUnsignedByte();
         } else if (i == 32) {
-            anInt_407 = buffer.readUShort2();
+            anInt_407 = buffer.readUnsignedShort();
         } else if (i == 33) {
             anInt_373 = buffer.readShort();
         } else if (i == 34) {
             anInt_382 = buffer
-                    .readUByte2();
+                    .readUnsignedByte();
         } else if (i == 35) {
             anInt_406 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 36) {
             anInt_388 = buffer
                     .readShort();
         } else if (i == 37) {
             anInt_394 = buffer
-                    .readUByte2();
+                    .readUnsignedByte();
         } else if (i == 38) {
             anInt_368 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 39) {
             anInt_397 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 40) {
             anInt_376 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 41) {
             anInt_369 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 42) {
             anInt_393 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 43) {
-            buffer.readUShort2();
+            buffer.readUnsignedShort();
         } else if (i == 44) {
             anInt_400 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 45) {
             anInt_370 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 46) {
             anInt_378 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 47) {
             anInt_385 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 48) {
             anInt_403 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 49) {
             anInt_375 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 50) {
             anInt_396 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 51) {
             anInt_379 = buffer
-                    .readUShort2();
+                    .readUnsignedShort();
         } else if (i == 52) {
             int i_7_ = buffer
-                    .readUByte2();
+                    .readUnsignedByte();
             anIntArray_377 = new int[i_7_];
             anIntArray_387 = new int[i_7_];
             int i_9_;
             int i_8_ = i_9_ = 0;
             while (i_8_ < i_7_) {
                 anIntArray_387[i_9_] = buffer
-                        .readUShort2();
+                        .readUnsignedShort();
                 int i_10_ = buffer
-                        .readUByte2();
+                        .readUnsignedByte();
                 anIntArray_377[i_9_] = i_10_;
                 anInt_402 += i_10_;
                 i_8_ = ++i_9_;
@@ -277,7 +278,7 @@ public class RenderAnimation {
         if ((data = cache.data(2, 32, file)) == null) {
             System.out.println("FAILED LOADING RENDERANIM " + file);
         } else {
-            readValues(new Buffer(data));
+            readValues(new InputBuffer(data));
             loaded = true;
         }
     }

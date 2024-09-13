@@ -1,5 +1,6 @@
 package dev.openrune.rsds.fs.def;
 
+import com.displee.io.impl.InputBuffer;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 
@@ -28,7 +29,7 @@ public final class Animation {
             System.arraycopy(class_n.buffer.payload, 0, is_0_, 0,
                     class_n.buffer.offset);
             Buffer buffer = new Buffer(is_0_);
-            Skins skins = new Skins(new Buffer(is));
+            Skins skins = new Skins(new InputBuffer(is));
             int i_1_ = buffer.readUnsignedShort();
             animationList[id] = new Animation[i_1_ * 3];
             int[] is_2_ = new int[500];
@@ -39,13 +40,13 @@ public final class Animation {
                 int frame = buffer.readUnsignedShort();
                 Animation animation;
                 (animation = animationList[id][frame] = new Animation()).skins = skins;
-                int i_8_ = buffer.readUByte2();
+                int i_8_ = buffer.readUnsignedByte();
                 int i_9_ = 0;
                 int i_10_ = -1;
                 int i_12_;
                 int i_11_ = i_12_ = 0;
                 while (i_11_ < i_8_) {
-                    int i_13_ = buffer.readUByte2();
+                    int i_13_ = buffer.readUnsignedByte();
                     if (i_13_ > 0) {
                         if (skins.opcodes[i_12_] != 0) {
                             int i_16_;

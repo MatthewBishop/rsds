@@ -3,6 +3,7 @@ package dev.openrune.rsds.fs.def;
 import java.util.HashMap;
 
 import com.displee.cache.CacheLibrary;
+import com.displee.io.impl.InputBuffer;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.client.Model;
@@ -91,7 +92,7 @@ public class GraphicDefinition {
         return model;
     }
 
-    private void readValues(Buffer buffer) {
+    private void readValues(InputBuffer buffer) {
         int opcode;
         while ((opcode = buffer.readUnsignedByte()) != 0) {
             readValue(buffer, opcode);
@@ -149,7 +150,7 @@ public class GraphicDefinition {
         buffer.writeByte(0);
     }
 
-    private void readValue(Buffer buffer, int opcode) {
+    private void readValue(InputBuffer buffer, int opcode) {
         if (opcode == 1) {
             if (GUI.revision > 700) {
                 modelId = buffer.readBigSmart();
@@ -192,7 +193,7 @@ public class GraphicDefinition {
         } else if (opcode == 15) {
             buffer.readUnsignedShort();
         } else if (opcode == 16) {
-            buffer.readInt3();
+            buffer.readInt();
         } else if (opcode == 40) {
             int i_6_ = buffer.readUnsignedByte();
             recolorToFind = new short[i_6_];
@@ -224,7 +225,7 @@ public class GraphicDefinition {
         if ((buffer = cache.data(21, getParent(file), getChild(file))) == null) {
             System.out.println("FAILED LOADING GXFDEF " + file);
         } else {
-            readValues(new Buffer(buffer));
+            readValues(new InputBuffer(buffer));
             initialize = true;
         }
     }

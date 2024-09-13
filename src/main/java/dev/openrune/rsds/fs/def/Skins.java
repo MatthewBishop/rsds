@@ -1,5 +1,6 @@
 package dev.openrune.rsds.fs.def;
 
+import com.displee.io.impl.InputBuffer;
 import dev.openrune.rsds.io.Buffer;
 
 public final class Skins {
@@ -7,7 +8,7 @@ public final class Skins {
     public int[][] anIntArrayArray_582;
     public int[] opcodes = null;
 
-    public Skins(Buffer buffer) {
+    public Skins(InputBuffer buffer) {
         int length = buffer.readUnsignedShort();
         opcodes = new int[length];
         anIntArrayArray_582 = new int[length][];

@@ -3,6 +3,7 @@ package dev.openrune.rsds.fs.def;
 import java.util.HashMap;
 
 import com.displee.cache.CacheLibrary;
+import com.displee.io.impl.InputBuffer;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.client.Model;
@@ -79,7 +80,7 @@ public class IdentityKit {
         return model;
     }
 
-    private void readValues(Buffer buffer) {
+    private void readValues(InputBuffer buffer) {
         int opcode;
         while ((opcode = buffer.readUnsignedByte()) != 0) {
             readValue(buffer, opcode);
@@ -126,11 +127,11 @@ public class IdentityKit {
         buffer.writeByte(0);
     }
 
-    private void readValue(Buffer buffer, int opcode) {
+    private void readValue(InputBuffer buffer, int opcode) {
         if (opcode == 1) {
-            bodyPartId = buffer.readUByte2();
+            bodyPartId = buffer.readUnsignedByte();
         } else if (opcode == 2) {
-            int i_0_ = buffer.readUByte2();
+            int i_0_ = buffer.readUnsignedByte();
             models = new int[i_0_];
             int i_2_;
             int i_1_ = i_2_ = 0;
@@ -145,7 +146,7 @@ public class IdentityKit {
         } else if (opcode == 3) {
             nonSelectable = true;
         } else if (opcode == 40) {
-            int i_3_ = buffer.readUByte2();
+            int i_3_ = buffer.readUnsignedByte();
             recolorToFind = new short[i_3_];
             recolorToReplace = new short[i_3_];
             int i_5_;
@@ -156,7 +157,7 @@ public class IdentityKit {
                 i_4_ = ++i_5_;
             }
         } else if (opcode == 41) {
-            int i_6_ = buffer.readUByte2();
+            int i_6_ = buffer.readUnsignedByte();
             retextureToFind = new short[i_6_];
             retextureToReplace = new short[i_6_];
             int i_8_;
@@ -187,7 +188,7 @@ public class IdentityKit {
         if ((data = cache.data(2, 3, file)) == null) {
             System.out.println("FAILED LOADING IDKDEF " + file);
         } else {
-            readValues(new Buffer(data));
+            readValues(new InputBuffer(data));
             loaded = true;
         }
     }

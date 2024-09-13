@@ -3,6 +3,7 @@ package dev.openrune.rsds.fs.def;
 import java.util.HashMap;
 
 import com.displee.cache.CacheLibrary;
+import com.displee.io.impl.InputBuffer;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 
@@ -89,7 +90,7 @@ public class AnimationDefinition {
         return delay;
     }
 
-    private void init(Buffer buffer) {
+    private void init(InputBuffer buffer) {
         int opcode;
         while ((opcode = buffer.readUnsignedByte()) != 0) {
             readValues(buffer, opcode);
@@ -160,84 +161,84 @@ public class AnimationDefinition {
         buffer.writeByte(0);
     }
 
-    private void readValues(Buffer buffer, int opcode) {
+    private void readValues(InputBuffer buffer, int opcode) {
         if (opcode == 1) {
-            frameCount = buffer.readUShort2();
+            frameCount = buffer.readUnsignedShort();
             delays = new int[frameCount];
             int i_2_;
             int i_1_ = i_2_ = 0;
             while (i_1_ < frameCount) {
-                delays[i_2_] = buffer.readUShort2();
+                delays[i_2_] = buffer.readUnsignedShort();
                 i_1_ = ++i_2_;
             }
             frames = new int[frameCount];
             int i_3_ = i_2_ = 0;
             while (i_3_ < frameCount) {
-                frames[i_2_] = buffer.readUShort2();
+                frames[i_2_] = buffer.readUnsignedShort();
                 i_3_ = ++i_2_;
             }
             int i_4_ = i_2_ = 0;
             while (i_4_ < frameCount) {
-                frames[i_2_] = (buffer.readUShort2() << 16) + frames[i_2_];
+                frames[i_2_] = (buffer.readUnsignedShort() << 16) + frames[i_2_];
                 i_4_ = ++i_2_;
             }
         } else if (opcode == 2) {
-            loopDelay = buffer.readUShort2();
+            loopDelay = buffer.readUnsignedShort();
         } else if (opcode == 3) {
-            int length = buffer.readUByte2();
+            int length = buffer.readUnsignedByte();
             interleaveLeave = new int[length + 1];
             int index;
             int i_6_ = index = 0;
             while (i_6_ < length) {
-                interleaveLeave[index] = buffer.readUByte2();
+                interleaveLeave[index] = buffer.readUnsignedByte();
                 i_6_ = ++index;
             }
             interleaveLeave[length] = 9999999;
         } else if (opcode == 4) {
             stretches = true;
         } else if (opcode == 5) {
-            forcedPriority = buffer.readUByte2();
+            forcedPriority = buffer.readUnsignedByte();
         } else if (opcode == 6) {
-            rightHandEquip = buffer.readUShort2();
+            rightHandEquip = buffer.readUnsignedShort();
             if (rightHandEquip == 65535) {
                 rightHandEquip = 0;
             } else {
                 rightHandEquip += 512;
             }
         } else if (opcode == 7) {
-            leftHandEquip = buffer.readUShort2();
+            leftHandEquip = buffer.readUnsignedShort();
             if (leftHandEquip == 65535) {
                 leftHandEquip = 0;
             } else {
                 leftHandEquip += 512;
             }
         } else if (opcode == 8) {
-            loopCycles = buffer.readUByte2();
+            loopCycles = buffer.readUnsignedByte();
         } else if (opcode == 9) {
-            client_anInt363 = buffer.readUByte2();
+            client_anInt363 = buffer.readUnsignedByte();
         } else if (opcode == 10) {
-            client_anInt364 = buffer.readUByte2();
+            client_anInt364 = buffer.readUnsignedByte();
         } else if (opcode == 11) {
-            client_anInt365 = buffer.readUByte2();
+            client_anInt365 = buffer.readUnsignedByte();
         } else if (opcode == 12) {
-            int i_8_ = buffer.readUByte2();
+            int i_8_ = buffer.readUnsignedByte();
             anIntArray_469 = new int[i_8_];
             int i_10_;
             int i_9_ = i_10_ = 0;
             while (i_9_ < i_8_) {
-                anIntArray_469[i_10_] = buffer.readUShort2();
+                anIntArray_469[i_10_] = buffer.readUnsignedShort();
                 i_9_ = ++i_10_;
             }
             int i_11_ = i_10_ = 0;
             while (i_11_ < i_8_) {
-                anIntArray_469[i_10_] = (buffer.readUShort2() << 16)
+                anIntArray_469[i_10_] = (buffer.readUnsignedShort() << 16)
                         + anIntArray_469[i_10_];
                 i_11_ = ++i_10_;
             }
         } else if (opcode == 13) {
             if (GUI.revision <= 498) {
                 int i_12_;
-                int[] is = new int[i_12_ = buffer.readUByte2()];
+                int[] is = new int[i_12_ = buffer.readUnsignedByte()];
                 int i_13_ = 0;
                 int i_14_ = i_12_;
                 while (i_14_ > i_13_) {
@@ -246,20 +247,20 @@ public class AnimationDefinition {
                     i_14_ = i_12_;
                 }
             } else {
-                int i_15_ = buffer.readUShort2();
+                int i_15_ = buffer.readUnsignedShort();
                 anIntArrayArray_459 = new int[i_15_][];
                 int i_17_;
                 int i_16_ = i_17_ = 0;
                 while (i_16_ < i_15_) {
                     int i_18_;
-                    if ((i_18_ = buffer.readUByte2()) > 0) {
+                    if ((i_18_ = buffer.readUnsignedByte()) > 0) {
                         anIntArrayArray_459[i_17_] = new int[i_18_];
                         anIntArrayArray_459[i_17_][0] = buffer.read24BitInt();
                         int i_20_;
                         int i_19_ = i_20_ = 1;
                         while (i_19_ < i_18_) {
                             anIntArrayArray_459[i_17_][i_20_] = buffer
-                                    .readUShort2();
+                                    .readUnsignedShort();
                             i_19_ = ++i_20_;
                         }
                     }
@@ -271,7 +272,7 @@ public class AnimationDefinition {
         } else if (opcode == 15) {
         } else if (opcode == 16) {
         } else if (opcode == 17) {
-            buffer.readUByte2();
+            buffer.readUnsignedByte();
         } else if (opcode == 18) {
         } else if (opcode == 19) {
             if (anIntArray_461 == null) {
@@ -283,7 +284,7 @@ public class AnimationDefinition {
                     i_22_ = ++i_23_;
                 }
             }
-            anIntArray_461[buffer.readUByte2()] = buffer.readUByte2();
+            anIntArray_461[buffer.readUnsignedByte()] = buffer.readUnsignedByte();
         } else if (opcode == 20) {
             if (anIntArray_456 == null || anIntArray_468 == null) {
                 anIntArray_456 = new int[anIntArrayArray_459.length];
@@ -296,9 +297,9 @@ public class AnimationDefinition {
                     i_24_ = ++i_25_;
                 }
             }
-            int i_26_ = buffer.readUByte2();
-            anIntArray_456[i_26_] = buffer.readUShort2();
-            anIntArray_468[i_26_] = buffer.readUShort2();
+            int i_26_ = buffer.readUnsignedByte();
+            anIntArray_456[i_26_] = buffer.readUnsignedShort();
+            anIntArray_468[i_26_] = buffer.readUnsignedShort();
         } else {
             System.out.println("Unrecognized AnimDef opcode: " + opcode);
         }
@@ -321,7 +322,7 @@ public class AnimationDefinition {
                 getChildFile(file))) == null) {
             System.out.println("FAILED LOADING ANIMDEF " + file);
         } else {
-            init(new Buffer(buffer));
+            init(new InputBuffer(buffer));
             initialized = true;
         }
     }

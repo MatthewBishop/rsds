@@ -17,7 +17,7 @@ public class Buffer {
     public int readInt() {
         offset += 4;
         return ((payload[offset - 4] & 0xff) << 24)
-                - (-(payload[offset - 3] << 48 & 0xff0000) - (((payload[offset - 2] & 0xff) << 8) + (payload[offset - 1] & 0xff)));
+                - (-(payload[offset - 3] << 16 & 0xff0000) - (((payload[offset - 2] & 0xff) << 8) + (payload[offset - 1] & 0xff)));
     }
 
     public final int readSmarts2() {
@@ -53,7 +53,7 @@ public class Buffer {
             return readInt3() & 0x7fffffff;
         }
         int i;
-        if ((i = readUShort2()) == 32767) {
+        if ((i = readUnsignedShort()) == 32767) {
             return -1;
         }
         return i;
@@ -61,7 +61,7 @@ public class Buffer {
 
     public int readSmarts() {
         if ((payload[offset] & 0xff) < 128) {
-            return readUByte2() - 64;
+            return readUnsignedByte() - 64;
         }
         return readUShort4() - 49152;
     }
@@ -70,14 +70,6 @@ public class Buffer {
         offset += 2;
         return (payload[offset - 2] << 8 & 0xff00)
                 + (payload[offset - 1] & 0xff);
-    }
-
-    public int readUShort2() {
-        return readUnsignedShort();
-    }
-
-    public int readUByte2() {
-        return readUnsignedByte();
     }
 
     public final int readShort() {
