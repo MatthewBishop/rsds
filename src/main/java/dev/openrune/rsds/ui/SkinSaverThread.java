@@ -37,8 +37,8 @@ class SkinSaverThread extends Thread {
                             "Packing All SkinLists - " +
                                     percentage + "%",
                             percentage);
-                    AnimFrameset class_n;
-                    (class_n = new AnimFrameset()).load(GUI.cache, completed,
+                    AnimFrameset class_n = new AnimFrameset();
+                    class_n.load(GUI.cache, completed,
                             false);
                     byte[] vals = class_n.base.writeValues();
                     FileUtils.write(file +
@@ -75,8 +75,8 @@ class SkinSaverThread extends Thread {
                     int percentage = tmp / (SkinlistFrame.anInt_82 - 1);
                     GUI.skinlistFrame.updateProgressBar("Packing All Frames - " + percentage +
                             "%", percentage);
-                    AnimFrameset class_n;
-                    (class_n = new AnimFrameset()).load(GUI.cache, completed,
+                    AnimFrameset class_n = new AnimFrameset();
+                    class_n.load(GUI.cache, completed,
                             true);
                     byte[] vals = class_n.buffer.array();
                             FileUtils.write(file +
@@ -114,16 +114,14 @@ class SkinSaverThread extends Thread {
                     int percentage = tmp / (SkinlistFrame.anInt_82 - 1);
                     GUI.skinlistFrame.updateProgressBar("Packing All Files - " + percentage +
                             "%", percentage);
-                    AnimFrameset class_n;
-                    (class_n = new AnimFrameset()).load(GUI.cache, completed,
+                    AnimFrameset class_n = new AnimFrameset();
+                    class_n.load(GUI.cache, completed,
                             true);
                     byte[] is = class_n.buffer.array();
                     byte[] vals = class_n.base.writeValues();
                     try {
-                        RandomAccessFile file;
-                        (file = new RandomAccessFile(this.file + "/" +
-                                completed + ".dat",
-                                "rw")).write(vals);
+                        RandomAccessFile file = new RandomAccessFile(this.file + "/" + completed + ".dat", "rw");
+                        file.write(vals);
                         file.write(is);
                         file.close();
                     } catch (Exception exception) {

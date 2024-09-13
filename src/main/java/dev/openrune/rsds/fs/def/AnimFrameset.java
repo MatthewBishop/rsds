@@ -31,8 +31,8 @@ public class AnimFrameset {
                     children[child]);
             int nextFile = (data[0] & 0xff) << 8 | data[1] & 0xff;
             if (GUI.revision >= 605) {
-                InputBuffer buffer;
-                (buffer = new InputBuffer(data)).setOffset(1);
+                InputBuffer buffer = new InputBuffer(data);
+                buffer.setOffset(1);
                 nextFile = buffer.readUnsignedShort();
             }
             byte[] is_6_ = cache.data(1, nextFile, 0);

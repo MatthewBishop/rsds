@@ -139,18 +139,18 @@ public final class Model extends Renderable {
 
     public static void method83(byte[] is, int i) {
         if (is == null) {
-            ModelHeader class_i;
-            (class_i = modelHeaders[i] = new ModelHeader()).an_int_436 = 0;
+            ModelHeader class_i = modelHeaders[i] = new ModelHeader();
+            class_i.an_int_436 = 0;
             class_i.an_int_440 = 0;
             class_i.an_int_445 = 0;
         } else {
-            InputBuffer class_k;
-            (class_k = new InputBuffer(is)).setOffset(is.length - 18);
+            InputBuffer class_k = new InputBuffer(is);
+            class_k.setOffset(is.length - 18);
             if (modelHeaders == null) {
                 resetModelHeaders(1);
             }
-            ModelHeader class_i;
-            (class_i = modelHeaders[i] = new ModelHeader()).aByteArray_442 = is;
+            ModelHeader class_i = modelHeaders[i] = new ModelHeader();
+            class_i.aByteArray_442 = is;
             class_i.an_int_436 = class_k.readUnsignedShort();
             class_i.an_int_440 = class_k.readUnsignedShort();
             class_i.an_int_445 = class_k.readUnsignedByte();
@@ -543,8 +543,8 @@ public final class Model extends Renderable {
         if (modelHeaders == null) {
             resetModelHeaders(1);
         }
-        ModelHeader class_i;
-        (class_i = modelHeaders[0] = new ModelHeader()).aByteArray_442 = is;
+        ModelHeader class_i = modelHeaders[0] = new ModelHeader();
+        class_i.aByteArray_442 = is;
         class_i.an_int_436 = i;
         class_i.an_int_440 = i_173_;
         class_i.an_int_445 = i_174_;
@@ -976,16 +976,16 @@ public final class Model extends Renderable {
             anIntArray_153 = new int[modelCount];
         }
         modelColors = new int[modelCount];
-        InputBuffer class_k;
-        (class_k = new InputBuffer(class_i.aByteArray_442)).setOffset(class_i.an_int_444);
-        InputBuffer class_k_549_;
-        (class_k_549_ = new InputBuffer(class_i.aByteArray_442)).setOffset(class_i.an_int_439);
-        InputBuffer class_k_550_;
-        (class_k_550_ = new InputBuffer(class_i.aByteArray_442)).setOffset(class_i.an_int_441);
-        InputBuffer class_k_551_;
-        (class_k_551_ = new InputBuffer(class_i.aByteArray_442)).setOffset(class_i.an_int_448);
-        InputBuffer class_k_552_;
-        (class_k_552_ = new InputBuffer(class_i.aByteArray_442)).setOffset(class_i.an_int_451);
+        InputBuffer class_k = new InputBuffer(class_i.aByteArray_442);
+        class_k.setOffset(class_i.an_int_444);
+        InputBuffer class_k_549_ = new InputBuffer(class_i.aByteArray_442);
+        class_k_549_.setOffset(class_i.an_int_439);
+        InputBuffer class_k_550_ = new InputBuffer(class_i.aByteArray_442);
+        class_k_550_.setOffset(class_i.an_int_441);
+        InputBuffer class_k_551_ = new InputBuffer(class_i.aByteArray_442);
+        class_k_551_.setOffset(class_i.an_int_448);
+        InputBuffer class_k_552_ = new InputBuffer(class_i.aByteArray_442);
+        class_k_552_.setOffset(class_i.an_int_451);
         int i_553_ = 0;
         int i_554_ = 0;
         int i_555_ = 0;
@@ -1599,8 +1599,8 @@ public final class Model extends Renderable {
         int i_6_ = buffer.readUnsignedShort();
         int i_7_ = buffer.readUnsignedShort();
         int i_8_ = buffer.readUnsignedByte();
-        ModelHeader header;
-        (header = modelHeaders[0] = new ModelHeader()).aByteArray_442 = data;
+        ModelHeader header = modelHeaders[0] = new ModelHeader();
+        header.aByteArray_442 = data;
         header.an_int_436 = i_6_;
         header.an_int_440 = i_7_;
         header.an_int_445 = i_8_;
@@ -2674,8 +2674,8 @@ public final class Model extends Renderable {
             int i_446_ = i_430_ = 0;
             while (i_446_ < vertexCount) {
                 VertexNormal class_w = vertexNormals[i_430_];
-                VertexNormal class_w_447_;
-                (class_w_447_ = aVertexNormaArray[i_430_] = new VertexNormal()).an_int_116 = class_w.an_int_116;
+                VertexNormal class_w_447_ = aVertexNormaArray[i_430_] = new VertexNormal();
+                class_w_447_.an_int_116 = class_w.an_int_116;
                 class_w_447_.an_int_118 = class_w.an_int_118;
                 class_w_447_.an_int_115 = class_w.an_int_115;
                 class_w_447_.an_int_117 = class_w.an_int_117;

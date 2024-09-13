@@ -39,9 +39,8 @@ class NpcSaverThread extends Thread {
                                         completed + "%", completed);
                         String string = GUI.npcDefinitionFrame
                                 .getNpcDefinitionAsString(i_0_);
-                        BufferedWriter bufferedwriter;
-                        (bufferedwriter = new BufferedWriter(new FileWriter(
-                                an_File_740, true))).write(string);
+                        BufferedWriter bufferedwriter = new BufferedWriter(new FileWriter(an_File_740, true));
+                        bufferedwriter.write(string);
                         bufferedwriter.flush();
                         bufferedwriter.close();
                     } catch (Exception exception) {

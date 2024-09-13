@@ -43,9 +43,8 @@ class AnimationDefinitionSaverThread extends Thread {
                             percentage);
                     String string = GUI.animationDefinitionFrame
                             .getDefinitionAsJavaCode(completed);
-                    BufferedWriter bufferedwriter;
-                    (bufferedwriter = new BufferedWriter(new FileWriter(
-                            outFile, true))).write(string);
+                    BufferedWriter bufferedwriter = new BufferedWriter(new FileWriter(outFile, true));
+                    bufferedwriter.write(string);
                     bufferedwriter.flush();
                     bufferedwriter.close();
                 } catch (Exception exception) {

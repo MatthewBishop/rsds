@@ -54,7 +54,8 @@ public class ModelViewerFrame extends JFrame {
         //end crash fix. Remove after fixing the NPC decoder.
         if ((buffer = GUI.cache.data(7, file, 0))[buffer.length - 1] == -1
                 && buffer[buffer.length - 2] == -1) {
-            if ((model = Model.createModel(buffer)).aBoolean_211) {
+            model = Model.createModel(buffer);
+            if (model.aBoolean_211) {
                 model.void_method79(4);
             }
         } else {
@@ -190,7 +191,8 @@ public class ModelViewerFrame extends JFrame {
             }
             Model var_a_sub_46;
             if (is[is.length - 1] == -1 && is[is.length - 2] == -1) {
-                if ((var_a_sub_46 = Model.createModel(is)).aBoolean_211) {
+                var_a_sub_46 = Model.createModel(is);
+                if (var_a_sub_46.aBoolean_211) {
                     var_a_sub_46.void_method79(4);
                 }
             } else {

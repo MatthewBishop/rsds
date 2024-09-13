@@ -43,9 +43,9 @@ class IdentityKitSaverThread extends Thread {
                             percentage);
                     String string = GUI.identityKitDefinitionFrame
                             .method105(completed);
-                    BufferedWriter bufferedwriter;
-                    (bufferedwriter = new BufferedWriter(new FileWriter(file,
-                            true))).write(string);
+                    BufferedWriter bufferedwriter = new BufferedWriter(new FileWriter(file,
+                            true));
+                    bufferedwriter.write(string);
                     bufferedwriter.flush();
                     bufferedwriter.close();
                 } catch (Exception exception) {

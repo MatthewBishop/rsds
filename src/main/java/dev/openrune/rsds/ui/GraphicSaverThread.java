@@ -46,9 +46,8 @@ class GraphicSaverThread extends Thread {
                             percentage);
                     String string = GUI.graphicDefinitionFrame
                             .getDefinitionAsCode(completed);
-                    BufferedWriter bufferedwriter;
-                    (bufferedwriter = new BufferedWriter(new FileWriter(file,
-                            true))).write(string);
+                    BufferedWriter bufferedwriter = new BufferedWriter(new FileWriter(file, true));
+                    bufferedwriter.write(string);
                     bufferedwriter.flush();
                     bufferedwriter.close();
                 } catch (Exception exception) {

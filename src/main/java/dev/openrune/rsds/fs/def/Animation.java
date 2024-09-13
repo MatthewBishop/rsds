@@ -21,8 +21,8 @@ public final class Animation {
 
     public static void method79(int id) {
         try {
-            AnimFrameset class_n;
-            (class_n = new AnimFrameset()).load(GUI.cache, id, true);
+            AnimFrameset class_n = new AnimFrameset();
+            class_n.load(GUI.cache, id, true);
             byte[] is = class_n.base.writeValues();
             byte[] is_0_ = class_n.buffer.array();
             InputBuffer buffer = new InputBuffer(is_0_);
@@ -35,8 +35,8 @@ public final class Animation {
             int[] scratchTranslatorZ = new int[500];
             for (int i_6_ = 0; i_6_ < i_1_; i_6_++) {
                 int frame = buffer.readUnsignedShort();
-                Animation animation;
-                (animation = animationList[id][frame] = new Animation()).skins = skins;
+                Animation animation = animationList[id][frame] = new Animation();
+                animation.skins = skins;
                 int i_8_ = buffer.readUnsignedByte();
                 int i_9_ = 0;
                 int i_10_ = -1;

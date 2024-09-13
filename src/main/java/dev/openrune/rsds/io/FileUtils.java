@@ -31,8 +31,8 @@ public class FileUtils {
 
     public static final void write(String file, byte[] bytes) {
         try {
-            FileOutputStream fileoutputstream;
-            (fileoutputstream = new FileOutputStream(file)).write(bytes, 0,
+            FileOutputStream fileoutputstream = new FileOutputStream(file);
+            fileoutputstream.write(bytes, 0,
                     bytes.length);
             fileoutputstream.close();
         } catch (Throwable throwable) {

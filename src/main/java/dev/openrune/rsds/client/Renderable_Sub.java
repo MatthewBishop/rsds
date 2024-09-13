@@ -31,9 +31,8 @@ public class Renderable_Sub extends Renderable {
         } else {
             frame = animationDefinition.frames[frameId];
         }
-        Model model_2;
-        (model_2 = new Model(true, AnimFrameset.frameIsNull(frame), false,
-                model)).createBones();
+        Model model_2 = new Model(true, AnimFrameset.frameIsNull(frame), false, model);
+        model_2.createBones();
         model_2.transform(frame);
         model_2.anIntArrayArray_173 = null;
         model_2.anIntArrayArray_209 = null;
