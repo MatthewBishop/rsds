@@ -18,13 +18,7 @@ public class NpcDefinition {
     }
 
     public static int method178(int i) {
-        if (GUI.revision >= 667) {
-            return i >>> 7;
-        }
-        if (GUI.revision >= 600) {
-            return i >>> 7;
-        }
-        return i >>> 39;
+        return i >>> 7;
     }
 
     @SuppressWarnings("unchecked")
@@ -174,7 +168,7 @@ public class NpcDefinition {
             int i_8_;
             int i_7_ = i_8_ = 0;
             while (i_7_ < i_6_) {
-                if (GUI.revision >= 667) {
+                if (GUI.revision > 667) {
                     models[i_8_] = buffer.readBigSmart();
                     if (models[i_8_] == 65535) {
                         models[i_8_] = -1;
@@ -242,7 +236,7 @@ public class NpcDefinition {
             int i_20_;
             int i_19_ = i_20_ = 0;
             while (i_19_ < i_18_) {
-                if (GUI.revision >= 667) {
+                if (GUI.revision > 667) {
                     chatheadModels[i_20_] = buffer.readBigSmart();
                 } else {
                     chatheadModels[i_20_] = buffer.readUnsignedShort();
@@ -329,7 +323,7 @@ public class NpcDefinition {
                 i_26_ = ++i_27_;
             }
         } else if (opcode == 122) {
-            if (GUI.revision >= 667) {
+            if (GUI.revision > 667) {
                 an_int_508 = buffer.readBigSmart();
             } else {
                 an_int_508 = buffer.readUnsignedShort();
@@ -365,13 +359,13 @@ public class NpcDefinition {
             buffer.readUnsignedByte();
             buffer.readUnsignedShort();
         } else if (opcode == 137) {
-            if (GUI.revision >= 667) {
+            if (GUI.revision > 667) {
                 buffer.readBigSmart();
             } else {
                 buffer.readUnsignedShort();
             }
         } else if (opcode == 138) {
-            if (GUI.revision >= 667) {
+            if (GUI.revision > 667) {
                 buffer.readBigSmart();
             } else {
                 buffer.readUnsignedShort();
