@@ -1,5 +1,6 @@
 package dev.openrune.rsds.fs.def;
 
+import com.displee.io.impl.OutputBuffer;
 import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 
@@ -69,17 +70,18 @@ public class AnimBase {
     }
 
     public byte[] writeValues() {
-        Buffer buffer;
-        (buffer = new Buffer(new byte[20000])).writeShort2(transforms);
+        OutputBuffer buffer = new OutputBuffer(20000);
+
+        buffer.writeShort(transforms);
         int i_8_;
         int i = i_8_ = 0;
         while (i < transforms) {
-            buffer.writeShort2(types[i_8_]);
+            buffer.writeShort(types[i_8_]);
             i = ++i_8_;
         }
         int i_9_ = i_8_ = 0;
         while (i_9_ < transforms) {
-            buffer.writeShort2(frameMaps[i_8_].length);
+            buffer.writeShort(frameMaps[i_8_].length);
             i_9_ = ++i_8_;
         }
         int i_10_ = i_8_ = 0;
@@ -87,14 +89,12 @@ public class AnimBase {
             int i_12_;
             int i_11_ = i_12_ = 0;
             while (i_11_ < frameMaps[i_8_].length) {
-                buffer.writeShort2(frameMaps[i_8_][i_12_]);
+                buffer.writeShort(frameMaps[i_8_][i_12_]);
                 i_11_ = ++i_12_;
             }
             i_10_ = ++i_8_;
         }
-        byte[] is = new byte[buffer.offset];
-        System.arraycopy(buffer.payload, 0, is, 0, buffer.offset);
-        return is;
+        return buffer.array();
     }
 
 }
