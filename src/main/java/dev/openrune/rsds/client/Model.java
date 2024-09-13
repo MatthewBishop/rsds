@@ -137,77 +137,77 @@ public final class Model extends Renderable {
         modelHeaders[i] = null;
     }
 
-    public static void method83(byte[] is, int i) {
+    public static void decode1(byte[] is, int i) {
         if (is == null) {
             ModelHeader class_i = modelHeaders[i] = new ModelHeader();
-            class_i.an_int_436 = 0;
-            class_i.an_int_440 = 0;
-            class_i.an_int_445 = 0;
+            class_i.vertexCount = 0;
+            class_i.triangleCount = 0;
+            class_i.textureTriangleCount = 0;
         } else {
-            InputBuffer class_k = new InputBuffer(is);
-            class_k.setOffset(is.length - 18);
+            InputBuffer buf1 = new InputBuffer(is);
+            buf1.setOffset(is.length - 18);
             if (modelHeaders == null) {
                 resetModelHeaders(1);
             }
             ModelHeader class_i = modelHeaders[i] = new ModelHeader();
             class_i.aByteArray_442 = is;
-            class_i.an_int_436 = class_k.readUnsignedShort();
-            class_i.an_int_440 = class_k.readUnsignedShort();
-            class_i.an_int_445 = class_k.readUnsignedByte();
-            int i_484_ = class_k.readUnsignedByte();
-            int i_485_ = class_k.readUnsignedByte();
-            int i_486_ = class_k.readUnsignedByte();
-            int i_487_ = class_k.readUnsignedByte();
-            int i_488_ = class_k.readUnsignedByte();
-            int i_489_ = class_k.readUnsignedShort();
-            int i_490_ = class_k.readUnsignedShort();
-            int i_491_ = class_k.readUnsignedShort();
-            int i_492_ = class_k.readUnsignedShort();
+            class_i.vertexCount = buf1.readUnsignedShort();
+            class_i.triangleCount = buf1.readUnsignedShort();
+            class_i.textureTriangleCount = buf1.readUnsignedByte();
+            int hasTextures = buf1.readUnsignedByte();
+            int modelPriority = buf1.readUnsignedByte();
+            int hasFaceAlphas = buf1.readUnsignedByte();
+            int hasFaceSkins = buf1.readUnsignedByte();
+            int hasVertexSkins = buf1.readUnsignedByte();
+            int vertexXBufIndex = buf1.readUnsignedShort();
+            int vertexYBufIndex = buf1.readUnsignedShort();
+            int i_491_ = buf1.readUnsignedShort();
+            int i_492_ = buf1.readUnsignedShort();
             int i_493_ = 0;
             class_i.an_int_444 = i_493_;
-            i_493_ += class_i.an_int_436;
+            i_493_ += class_i.vertexCount;
             class_i.an_int_450 = i_493_;
-            i_493_ += class_i.an_int_440;
+            i_493_ += class_i.triangleCount;
             class_i.an_int_446 = i_493_;
-            if (i_485_ == 255) {
-                i_493_ += class_i.an_int_440;
+            if (modelPriority == 255) {
+                i_493_ += class_i.triangleCount;
             } else {
-                class_i.an_int_446 = -i_485_ - 1;
+                class_i.an_int_446 = -modelPriority - 1;
             }
             class_i.an_int_449 = i_493_;
-            if (i_487_ == 1) {
-                i_493_ += class_i.an_int_440;
+            if (hasFaceSkins == 1) {
+                i_493_ += class_i.triangleCount;
             } else {
                 class_i.an_int_449 = -1;
             }
             class_i.an_int_438 = i_493_;
-            if (i_484_ == 1) {
-                i_493_ += class_i.an_int_440;
+            if (hasTextures == 1) {
+                i_493_ += class_i.triangleCount;
             } else {
                 class_i.an_int_438 = -1;
             }
             class_i.an_int_451 = i_493_;
-            if (i_488_ == 1) {
-                i_493_ += class_i.an_int_436;
+            if (hasVertexSkins == 1) {
+                i_493_ += class_i.vertexCount;
             } else {
                 class_i.an_int_451 = -1;
             }
             class_i.an_int_447 = i_493_;
-            if (i_486_ == 1) {
-                i_493_ += class_i.an_int_440;
+            if (hasFaceAlphas == 1) {
+                i_493_ += class_i.triangleCount;
             } else {
                 class_i.an_int_447 = -1;
             }
             class_i.an_int_437 = i_493_;
             i_493_ += i_492_;
             class_i.an_int_443 = i_493_;
-            i_493_ += class_i.an_int_440 * 2;
+            i_493_ += class_i.triangleCount * 2;
             class_i.an_int_452 = i_493_;
-            i_493_ += class_i.an_int_445 * 6;
+            i_493_ += class_i.textureTriangleCount * 6;
             class_i.an_int_439 = i_493_;
-            i_493_ += i_489_;
+            i_493_ += vertexXBufIndex;
             class_i.an_int_441 = i_493_;
-            i_493_ += i_490_;
+            i_493_ += vertexYBufIndex;
             class_i.an_int_448 = i_493_;
             i_493_ += i_491_;
         }
@@ -216,17 +216,17 @@ public final class Model extends Renderable {
     public int[][] anIntArrayArray_173;
     public int[][] anIntArrayArray_209;
     public int[] anIntArray_146;
-    private int[] anIntArray_153;
+    private int[] triangleSkins;
     private int[] anIntArray_155;
     private int[] anIntArray_156;
     private int[] anIntArray_163;
-    public int[] anIntArray_165;
+    public int[] triangleRenderPriorities;
     public int[] modelColors;
-    public int[] anIntArray_168;
+    public int[] triangleRenderTypes;
     private int[] anIntArray_171;
-    private int[] anIntArray_178;
+    private int[] vertexSkins;
     private int[] anIntArray_182;
-    private int[] anIntArray_185;
+    private int[] triangleAlphas;
     public int[] anIntArray_189;
     public int[] anIntArray_190;
     public int[] anIntArray_191;
@@ -273,8 +273,8 @@ public final class Model extends Renderable {
                 vertexCount += var_a_sub_46_354_.vertexCount;
                 modelCount += var_a_sub_46_354_.modelCount;
                 anInt_186 += var_a_sub_46_354_.anInt_186;
-                bool = bool | var_a_sub_46_354_.anIntArray_168 != null;
-                if (var_a_sub_46_354_.anIntArray_165 != null) {
+                bool = bool | var_a_sub_46_354_.triangleRenderTypes != null;
+                if (var_a_sub_46_354_.triangleRenderPriorities != null) {
                     bool_349_ = true;
                 } else {
                     if (anInt_213 == -1) {
@@ -285,7 +285,7 @@ public final class Model extends Renderable {
                     }
                 }
                 bool_350_ = bool_350_
-                        | var_a_sub_46_354_.anIntArray_185 != null;
+                        | var_a_sub_46_354_.triangleAlphas != null;
                 bool_351_ = bool_351_ | var_a_sub_46_354_.modelColors != null;
             }
             i_352_ = ++i_353_;
@@ -303,13 +303,13 @@ public final class Model extends Renderable {
         anIntArray_155 = new int[anInt_186];
         anIntArray_208 = new int[anInt_186];
         if (bool) {
-            anIntArray_168 = new int[modelCount];
+            triangleRenderTypes = new int[modelCount];
         }
         if (bool_349_) {
-            anIntArray_165 = new int[modelCount];
+            triangleRenderPriorities = new int[modelCount];
         }
         if (bool_350_) {
-            anIntArray_185 = new int[modelCount];
+            triangleAlphas = new int[modelCount];
         }
         if (bool_351_) {
             modelColors = new int[modelCount];
@@ -345,28 +345,28 @@ public final class Model extends Renderable {
                     anIntArray_156[modelCount] = var_a_sub_46_357_.anIntArray_156[i_360_];
                     anIntArray_171[modelCount] = var_a_sub_46_357_.anIntArray_171[i_360_];
                     if (bool) {
-                        if (var_a_sub_46_357_.anIntArray_168 == null) {
-                            anIntArray_168[modelCount] = 0;
+                        if (var_a_sub_46_357_.triangleRenderTypes == null) {
+                            triangleRenderTypes[modelCount] = 0;
                         } else {
                             int i_362_;
-                            if (((i_362_ = var_a_sub_46_357_.anIntArray_168[i_360_]) & 0x2) == 2) {
+                            if (((i_362_ = var_a_sub_46_357_.triangleRenderTypes[i_360_]) & 0x2) == 2) {
                                 i_362_ += i_353_ << 2;
                             }
-                            anIntArray_168[modelCount] = i_362_;
+                            triangleRenderTypes[modelCount] = i_362_;
                         }
                     }
                     if (bool_349_) {
-                        if (var_a_sub_46_357_.anIntArray_165 == null) {
-                            anIntArray_165[modelCount] = var_a_sub_46_357_.anInt_213;
+                        if (var_a_sub_46_357_.triangleRenderPriorities == null) {
+                            triangleRenderPriorities[modelCount] = var_a_sub_46_357_.anInt_213;
                         } else {
-                            anIntArray_165[modelCount] = var_a_sub_46_357_.anIntArray_165[i_360_];
+                            triangleRenderPriorities[modelCount] = var_a_sub_46_357_.triangleRenderPriorities[i_360_];
                         }
                     }
                     if (bool_350_) {
-                        if (var_a_sub_46_357_.anIntArray_185 == null) {
-                            anIntArray_185[modelCount] = 0;
+                        if (var_a_sub_46_357_.triangleAlphas == null) {
+                            triangleAlphas[modelCount] = 0;
                         } else {
-                            anIntArray_185[modelCount] = var_a_sub_46_357_.anIntArray_185[i_360_];
+                            triangleAlphas[modelCount] = var_a_sub_46_357_.triangleAlphas[i_360_];
                         }
                     }
                     if (bool_351_ && var_a_sub_46_357_.modelColors != null) {
@@ -417,16 +417,16 @@ public final class Model extends Renderable {
                 anIntArray_171[i_144_] = var_a_sub_46_143_.anIntArray_171[i_144_];
                 i = ++i_144_;
             }
-            anIntArray_168 = new int[modelCount];
-            if (var_a_sub_46_143_.anIntArray_168 == null) {
+            triangleRenderTypes = new int[modelCount];
+            if (var_a_sub_46_143_.triangleRenderTypes == null) {
                 int i_145_ = i_144_ = 0;
                 while (i_145_ < modelCount) {
-                    anIntArray_168[i_144_] = 0;
+                    triangleRenderTypes[i_144_] = 0;
                     i_145_ = ++i_144_;
                 }
             } else {
-                System.arraycopy(var_a_sub_46_143_.anIntArray_168, 0,
-                        anIntArray_168, 0, modelCount);
+                System.arraycopy(var_a_sub_46_143_.triangleRenderTypes, 0,
+                        triangleRenderTypes, 0, modelCount);
             }
             vertexNormals = new VertexNormal[vertexCount];
             int i_146_ = i_144_ = 0;
@@ -444,13 +444,13 @@ public final class Model extends Renderable {
             anIntArray_182 = var_a_sub_46_143_.anIntArray_182;
             anIntArray_156 = var_a_sub_46_143_.anIntArray_156;
             anIntArray_171 = var_a_sub_46_143_.anIntArray_171;
-            anIntArray_168 = var_a_sub_46_143_.anIntArray_168;
+            triangleRenderTypes = var_a_sub_46_143_.triangleRenderTypes;
         }
         anIntArray_205 = var_a_sub_46_143_.anIntArray_205;
         anIntArray_189 = var_a_sub_46_143_.anIntArray_189;
         modelColors = var_a_sub_46_143_.modelColors;
-        anIntArray_185 = var_a_sub_46_143_.anIntArray_185;
-        anIntArray_165 = var_a_sub_46_143_.anIntArray_165;
+        triangleAlphas = var_a_sub_46_143_.triangleAlphas;
+        triangleRenderPriorities = var_a_sub_46_143_.triangleRenderPriorities;
         anInt_213 = var_a_sub_46_143_.anInt_213;
         anIntArray_204 = var_a_sub_46_143_.anIntArray_204;
         anIntArray_146 = var_a_sub_46_143_.anIntArray_146;
@@ -500,83 +500,84 @@ public final class Model extends Renderable {
                     modelCount);
         }
         if (bool_327_) {
-            anIntArray_185 = var_a_sub_46_329_.anIntArray_185;
+            triangleAlphas = var_a_sub_46_329_.triangleAlphas;
         } else {
-            anIntArray_185 = new int[modelCount];
-            if (var_a_sub_46_329_.anIntArray_185 == null) {
+            triangleAlphas = new int[modelCount];
+            if (var_a_sub_46_329_.triangleAlphas == null) {
                 int i_331_;
                 int i = i_331_ = 0;
                 while (i < modelCount) {
-                    anIntArray_185[i_331_] = 0;
+                    triangleAlphas[i_331_] = 0;
                     i = ++i_331_;
                 }
             } else {
-                System.arraycopy(var_a_sub_46_329_.anIntArray_185, 0,
-                        anIntArray_185, 0, modelCount);
+                System.arraycopy(var_a_sub_46_329_.triangleAlphas, 0,
+                        triangleAlphas, 0, modelCount);
             }
         }
-        anIntArray_178 = var_a_sub_46_329_.anIntArray_178;
-        anIntArray_153 = var_a_sub_46_329_.anIntArray_153;
-        anIntArray_168 = var_a_sub_46_329_.anIntArray_168;
+        vertexSkins = var_a_sub_46_329_.vertexSkins;
+        triangleSkins = var_a_sub_46_329_.triangleSkins;
+        triangleRenderTypes = var_a_sub_46_329_.triangleRenderTypes;
         anIntArray_204 = var_a_sub_46_329_.anIntArray_204;
         anIntArray_146 = var_a_sub_46_329_.anIntArray_146;
         anIntArray_190 = var_a_sub_46_329_.anIntArray_190;
-        anIntArray_165 = var_a_sub_46_329_.anIntArray_165;
+        triangleRenderPriorities = var_a_sub_46_329_.triangleRenderPriorities;
         anInt_213 = var_a_sub_46_329_.anInt_213;
         anIntArray_163 = var_a_sub_46_329_.anIntArray_163;
         anIntArray_155 = var_a_sub_46_329_.anIntArray_155;
         anIntArray_208 = var_a_sub_46_329_.anIntArray_208;
     }
 
+    @SuppressWarnings("InverseElseComparator")
     public Model(byte[] is) {
-        InputBuffer class_k = new InputBuffer(is);
-        InputBuffer class_k_167_ = new InputBuffer(is);
-        InputBuffer class_k_168_ = new InputBuffer(is);
-        InputBuffer class_k_169_ = new InputBuffer(is);
-        InputBuffer class_k_170_ = new InputBuffer(is);
-        InputBuffer class_k_171_ = new InputBuffer(is);
-        InputBuffer class_k_172_ = new InputBuffer(is);
-        class_k.setOffset(is.length - 23);
-        int i = class_k.readUnsignedShort();
-        int i_173_ = class_k.readUnsignedShort();
-        int i_174_ = class_k.readUnsignedByte();
+        InputBuffer buf1 = new InputBuffer(is);
+        InputBuffer buf2 = new InputBuffer(is);
+        InputBuffer buf3 = new InputBuffer(is);
+        InputBuffer buf4 = new InputBuffer(is);
+        InputBuffer buf5 = new InputBuffer(is);
+        InputBuffer buf6 = new InputBuffer(is);
+        InputBuffer buf7 = new InputBuffer(is);
+        buf1.setOffset(is.length - 23);
+        int vertexCount = buf1.readUnsignedShort();
+        int triangleCount = buf1.readUnsignedShort();
+        int textureTriangleCount = buf1.readUnsignedByte();
         if (modelHeaders == null) {
             resetModelHeaders(1);
         }
         ModelHeader class_i = modelHeaders[0] = new ModelHeader();
         class_i.aByteArray_442 = is;
-        class_i.an_int_436 = i;
-        class_i.an_int_440 = i_173_;
-        class_i.an_int_445 = i_174_;
-        int i_175_ = class_k.readUnsignedByte();
-        boolean bool = (i_175_ & 0x1) == 1;
-        boolean bool_178_ = (i_175_ & 0x8) == 8;
-        if (!bool_178_) {
+        class_i.vertexCount = vertexCount;
+        class_i.triangleCount = triangleCount;
+        class_i.textureTriangleCount = textureTriangleCount;
+        int footerFlags = buf1.readUnsignedByte();
+        boolean hasFaceTypes = (footerFlags & 0x1) == 1;//FACE_TYPES_FLAG
+        boolean hasVersion = (footerFlags & 0x8) == 8;//VERSION_FLAG
+        if (!hasVersion) {
             method66(is, 0);
         } else {
-            int i_179_ = 0;
-            if (bool_178_) {
-                class_k.setOffset(class_k.getOffset() - 7);
-                i_179_ = class_k.readUnsignedByte();
-                class_k.setOffset(class_k.getOffset() + 6);
+            int version = 0;
+            if (hasVersion) {
+                buf1.setOffset(buf1.getOffset() - 7);
+                version = buf1.readUnsignedByte();
+                buf1.setOffset(buf1.getOffset() + 6);
             }
-            if (i_179_ == 15) {
+            if (version == 15) {
                 aBoolean_211 = true;
             }
-            int i_180_ = class_k.readUnsignedByte();
-            int i_181_ = class_k.readUnsignedByte();
-            int i_182_ = class_k.readUnsignedByte();
-            int i_183_ = class_k.readUnsignedByte();
-            int i_184_ = class_k.readUnsignedByte();
-            int i_185_ = class_k.readUnsignedShort();
-            int i_186_ = class_k.readUnsignedShort();
-            int i_187_ = class_k.readUnsignedShort();
-            int i_188_ = class_k.readUnsignedShort();
-            int i_189_ = class_k.readUnsignedShort();
+            int modelPriority = buf1.readUnsignedByte();
+            int hasFaceAlphas = buf1.readUnsignedByte();
+            int hasFaceSkins = buf1.readUnsignedByte();
+            int hasTextures = buf1.readUnsignedByte();
+            int hasVertexSkins = buf1.readUnsignedByte();
+            int modelVerticesX = buf1.readUnsignedShort();
+            int modelVerticesY = buf1.readUnsignedShort();
+            int modelVerticesZ = buf1.readUnsignedShort();
+            int faceIndices = buf1.readUnsignedShort();
+            int textureIndices = buf1.readUnsignedShort();
             int i_190_ = 0;
-            int i_191_ = 0;
-            int i_192_ = 0;
-            byte[] is_197_ = null;
+            int complexTextureFaceCount = 0;
+            int cubeTextureFaceCount = 0;
+            byte[] textureCoordinates = null;
             byte[] is_198_ = null;
             byte[] is_199_ = null;
             byte[] is_200_ = null;
@@ -586,357 +587,357 @@ public final class Model extends Renderable {
             int[] is_204_ = null;
             int[] is_205_ = null;
             int[] is_206_ = null;
-            short[] is_207_ = null;
-            int[] is_208_ = new int[i_173_];
-            if (i_174_ > 0) {
-                is_198_ = new byte[i_174_];
-                class_k.setOffset(0);
+            short[] triangleTextures = null;
+            int[] is_208_ = new int[triangleCount];
+            if (textureTriangleCount > 0) {
+                is_198_ = new byte[textureTriangleCount];
+                buf1.setOffset(0);
                 int i_210_;
                 int i_209_ = i_210_ = 0;
-                while (i_209_ < i_174_) {
+                while (i_209_ < textureTriangleCount) {
                     int i_211_;
-                    if ((i_211_ = is_198_[i_210_] = class_k.readByte()) == 0) {
+                    if ((i_211_ = is_198_[i_210_] = buf1.readByte()) == 0) {
                         i_190_++;
                     }
                     if (i_211_ >= 1 && i_211_ <= 3) {
-                        i_191_++;
+                        complexTextureFaceCount++;
                     }
                     if (i_211_ == 2) {
-                        i_192_++;
+                        cubeTextureFaceCount++;
                     }
                     i_209_ = ++i_210_;
                 }
             }
-            int i_213_;
-            int i_212_ = i_213_ = i_174_;
-            int i_214_ = i_213_ += i;
-            if (bool) {
-                i_213_ += i_173_;
+            int offset;
+            int vertexFlagsOffset = offset = textureTriangleCount;
+            int faceTypesOffset = offset += vertexCount;
+            if (hasFaceTypes) {
+                offset += triangleCount;
             }
-            if (i_175_ == 1) {
-                i_213_ += i_173_;
+            if (footerFlags == 1) {
+                offset += triangleCount;
             }
-            int i_215_ = i_213_;
-            int i_216_ = i_213_ += i_173_;
-            if (i_180_ == 255) {
-                i_213_ += i_173_;
+            int faceCompressTypeOffset = offset;
+            int facePrioritiesOffset = offset += triangleCount;
+            if (modelPriority == 255) {
+                offset += triangleCount;
             }
-            int i_217_ = i_213_;
-            if (i_182_ == 1) {
-                i_213_ += i_173_;
+            int faceSkinsOffset = offset;
+            if (hasFaceSkins == 1) {
+                offset += triangleCount;
             }
-            int i_218_ = i_213_;
-            if (i_184_ == 1) {
-                i_213_ += i;
+            int vertexSkinsOffset = offset;
+            if (hasVertexSkins == 1) {
+                offset += vertexCount;
             }
-            int i_219_ = i_213_;
-            if (i_181_ == 1) {
-                i_213_ += i_173_;
+            int faceAlphasOffset = offset;
+            if (hasFaceAlphas == 1) {
+                offset += triangleCount;
             }
-            int i_220_ = i_213_;
-            int i_221_ = i_213_ += i_188_;
-            if (i_183_ == 1) {
-                i_213_ += i_173_ * 2;
+            int faceIndicesOffset = offset;
+            int faceMaterialsOffset = offset += faceIndices;
+            if (hasTextures == 1) {
+                offset += triangleCount * 2;
             }
-            int i_222_ = i_213_;
-            int i_223_ = i_213_ += i_189_;
-            int i_224_ = i_213_ += i_173_ * 2;
-            int i_225_ = i_213_ += i_185_;
-            int i_226_ = i_213_ += i_186_;
-            int i_227_ = i_213_ += i_187_;
-            int i_228_ = i_213_ += i_190_ * 6;
-            i_213_ += i_191_ * 6;
-            int i_229_ = 6;
-            if (i_179_ != 14) {
-                if (i_179_ >= 15) {
-                    i_229_ = 9;
+            int faceTextureIndicesOffset = offset;
+            int faceColorsOffset = offset += textureIndices;
+            int vertexXOffsetOffset = offset += triangleCount * 2;
+            int vertexYOffsetOffset = offset += modelVerticesX;
+            int vertexZOffsetOffset = offset += modelVerticesY;
+            int simpleTexturesOffset = offset += modelVerticesZ;
+            int complexTexturesOffset = offset += i_190_ * 6;
+            offset += complexTextureFaceCount * 6;
+            int textureBytes = 6;
+            if (version != 14) {
+                if (version >= 15) {
+                    textureBytes = 9;
                 }
             } else {
-                i_229_ = 7;
+                textureBytes = 7;
             }
-            int i_230_ = i_213_;
-            int i_231_ = i_213_ += i_229_ * i_191_;
-            int i_232_ = i_213_ += i_191_;
-            int i_233_ = i_213_ += i_191_;
-            i_213_ += i_191_ + i_192_ * 2;
-            int[] is_237_ = new int[i];
-            int[] is_238_ = new int[i];
-            int[] is_239_ = new int[i];
-            int[] is_240_ = new int[i_173_];
-            int[] is_241_ = new int[i_173_];
-            int[] is_242_ = new int[i_173_];
-            anIntArray_178 = new int[i];
-            anIntArray_168 = new int[i_173_];
-            anIntArray_165 = new int[i_173_];
-            anIntArray_185 = new int[i_173_];
-            anIntArray_153 = new int[i_173_];
-            if (i_184_ == 1) {
-                anIntArray_178 = new int[i];
+            int texturesScaleOffset = offset;
+            int texturesRotationOffset = offset += textureBytes * complexTextureFaceCount;
+            int texturesDirectionOffset = offset += complexTextureFaceCount;
+            int texturesTranslationOffset = offset += complexTextureFaceCount;
+            offset += complexTextureFaceCount + cubeTextureFaceCount * 2;
+            int[] vertexPositionsX = new int[vertexCount];
+            int[] vertexPositionsY = new int[vertexCount];
+            int[] vertexPositionsZ = new int[vertexCount];
+            int[] is_240_ = new int[triangleCount];
+            int[] is_241_ = new int[triangleCount];
+            int[] is_242_ = new int[triangleCount];
+            vertexSkins = new int[vertexCount];
+            triangleRenderTypes = new int[triangleCount];
+            triangleRenderPriorities = new int[triangleCount];
+            triangleAlphas = new int[triangleCount];
+            triangleSkins = new int[triangleCount];
+            if (hasVertexSkins == 1) {
+                vertexSkins = new int[vertexCount];
             }
-            if (bool) {
-                anIntArray_168 = new int[i_173_];
+            if (hasFaceTypes) {
+                triangleRenderTypes = new int[triangleCount];
             }
-            if (i_180_ == 255) {
-                anIntArray_165 = new int[i_173_];
+            if (modelPriority == 255) {
+                triangleRenderPriorities = new int[triangleCount];
             } else {
             }
-            if (i_181_ == 1) {
-                anIntArray_185 = new int[i_173_];
+            if (hasFaceAlphas == 1) {
+                triangleAlphas = new int[triangleCount];
             }
-            if (i_182_ == 1) {
-                anIntArray_153 = new int[i_173_];
+            if (hasFaceSkins == 1) {
+                triangleSkins = new int[triangleCount];
             }
-            if (i_183_ == 1) {
-                is_207_ = new short[i_173_];
+            if (hasTextures == 1) {
+                triangleTextures = new short[triangleCount];
             }
-            if (i_183_ == 1 && i_174_ > 0) {
-                is_197_ = new byte[i_173_];
+            if (hasTextures == 1 && textureTriangleCount > 0) {
+                textureCoordinates = new byte[triangleCount];
             }
-            is_208_ = new int[i_173_];
+            is_208_ = new int[triangleCount];
             int[] is_245_ = null;
             int[] is_246_ = null;
             int[] is_247_ = null;
-            if (i_174_ > 0) {
-                is_245_ = new int[i_174_];
-                is_246_ = new int[i_174_];
-                is_247_ = new int[i_174_];
-                if (i_191_ > 0) {
-                    is_204_ = new int[i_191_];
-                    is_206_ = new int[i_191_];
-                    is_205_ = new int[i_191_];
-                    is_202_ = new byte[i_191_];
-                    is_203_ = new byte[i_191_];
-                    is_200_ = new byte[i_191_];
+            if (textureTriangleCount > 0) {
+                is_245_ = new int[textureTriangleCount];
+                is_246_ = new int[textureTriangleCount];
+                is_247_ = new int[textureTriangleCount];
+                if (complexTextureFaceCount > 0) {
+                    is_204_ = new int[complexTextureFaceCount];
+                    is_206_ = new int[complexTextureFaceCount];
+                    is_205_ = new int[complexTextureFaceCount];
+                    is_202_ = new byte[complexTextureFaceCount];
+                    is_203_ = new byte[complexTextureFaceCount];
+                    is_200_ = new byte[complexTextureFaceCount];
                 }
-                if (i_192_ > 0) {
-                    is_201_ = new byte[i_192_];
-                    is_199_ = new byte[i_192_];
+                if (cubeTextureFaceCount > 0) {
+                    is_201_ = new byte[cubeTextureFaceCount];
+                    is_199_ = new byte[cubeTextureFaceCount];
                 }
             }
-            class_k.setOffset(i_212_);
-            class_k_167_.setOffset(i_224_);
-            class_k_168_.setOffset(i_225_);
-            class_k_169_.setOffset(i_226_);
-            class_k_170_.setOffset(i_218_);
-            int i_248_ = 0;
-            int i_249_ = 0;
-            int i_250_ = 0;
-            int i_252_;
-            int i_251_ = i_252_ = 0;
-            while (i_251_ < i) {
-                int i_253_ = class_k.readUnsignedByte();
-                int i_254_ = 0;
-                if ((i_253_ & 0x1) != 0) {
-                    i_254_ = class_k_167_.readSmart();
+            buf1.setOffset(vertexFlagsOffset);
+            buf2.setOffset(vertexXOffsetOffset);
+            buf3.setOffset(vertexYOffsetOffset);
+            buf4.setOffset(vertexZOffsetOffset);
+            buf5.setOffset(vertexSkinsOffset);
+            int lastXOffset = 0;
+            int lastYOffset = 0;
+            int lastZOffset = 0;
+            int index;
+            int i_251_ = index = 0;
+            while (i_251_ < vertexCount) {
+                int pflag = buf1.readUnsignedByte();
+                int xOffset = 0;
+                if ((pflag & 0x1) != 0) {
+                    xOffset = buf2.readSmart();
                 }
-                int i_255_ = 0;
-                if ((i_253_ & 0x2) != 0) {
-                    i_255_ = class_k_168_.readSmart();
+                int yOffset = 0;
+                if ((pflag & 0x2) != 0) {
+                    yOffset = buf3.readSmart();
                 }
-                int i_256_ = 0;
-                if ((i_253_ & 0x4) != 0) {
-                    i_256_ = class_k_169_.readSmart();
+                int zOffset = 0;
+                if ((pflag & 0x4) != 0) {
+                    zOffset = buf4.readSmart();
                 }
-                is_237_[i_252_] = i_248_ + i_254_;
-                is_238_[i_252_] = i_249_ + i_255_;
-                is_239_[i_252_] = i_250_ + i_256_;
-                i_248_ = is_237_[i_252_];
-                i_249_ = is_238_[i_252_];
-                i_250_ = is_239_[i_252_];
-                if (anIntArray_178 != null) {
-                    anIntArray_178[i_252_] = class_k_170_.readUnsignedByte();
+                vertexPositionsX[index] = lastXOffset + xOffset;
+                vertexPositionsY[index] = lastYOffset + yOffset;
+                vertexPositionsZ[index] = lastZOffset + zOffset;
+                lastXOffset = vertexPositionsX[index];
+                lastYOffset = vertexPositionsY[index];
+                lastZOffset = vertexPositionsZ[index];
+                if (vertexSkins != null) {
+                    vertexSkins[index] = buf5.readUnsignedByte();
                 }
-                i_251_ = ++i_252_;
+                i_251_ = ++index;
             }
-            class_k.setOffset(i_223_);
-            class_k_167_.setOffset(i_214_);
-            class_k_168_.setOffset(i_216_);
-            class_k_169_.setOffset(i_219_);
-            class_k_170_.setOffset(i_217_);
-            class_k_171_.setOffset(i_221_);
-            class_k_172_.setOffset(i_222_);
-            int i_257_ = i_252_ = 0;
-            while (i_257_ < i_173_) {
-                is_208_[i_252_] = class_k.readUnsignedShort();
-                if (i_175_ == 1) {
-                    anIntArray_168[i_252_] = class_k_167_.readByte();
-                    if (anIntArray_168[i_252_] == 2) {
-                        is_208_[i_252_] = 65535;
+            buf1.setOffset(faceColorsOffset);
+            buf2.setOffset(faceTypesOffset);
+            buf3.setOffset(facePrioritiesOffset);
+            buf4.setOffset(faceAlphasOffset);
+            buf5.setOffset(faceSkinsOffset);
+            buf6.setOffset(faceMaterialsOffset);
+            buf7.setOffset(faceTextureIndicesOffset);
+            int i_257_ = index = 0;
+            while (i_257_ < triangleCount) {
+                is_208_[index] = buf1.readUnsignedShort();
+                if (footerFlags == 1) {
+                    triangleRenderTypes[index] = buf2.readByte();
+                    if (triangleRenderTypes[index] == 2) {
+                        is_208_[index] = 65535;
                     }
-                    anIntArray_168[i_252_] = 0;
+                    triangleRenderTypes[index] = 0;
                 }
-                if (i_180_ == 255) {
-                    anIntArray_165[i_252_] = class_k_168_.readByte();
+                if (modelPriority == 255) {
+                    triangleRenderPriorities[index] = buf3.readByte();
                 }
-                if (i_181_ == 1) {
-                    anIntArray_185[i_252_] = class_k_169_.readByte();
-                    if (anIntArray_185[i_252_] < 0) {
-                        anIntArray_185[i_252_] = anIntArray_185[i_252_] + 256;
+                if (hasFaceAlphas == 1) {
+                    triangleAlphas[index] = buf4.readByte();
+                    if (triangleAlphas[index] < 0) {
+                        triangleAlphas[index] = triangleAlphas[index] + 256;
                     }
                 }
-                if (i_182_ == 1) {
-                    anIntArray_153[i_252_] = class_k_170_.readUnsignedByte();
+                if (hasFaceSkins == 1) {
+                    triangleSkins[index] = buf5.readUnsignedByte();
                 }
-                if (i_183_ == 1) {
-                    is_207_[i_252_] = (short) (class_k_171_.readUnsignedShort() - 1);
+                if (hasTextures == 1) {
+                    triangleTextures[index] = (short) (buf6.readUnsignedShort() - 1);
                 }
-                if (is_197_ != null) {
-                    if (is_207_[i_252_] != -1) {
-                        is_197_[i_252_] = (byte) (class_k_172_.readUnsignedByte() - 1);
+                if (textureCoordinates != null) {
+                    if (triangleTextures[index] != -1) {
+                        textureCoordinates[index] = (byte) (buf7.readUnsignedByte() - 1);
                     } else {
-                        is_197_[i_252_] = (byte) -1;
+                        textureCoordinates[index] = (byte) -1;
                     }
                 }
-                i_257_ = ++i_252_;
+                i_257_ = ++index;
             }
-            class_k.setOffset(i_220_);
-            class_k_167_.setOffset(i_215_);
-            i_252_ = 0;
-            int i_258_ = 0;
+            buf1.setOffset(faceIndicesOffset);
+            buf2.setOffset(faceCompressTypeOffset);
+            int vertex1 = 0;
+            int vertex2 = 0;
             int i_259_ = 0;
             int i_260_ = 0;
             int i_262_;
             int i_261_ = i_262_ = 0;
-            while (i_261_ < i_173_) {
-                int i_263_;
-                if ((i_263_ = class_k_167_.readUnsignedByte()) == 1) {
-                    i_260_ = i_252_ = class_k.readSmart() + i_260_;
-                    i_260_ = i_258_ = class_k.readSmart() + i_260_;
-                    i_260_ = i_259_ = class_k.readSmart() + i_260_;
-                    is_240_[i_262_] = i_252_;
-                    is_241_[i_262_] = i_258_;
+            while (i_261_ < triangleCount) {
+                int i_263_ = buf2.readUnsignedByte();
+                if (i_263_ == 1) {
+                    i_260_ = vertex1 = buf1.readSmart() + i_260_;
+                    i_260_ = vertex2 = buf1.readSmart() + i_260_;
+                    i_260_ = i_259_ = buf1.readSmart() + i_260_;
+                    is_240_[i_262_] = vertex1;
+                    is_241_[i_262_] = vertex2;
                     is_242_[i_262_] = i_259_;
                 }
                 if (i_263_ == 2) {
-                    i_258_ = i_259_;
-                    i_260_ = i_259_ = class_k.readSmart() + i_260_;
-                    is_240_[i_262_] = i_252_;
-                    is_241_[i_262_] = i_258_;
+                    vertex2 = i_259_;
+                    i_260_ = i_259_ = buf1.readSmart() + i_260_;
+                    is_240_[i_262_] = vertex1;
+                    is_241_[i_262_] = vertex2;
                     is_242_[i_262_] = i_259_;
                 }
                 if (i_263_ == 3) {
-                    i_252_ = i_259_;
-                    i_260_ = i_259_ = class_k.readSmart() + i_260_;
-                    is_240_[i_262_] = i_252_;
-                    is_241_[i_262_] = i_258_;
+                    vertex1 = i_259_;
+                    i_260_ = i_259_ = buf1.readSmart() + i_260_;
+                    is_240_[i_262_] = vertex1;
+                    is_241_[i_262_] = vertex2;
                     is_242_[i_262_] = i_259_;
                 }
                 if (i_263_ == 4) {
-                    int i_264_ = i_252_;
-                    i_252_ = i_258_;
-                    i_258_ = i_264_;
-                    i_260_ = i_259_ = class_k.readSmart() + i_260_;
-                    is_240_[i_262_] = i_252_;
-                    is_241_[i_262_] = i_258_;
+                    int i_264_ = vertex1;
+                    vertex1 = vertex2;
+                    vertex2 = i_264_;
+                    i_260_ = i_259_ = buf1.readSmart() + i_260_;
+                    is_240_[i_262_] = vertex1;
+                    is_241_[i_262_] = vertex2;
                     is_242_[i_262_] = i_259_;
                 }
                 i_261_ = ++i_262_;
             }
-            class_k.setOffset(i_227_);
-            class_k_167_.setOffset(i_228_);
-            class_k_168_.setOffset(i_230_);
-            class_k_169_.setOffset(i_231_);
-            class_k_170_.setOffset(i_232_);
-            class_k_171_.setOffset(i_233_);
+            buf1.setOffset(simpleTexturesOffset);
+            buf2.setOffset(complexTexturesOffset);
+            buf3.setOffset(texturesScaleOffset);
+            buf4.setOffset(texturesRotationOffset);
+            buf5.setOffset(texturesDirectionOffset);
+            buf6.setOffset(texturesTranslationOffset);
             int i_265_ = i_262_ = 0;
-            while (i_265_ < i_174_) {
+            while (i_265_ < textureTriangleCount) {
                 int i_266_;
                 if ((i_266_ = is_198_[i_262_] & 0xff) == 0) {
-                    is_245_[i_262_] = class_k.readUnsignedShort();
-                    is_246_[i_262_] = class_k.readUnsignedShort();
-                    is_247_[i_262_] = class_k.readUnsignedShort();
+                    is_245_[i_262_] = buf1.readUnsignedShort();
+                    is_246_[i_262_] = buf1.readUnsignedShort();
+                    is_247_[i_262_] = buf1.readUnsignedShort();
                 }
                 if (i_266_ == 1) {
-                    is_245_[i_262_] = class_k_167_.readUnsignedShort();
-                    is_246_[i_262_] = class_k_167_.readUnsignedShort();
-                    is_247_[i_262_] = class_k_167_.readUnsignedShort();
-                    if (i_179_ < 15) {
-                        is_204_[i_262_] = class_k_168_.readUnsignedShort();
-                        if (i_179_ >= 14) {
-                            is_206_[i_262_] = class_k_168_.read24BitInt();
+                    is_245_[i_262_] = buf2.readUnsignedShort();
+                    is_246_[i_262_] = buf2.readUnsignedShort();
+                    is_247_[i_262_] = buf2.readUnsignedShort();
+                    if (version < 15) {
+                        is_204_[i_262_] = buf3.readUnsignedShort();
+                        if (version >= 14) {
+                            is_206_[i_262_] = buf3.read24BitInt();
                         } else {
-                            is_206_[i_262_] = class_k_168_.readUnsignedShort();
+                            is_206_[i_262_] = buf3.readUnsignedShort();
                         }
-                        is_205_[i_262_] = class_k_168_.readUnsignedShort();
+                        is_205_[i_262_] = buf3.readUnsignedShort();
                     } else {
-                        is_204_[i_262_] = class_k_168_.read24BitInt();
-                        is_206_[i_262_] = class_k_168_.read24BitInt();
-                        is_205_[i_262_] = class_k_168_.read24BitInt();
+                        is_204_[i_262_] = buf3.read24BitInt();
+                        is_206_[i_262_] = buf3.read24BitInt();
+                        is_205_[i_262_] = buf3.read24BitInt();
                     }
-                    is_202_[i_262_] = class_k_169_.readByte();
-                    is_203_[i_262_] = class_k_170_.readByte();
-                    is_200_[i_262_] = class_k_171_.readByte();
+                    is_202_[i_262_] = buf4.readByte();
+                    is_203_[i_262_] = buf5.readByte();
+                    is_200_[i_262_] = buf6.readByte();
                 }
                 if (i_266_ == 2) {
-                    is_245_[i_262_] = class_k_167_.readUnsignedShort();
-                    is_246_[i_262_] = class_k_167_.readUnsignedShort();
-                    is_247_[i_262_] = class_k_167_.readUnsignedShort();
-                    if (i_179_ >= 15) {
-                        is_204_[i_262_] = class_k_168_.read24BitInt();
-                        is_206_[i_262_] = class_k_168_.read24BitInt();
-                        is_205_[i_262_] = class_k_168_.read24BitInt();
+                    is_245_[i_262_] = buf2.readUnsignedShort();
+                    is_246_[i_262_] = buf2.readUnsignedShort();
+                    is_247_[i_262_] = buf2.readUnsignedShort();
+                    if (version >= 15) {
+                        is_204_[i_262_] = buf3.read24BitInt();
+                        is_206_[i_262_] = buf3.read24BitInt();
+                        is_205_[i_262_] = buf3.read24BitInt();
                     } else {
-                        is_204_[i_262_] = class_k_168_.readUnsignedShort();
-                        if (i_179_ < 14) {
-                            is_206_[i_262_] = class_k_168_.readUnsignedShort();
+                        is_204_[i_262_] = buf3.readUnsignedShort();
+                        if (version < 14) {
+                            is_206_[i_262_] = buf3.readUnsignedShort();
                         } else {
-                            is_206_[i_262_] = class_k_168_.read24BitInt();
+                            is_206_[i_262_] = buf3.read24BitInt();
                         }
-                        is_205_[i_262_] = class_k_168_.readUnsignedShort();
+                        is_205_[i_262_] = buf3.readUnsignedShort();
                     }
-                    is_202_[i_262_] = class_k_169_.readByte();
-                    is_203_[i_262_] = class_k_170_.readByte();
-                    is_200_[i_262_] = class_k_171_.readByte();
-                    is_201_[i_262_] = class_k_171_.readByte();
-                    is_199_[i_262_] = class_k_171_.readByte();
+                    is_202_[i_262_] = buf4.readByte();
+                    is_203_[i_262_] = buf5.readByte();
+                    is_200_[i_262_] = buf6.readByte();
+                    is_201_[i_262_] = buf6.readByte();
+                    is_199_[i_262_] = buf6.readByte();
                 }
                 if (i_266_ == 3) {
-                    is_245_[i_262_] = class_k_167_.readUnsignedShort();
-                    is_246_[i_262_] = class_k_167_.readUnsignedShort();
-                    is_247_[i_262_] = class_k_167_.readUnsignedShort();
-                    if (i_179_ < 15) {
-                        is_204_[i_262_] = class_k_168_.readUnsignedShort();
-                        if (i_179_ < 14) {
-                            is_206_[i_262_] = class_k_168_.readUnsignedShort();
+                    is_245_[i_262_] = buf2.readUnsignedShort();
+                    is_246_[i_262_] = buf2.readUnsignedShort();
+                    is_247_[i_262_] = buf2.readUnsignedShort();
+                    if (version < 15) {
+                        is_204_[i_262_] = buf3.readUnsignedShort();
+                        if (version < 14) {
+                            is_206_[i_262_] = buf3.readUnsignedShort();
                         } else {
-                            is_206_[i_262_] = class_k_168_.read24BitInt();
+                            is_206_[i_262_] = buf3.read24BitInt();
                         }
-                        is_205_[i_262_] = class_k_168_.readUnsignedShort();
+                        is_205_[i_262_] = buf3.readUnsignedShort();
                     } else {
-                        is_204_[i_262_] = class_k_168_.read24BitInt();
-                        is_206_[i_262_] = class_k_168_.read24BitInt();
-                        is_205_[i_262_] = class_k_168_.read24BitInt();
+                        is_204_[i_262_] = buf3.read24BitInt();
+                        is_206_[i_262_] = buf3.read24BitInt();
+                        is_205_[i_262_] = buf3.read24BitInt();
                     }
-                    is_202_[i_262_] = class_k_169_.readByte();
-                    is_203_[i_262_] = class_k_170_.readByte();
-                    is_200_[i_262_] = class_k_171_.readByte();
+                    is_202_[i_262_] = buf4.readByte();
+                    is_203_[i_262_] = buf5.readByte();
+                    is_200_[i_262_] = buf6.readByte();
                 }
                 i_265_ = ++i_262_;
             }
-            if (i_180_ != 255) {
+            if (modelPriority != 255) {
                 int i_267_ = i_262_ = 0;
-                while (i_267_ < i_173_) {
-                    anIntArray_165[i_262_] = i_180_;
+                while (i_267_ < triangleCount) {
+                    triangleRenderPriorities[i_262_] = modelPriority;
                     i_267_ = ++i_262_;
                 }
             }
             modelColors = is_208_;
-            vertexCount = i;
-            modelCount = i_173_;
-            anIntArray_205 = is_237_;
-            anIntArray_191 = is_238_;
-            anIntArray_189 = is_239_;
+            this.vertexCount = vertexCount;
+            modelCount = triangleCount;
+            anIntArray_205 = vertexPositionsX;
+            anIntArray_191 = vertexPositionsY;
+            anIntArray_189 = vertexPositionsZ;
             anIntArray_204 = is_240_;
             anIntArray_146 = is_241_;
             anIntArray_190 = is_242_;
-            if (anIntArray_165 != null) {
+            if (triangleRenderPriorities != null) {
                 int i_268_ = i_262_ = 0;
-                while (i_268_ < anIntArray_165.length) {
-                    anIntArray_165[i_262_] = 10;
+                while (i_268_ < triangleRenderPriorities.length) {
+                    triangleRenderPriorities[i_262_] = 10;
                     i_268_ = ++i_262_;
                 }
             }
-            if (vertexCount > 4096) {
+            if (this.vertexCount > 4096) {
                 System.out
                         .println("Too many vertices for this poor 317 rendering engine.");
             }
@@ -946,9 +947,9 @@ public final class Model extends Renderable {
     private Model(int i) {
         aBoolean_217 = false;
         ModelHeader class_i = modelHeaders[i];
-        vertexCount = class_i.an_int_436;
-        modelCount = class_i.an_int_440;
-        anInt_186 = class_i.an_int_445;
+        vertexCount = class_i.vertexCount;
+        modelCount = class_i.triangleCount;
+        anInt_186 = class_i.textureTriangleCount;
         anIntArray_205 = new int[vertexCount];
         anIntArray_191 = new int[vertexCount];
         anIntArray_189 = new int[vertexCount];
@@ -959,21 +960,21 @@ public final class Model extends Renderable {
         anIntArray_155 = new int[anInt_186];
         anIntArray_208 = new int[anInt_186];
         if (class_i.an_int_451 >= 0) {
-            anIntArray_178 = new int[vertexCount];
+            vertexSkins = new int[vertexCount];
         }
         if (class_i.an_int_438 >= 0) {
-            anIntArray_168 = new int[modelCount];
+            triangleRenderTypes = new int[modelCount];
         }
         if (class_i.an_int_446 >= 0) {
-            anIntArray_165 = new int[modelCount];
+            triangleRenderPriorities = new int[modelCount];
         } else {
             anInt_213 = -class_i.an_int_446 - 1;
         }
         if (class_i.an_int_447 >= 0) {
-            anIntArray_185 = new int[modelCount];
+            triangleAlphas = new int[modelCount];
         }
         if (class_i.an_int_449 >= 0) {
-            anIntArray_153 = new int[modelCount];
+            triangleSkins = new int[modelCount];
         }
         modelColors = new int[modelCount];
         InputBuffer class_k = new InputBuffer(class_i.aByteArray_442);
@@ -1011,8 +1012,8 @@ public final class Model extends Renderable {
             i_553_ = anIntArray_205[i_557_];
             i_554_ = anIntArray_191[i_557_];
             i_555_ = anIntArray_189[i_557_];
-            if (anIntArray_178 != null) {
-                anIntArray_178[i_557_] = class_k_552_.readUnsignedByte();
+            if (vertexSkins != null) {
+                vertexSkins[i_557_] = class_k_552_.readUnsignedByte();
             }
             i_556_ = ++i_557_;
         }
@@ -1024,17 +1025,17 @@ public final class Model extends Renderable {
         int i_562_ = i_557_ = 0;
         while (i_562_ < modelCount) {
             modelColors[i_557_] = class_k.readUnsignedShort();
-            if (anIntArray_168 != null) {
-                anIntArray_168[i_557_] = class_k_549_.readUnsignedByte();
+            if (triangleRenderTypes != null) {
+                triangleRenderTypes[i_557_] = class_k_549_.readUnsignedByte();
             }
-            if (anIntArray_165 != null) {
-                anIntArray_165[i_557_] = class_k_550_.readUnsignedByte();
+            if (triangleRenderPriorities != null) {
+                triangleRenderPriorities[i_557_] = class_k_550_.readUnsignedByte();
             }
-            if (anIntArray_185 != null) {
-                anIntArray_185[i_557_] = class_k_551_.readUnsignedByte();
+            if (triangleAlphas != null) {
+                triangleAlphas[i_557_] = class_k_551_.readUnsignedByte();
             }
-            if (anIntArray_153 != null) {
-                anIntArray_153[i_557_] = class_k_552_.readUnsignedByte();
+            if (triangleSkins != null) {
+                triangleSkins[i_557_] = class_k_552_.readUnsignedByte();
             }
             i_562_ = ++i_557_;
         }
@@ -1109,8 +1110,8 @@ public final class Model extends Renderable {
                 vertexCount += var_a_sub_46_153_.vertexCount;
                 modelCount += var_a_sub_46_153_.modelCount;
                 anInt_186 += var_a_sub_46_153_.anInt_186;
-                bool = bool | var_a_sub_46_153_.anIntArray_168 != null;
-                if (var_a_sub_46_153_.anIntArray_165 != null) {
+                bool = bool | var_a_sub_46_153_.triangleRenderTypes != null;
+                if (var_a_sub_46_153_.triangleRenderPriorities != null) {
                     bool_148_ = true;
                 } else {
                     if (anInt_213 == -1) {
@@ -1121,16 +1122,16 @@ public final class Model extends Renderable {
                     }
                 }
                 bool_149_ = bool_149_
-                        | var_a_sub_46_153_.anIntArray_185 != null;
+                        | var_a_sub_46_153_.triangleAlphas != null;
                 bool_150_ = bool_150_
-                        | var_a_sub_46_153_.anIntArray_153 != null;
+                        | var_a_sub_46_153_.triangleSkins != null;
             }
             i_151_ = ++i_152_;
         }
         anIntArray_205 = new int[vertexCount];
         anIntArray_191 = new int[vertexCount];
         anIntArray_189 = new int[vertexCount];
-        anIntArray_178 = new int[vertexCount];
+        vertexSkins = new int[vertexCount];
         anIntArray_204 = new int[modelCount];
         anIntArray_146 = new int[modelCount];
         anIntArray_190 = new int[modelCount];
@@ -1138,16 +1139,16 @@ public final class Model extends Renderable {
         anIntArray_155 = new int[anInt_186];
         anIntArray_208 = new int[anInt_186];
         if (bool) {
-            anIntArray_168 = new int[modelCount];
+            triangleRenderTypes = new int[modelCount];
         }
         if (bool_148_) {
-            anIntArray_165 = new int[modelCount];
+            triangleRenderPriorities = new int[modelCount];
         }
         if (bool_149_) {
-            anIntArray_185 = new int[modelCount];
+            triangleAlphas = new int[modelCount];
         }
         if (bool_150_) {
-            anIntArray_153 = new int[modelCount];
+            triangleSkins = new int[modelCount];
         }
         modelColors = new int[modelCount];
         vertexCount = 0;
@@ -1163,32 +1164,32 @@ public final class Model extends Renderable {
                 int i_157_ = i_158_ = 0;
                 while (i_157_ < var_a_sub_46_156_.modelCount) {
                     if (bool) {
-                        if (var_a_sub_46_156_.anIntArray_168 == null) {
-                            anIntArray_168[modelCount] = 0;
+                        if (var_a_sub_46_156_.triangleRenderTypes == null) {
+                            triangleRenderTypes[modelCount] = 0;
                         } else {
                             int i_159_;
-                            if (((i_159_ = var_a_sub_46_156_.anIntArray_168[i_158_]) & 0x2) == 2) {
+                            if (((i_159_ = var_a_sub_46_156_.triangleRenderTypes[i_158_]) & 0x2) == 2) {
                                 i_159_ += i_152_ << 2;
                             }
-                            anIntArray_168[modelCount] = i_159_;
+                            triangleRenderTypes[modelCount] = i_159_;
                         }
                     }
                     if (bool_148_) {
-                        if (var_a_sub_46_156_.anIntArray_165 == null) {
-                            anIntArray_165[modelCount] = var_a_sub_46_156_.anInt_213;
+                        if (var_a_sub_46_156_.triangleRenderPriorities == null) {
+                            triangleRenderPriorities[modelCount] = var_a_sub_46_156_.anInt_213;
                         } else {
-                            anIntArray_165[modelCount] = var_a_sub_46_156_.anIntArray_165[i_158_];
+                            triangleRenderPriorities[modelCount] = var_a_sub_46_156_.triangleRenderPriorities[i_158_];
                         }
                     }
                     if (bool_149_) {
-                        if (var_a_sub_46_156_.anIntArray_185 == null) {
-                            anIntArray_185[modelCount] = 0;
+                        if (var_a_sub_46_156_.triangleAlphas == null) {
+                            triangleAlphas[modelCount] = 0;
                         } else {
-                            anIntArray_185[modelCount] = var_a_sub_46_156_.anIntArray_185[i_158_];
+                            triangleAlphas[modelCount] = var_a_sub_46_156_.triangleAlphas[i_158_];
                         }
                     }
-                    if (bool_150_ && var_a_sub_46_156_.anIntArray_153 != null) {
-                        anIntArray_153[modelCount] = var_a_sub_46_156_.anIntArray_153[i_158_];
+                    if (bool_150_ && var_a_sub_46_156_.triangleSkins != null) {
+                        triangleSkins[modelCount] = var_a_sub_46_156_.triangleSkins[i_158_];
                     }
                     modelColors[modelCount] = var_a_sub_46_156_.modelColors[i_158_];
                     anIntArray_204[modelCount] = int_method72(
@@ -1249,8 +1250,8 @@ public final class Model extends Renderable {
             anIntArray_205[vertexCount] = i_274_;
             anIntArray_191[vertexCount] = i_275_;
             anIntArray_189[vertexCount] = i_276_;
-            if (var_a_sub_46_272_.anIntArray_178 != null) {
-                anIntArray_178[vertexCount] = var_a_sub_46_272_.anIntArray_178[i];
+            if (var_a_sub_46_272_.vertexSkins != null) {
+                vertexSkins[vertexCount] = var_a_sub_46_272_.vertexSkins[i];
             }
             i_273_ = vertexCount++;
         }
@@ -1471,13 +1472,13 @@ public final class Model extends Renderable {
     }
 
     public void createBones() {
-        if (anIntArray_178 != null) {
+        if (vertexSkins != null) {
             int[] is = new int[256];
             int i = 0;
             int i_333_;
             int i_332_ = i_333_ = 0;
             while (i_332_ < vertexCount) {
-                int i_334_ = anIntArray_178[i_333_];
+                int i_334_ = vertexSkins[i_333_];
                 is[i_334_]++;
                 if (i_334_ > i) {
                     i = i_334_;
@@ -1493,19 +1494,19 @@ public final class Model extends Renderable {
             }
             int i_336_ = i_333_ = 0;
             while (i_336_ < vertexCount) {
-                int i_337_ = anIntArray_178[i_333_];
+                int i_337_ = vertexSkins[i_333_];
                 anIntArrayArray_209[i_337_][is[i_337_]++] = i_333_;
                 i_336_ = ++i_333_;
             }
-            anIntArray_178 = null;
+            vertexSkins = null;
         }
-        if (anIntArray_153 != null) {
+        if (triangleSkins != null) {
             int[] is = new int[256];
             int i = 0;
             int i_339_;
             int i_338_ = i_339_ = 0;
             while (i_338_ < modelCount) {
-                int i_340_ = anIntArray_153[i_339_];
+                int i_340_ = triangleSkins[i_339_];
                 is[i_340_]++;
                 if (i_340_ > i) {
                     i = i_340_;
@@ -1521,11 +1522,11 @@ public final class Model extends Renderable {
             }
             int i_342_ = i_339_ = 0;
             while (i_342_ < modelCount) {
-                int i_343_ = anIntArray_153[i_339_];
+                int i_343_ = triangleSkins[i_339_];
                 anIntArrayArray_173[i_343_][is[i_343_]++] = i_339_;
                 i_342_ = ++i_339_;
             }
-            anIntArray_153 = null;
+            triangleSkins = null;
         }
     }
 
@@ -1601,9 +1602,9 @@ public final class Model extends Renderable {
         int i_8_ = buffer.readUnsignedByte();
         ModelHeader header = modelHeaders[0] = new ModelHeader();
         header.aByteArray_442 = data;
-        header.an_int_436 = i_6_;
-        header.an_int_440 = i_7_;
-        header.an_int_445 = i_8_;
+        header.vertexCount = i_6_;
+        header.triangleCount = i_7_;
+        header.textureTriangleCount = i_8_;
         int i_9_ = buffer.readUnsignedByte();
         boolean bool = (i_9_ & 0x1) == 1;
         int i_11_ = buffer.readUnsignedByte();
@@ -1696,26 +1697,26 @@ public final class Model extends Renderable {
         int[] is_70_ = new int[i_7_];
         int[] is_71_ = new int[i_7_];
         int[] is_72_ = new int[i_7_];
-        anIntArray_178 = new int[i_6_];
-        anIntArray_168 = new int[i_7_];
-        anIntArray_165 = new int[i_7_];
-        anIntArray_185 = new int[i_7_];
-        anIntArray_153 = new int[i_7_];
+        vertexSkins = new int[i_6_];
+        triangleRenderTypes = new int[i_7_];
+        triangleRenderPriorities = new int[i_7_];
+        triangleAlphas = new int[i_7_];
+        triangleSkins = new int[i_7_];
         if (i_15_ == 1) {
-            anIntArray_178 = new int[i_6_];
+            vertexSkins = new int[i_6_];
         }
         if (bool) {
-            anIntArray_168 = new int[i_7_];
+            triangleRenderTypes = new int[i_7_];
         }
         if (i_11_ == 255) {
-            anIntArray_165 = new int[i_7_];
+            triangleRenderPriorities = new int[i_7_];
         } else {
         }
         if (i_12_ == 1) {
-            anIntArray_185 = new int[i_7_];
+            triangleAlphas = new int[i_7_];
         }
         if (i_13_ == 1) {
-            anIntArray_153 = new int[i_7_];
+            triangleSkins = new int[i_7_];
         }
         if (i_14_ == 1) {
             is_38_ = new short[i_7_];
@@ -1774,8 +1775,8 @@ public final class Model extends Renderable {
             i_78_ = is_67_[i_82_];
             i_79_ = is_68_[i_82_];
             i_80_ = is_69_[i_82_];
-            if (anIntArray_178 != null) {
-                anIntArray_178[i_82_] = buffer_4.readUnsignedByte();
+            if (vertexSkins != null) {
+                vertexSkins[i_82_] = buffer_4.readUnsignedByte();
             }
             i_81_ = ++i_82_;
         }
@@ -1790,23 +1791,23 @@ public final class Model extends Renderable {
         while (i_87_ < i_7_) {
             is_39_[i_82_] = buffer.readUnsignedShort();
             if (i_9_ == 1) {
-                anIntArray_168[i_82_] = buffer_1.readByte();
-                if (anIntArray_168[i_82_] == 2) {
+                triangleRenderTypes[i_82_] = buffer_1.readByte();
+                if (triangleRenderTypes[i_82_] == 2) {
                     is_39_[i_82_] = 65535;
                 }
-                anIntArray_168[i_82_] = 0;
+                triangleRenderTypes[i_82_] = 0;
             }
             if (i_11_ == 255) {
-                anIntArray_165[i_82_] = buffer_2.readByte();
+                triangleRenderPriorities[i_82_] = buffer_2.readByte();
             }
             if (i_12_ == 1) {
-                anIntArray_185[i_82_] = buffer_3.readByte();
-                if (anIntArray_185[i_82_] < 0) {
-                    anIntArray_185[i_82_] = anIntArray_185[i_82_] + 256;
+                triangleAlphas[i_82_] = buffer_3.readByte();
+                if (triangleAlphas[i_82_] < 0) {
+                    triangleAlphas[i_82_] = triangleAlphas[i_82_] + 256;
                 }
             }
             if (i_13_ == 1) {
-                anIntArray_153[i_82_] = buffer_4.readUnsignedByte();
+                triangleSkins[i_82_] = buffer_4.readUnsignedByte();
             }
             if (i_14_ == 1) {
                 is_38_[i_82_] = (short) (buffer_5.readUnsignedShort() - 1);
@@ -1917,7 +1918,7 @@ public final class Model extends Renderable {
         if (i_11_ != 255) {
             int i_97_ = i_92_ = 0;
             while (i_97_ < i_7_) {
-                anIntArray_165[i_92_] = i_11_;
+                triangleRenderPriorities[i_92_] = i_11_;
                 i_97_ = ++i_92_;
             }
         }
@@ -1964,7 +1965,7 @@ public final class Model extends Renderable {
         }
         int i_103_ = i_102_ = 0;
         while (i_103_ < modelCount) {
-            if (anIntArray_168 == null || anIntArray_168[i_102_] != -1) {
+            if (triangleRenderTypes == null || triangleRenderTypes[i_102_] != -1) {
                 int i_104_ = anIntArray_204[i_102_];
                 int i_105_ = anIntArray_146[i_102_];
                 int i_106_ = anIntArray_190[i_102_];
@@ -2006,7 +2007,7 @@ public final class Model extends Renderable {
             }
             i_103_ = ++i_102_;
         }
-        if (anIntArray_165 == null) {
+        if (triangleRenderPriorities == null) {
             int i_112_ = i_102_ = anInt_196 - 1;
             while (i_112_ >= 0) {
                 int i_113_;
@@ -2037,7 +2038,7 @@ public final class Model extends Renderable {
                     int i_119_ = i_120_ = 0;
                     while (i_119_ < i_118_) {
                         int i_121_ = is[i_120_];
-                        int i_122_ = anIntArray_165[i_121_];
+                        int i_122_ = triangleRenderPriorities[i_121_];
                         int i_123_ = anIntArray_158[i_122_]++;
                         anIntArrayArray_194[i_122_][i_123_] = i_121_;
                         if (i_122_ < 10) {
@@ -2199,26 +2200,26 @@ public final class Model extends Renderable {
             i = ++i_165_;
         }
         if (bool) {
-            anIntArray_185 = var_a_sub_46_164_.anIntArray_185;
+            triangleAlphas = var_a_sub_46_164_.triangleAlphas;
         } else {
             if (anIntArray_161.length < modelCount) {
                 anIntArray_161 = new int[modelCount + 100];
             }
-            anIntArray_185 = anIntArray_161;
-            if (var_a_sub_46_164_.anIntArray_185 == null) {
+            triangleAlphas = anIntArray_161;
+            if (var_a_sub_46_164_.triangleAlphas == null) {
                 int i_166_ = i_165_ = 0;
                 while (i_166_ < modelCount) {
-                    anIntArray_185[i_165_] = 0;
+                    triangleAlphas[i_165_] = 0;
                     i_166_ = ++i_165_;
                 }
             } else {
-                System.arraycopy(var_a_sub_46_164_.anIntArray_185, 0,
-                        anIntArray_185, 0, modelCount);
+                System.arraycopy(var_a_sub_46_164_.triangleAlphas, 0,
+                        triangleAlphas, 0, modelCount);
             }
         }
-        anIntArray_168 = var_a_sub_46_164_.anIntArray_168;
+        triangleRenderTypes = var_a_sub_46_164_.triangleRenderTypes;
         modelColors = var_a_sub_46_164_.modelColors;
-        anIntArray_165 = var_a_sub_46_164_.anIntArray_165;
+        triangleRenderPriorities = var_a_sub_46_164_.triangleRenderPriorities;
         anInt_213 = var_a_sub_46_164_.anInt_213;
         anIntArrayArray_173 = var_a_sub_46_164_.anIntArrayArray_173;
         anIntArrayArray_209 = var_a_sub_46_164_.anIntArrayArray_209;
@@ -2381,10 +2382,10 @@ public final class Model extends Renderable {
                     Rasterizer3D.aBoolean_128 = true;
                 }
                 int i_308_;
-                if (anIntArray_168 == null) {
+                if (triangleRenderTypes == null) {
                     i_308_ = 0;
                 } else {
-                    i_308_ = anIntArray_168[i] & 0x3;
+                    i_308_ = triangleRenderTypes[i] & 0x3;
                 }
                 if (i_308_ == 0) {
                     Rasterizer3D.void_method58(i_305_, i_306_, i_307_, i_302_,
@@ -2394,7 +2395,7 @@ public final class Model extends Renderable {
                     Rasterizer3D.method60(i_305_, i_306_, i_307_, i_302_,
                             i_303_, i_304_, anIntArray_154[anIntArray_182[i]]);
                 } else if (i_308_ == 2) {
-                    int i_309_ = anIntArray_168[i] >> 2;
+                    int i_309_ = triangleRenderTypes[i] >> 2;
                     int i_310_ = anIntArray_163[i_309_];
                     int i_311_ = anIntArray_155[i_309_];
                     int i_312_ = anIntArray_208[i_309_];
@@ -2407,7 +2408,7 @@ public final class Model extends Renderable {
                             anIntArray_195[i_310_], anIntArray_195[i_311_],
                             anIntArray_195[i_312_], modelColors[i]);
                 } else if (i_308_ == 3) {
-                    int i_313_ = anIntArray_168[i] >> 2;
+                    int i_313_ = triangleRenderTypes[i] >> 2;
                     int i_314_ = anIntArray_163[i_313_];
                     int i_315_ = anIntArray_155[i_313_];
                     int i_316_ = anIntArray_208[i_313_];
@@ -2431,10 +2432,10 @@ public final class Model extends Renderable {
                     Rasterizer3D.aBoolean_128 = true;
                 }
                 int i_317_;
-                if (anIntArray_168 == null) {
+                if (triangleRenderTypes == null) {
                     i_317_ = 0;
                 } else {
-                    i_317_ = anIntArray_168[i] & 0x3;
+                    i_317_ = triangleRenderTypes[i] & 0x3;
                 }
                 if (i_317_ == 0) {
                     Rasterizer3D.void_method58(i_305_, i_306_, i_307_, i_302_,
@@ -2451,7 +2452,7 @@ public final class Model extends Renderable {
                     Rasterizer3D.method60(i_305_, i_307_, anIntArray_180[3],
                             i_302_, i_304_, anIntArray_214[3], i_318_);
                 } else if (i_317_ == 2) {
-                    int i_319_ = anIntArray_168[i] >> 2;
+                    int i_319_ = triangleRenderTypes[i] >> 2;
                     int i_320_ = anIntArray_163[i_319_];
                     int i_321_ = anIntArray_155[i_319_];
                     int i_322_ = anIntArray_208[i_319_];
@@ -2473,7 +2474,7 @@ public final class Model extends Renderable {
                             anIntArray_195[i_320_], anIntArray_195[i_321_],
                             anIntArray_195[i_322_], modelColors[i]);
                 } else if (i_317_ == 3) {
-                    int i_323_ = anIntArray_168[i] >> 2;
+                    int i_323_ = triangleRenderTypes[i] >> 2;
                     int i_324_ = anIntArray_163[i_323_];
                     int i_325_ = anIntArray_155[i_323_];
                     int i_326_ = anIntArray_208[i_323_];
@@ -2522,16 +2523,16 @@ public final class Model extends Renderable {
             int i_408_ = anIntArray_146[i];
             int i_409_ = anIntArray_190[i];
             Rasterizer3D.aBoolean_128 = aBooleanArray_152[i];
-            if (anIntArray_185 == null) {
+            if (triangleAlphas == null) {
                 Rasterizer3D.anInt_126 = 0;
             } else {
-                Rasterizer3D.anInt_126 = anIntArray_185[i];
+                Rasterizer3D.anInt_126 = triangleAlphas[i];
             }
             int i_410_;
-            if (anIntArray_168 == null) {
+            if (triangleRenderTypes == null) {
                 i_410_ = 0;
             } else {
-                i_410_ = anIntArray_168[i] & 0x3;
+                i_410_ = triangleRenderTypes[i] & 0x3;
             }
             if (i_410_ == 0) {
                 Rasterizer3D.void_method58(anIntArray_199[i_407_],
@@ -2546,7 +2547,7 @@ public final class Model extends Renderable {
                         anIntArray_148[i_409_],
                         anIntArray_154[anIntArray_182[i]]);
             } else if (i_410_ == 2) {
-                int i_411_ = anIntArray_168[i] >> 2;
+                int i_411_ = triangleRenderTypes[i] >> 2;
                 int i_412_ = anIntArray_163[i_411_];
                 int i_413_ = anIntArray_155[i_411_];
                 int i_414_ = anIntArray_208[i_411_];
@@ -2561,7 +2562,7 @@ public final class Model extends Renderable {
                         anIntArray_195[i_412_], anIntArray_195[i_413_],
                         anIntArray_195[i_414_], modelColors[i]);
             } else if (i_410_ == 3) {
-                int i_415_ = anIntArray_168[i] >> 2;
+                int i_415_ = triangleRenderTypes[i] >> 2;
                 int i_416_ = anIntArray_163[i_415_];
                 int i_417_ = anIntArray_155[i_415_];
                 int i_418_ = anIntArray_208[i_415_];
@@ -2612,7 +2613,7 @@ public final class Model extends Renderable {
         int i_430_;
         int i_429_ = i_430_ = 0;
         while (i_429_ < modelCount) {
-            if (modelColors != null && anIntArray_185 != null
+            if (modelColors != null && triangleAlphas != null
                     && modelColors[i_430_] == 55232) {
                 modelColors[i_430_] = 6798;
             }
@@ -2644,7 +2645,7 @@ public final class Model extends Renderable {
             i_440_ = i_440_ * 256 / i_444_;
             i_441_ = i_441_ * 256 / i_444_;
             i_442_ = i_442_ * 256 / i_444_;
-            if (anIntArray_168 == null || (anIntArray_168[i_430_] & 0x1) == 0) {
+            if (triangleRenderTypes == null || (triangleRenderTypes[i_430_] & 0x1) == 0) {
                 VertexNormal vertexNormal;
                 (vertexNormal = vertexNormals[i_431_]).an_int_116 += i_440_;
                 vertexNormal.an_int_118 += i_441_;
@@ -2663,7 +2664,7 @@ public final class Model extends Renderable {
                         + (i_422_ * i_440_ + i_423_ * i_441_ + i_424_ * i_442_)
                         / (i_426_ + i_426_ / 2);
                 anIntArray_182[i_430_] = int_method85(modelColors[i_430_],
-                        i_445_, anIntArray_168[i_430_]);
+                        i_445_, triangleRenderTypes[i_430_]);
             }
             i_429_ = ++i_430_;
         }
@@ -2832,7 +2833,7 @@ public final class Model extends Renderable {
                 i_531_ = ++i_532_;
             }
         } else if (i == 5 && anIntArrayArray_173 != null
-                && anIntArray_185 != null) {
+                && triangleAlphas != null) {
             int i_539_;
             int i_538_ = i_539_ = 0;
             while (i_538_ < i_497_) {
@@ -2843,12 +2844,12 @@ public final class Model extends Renderable {
                     int i_542_ = i_543_ = 0;
                     while (i_542_ < is_541_.length) {
                         int i_544_ = is_541_[i_543_];
-                        anIntArray_185[i_544_] += i_494_ * 8;
-                        if (anIntArray_185[i_544_] < 0) {
-                            anIntArray_185[i_544_] = 0;
+                        triangleAlphas[i_544_] += i_494_ * 8;
+                        if (triangleAlphas[i_544_] < 0) {
+                            triangleAlphas[i_544_] = 0;
                         }
-                        if (anIntArray_185[i_544_] > 255) {
-                            anIntArray_185[i_544_] = 255;
+                        if (triangleAlphas[i_544_] > 255) {
+                            triangleAlphas[i_544_] = 255;
                         }
                         i_542_ = ++i_543_;
                     }
@@ -2866,7 +2867,7 @@ public final class Model extends Renderable {
             int i_577_ = anIntArray_204[i_576_];
             int i_578_ = anIntArray_146[i_576_];
             int i_579_ = anIntArray_190[i_576_];
-            if (anIntArray_168 == null) {
+            if (triangleRenderTypes == null) {
                 int i_580_ = modelColors[i_576_];
                 VertexNormal class_w = vertexNormals[i_577_];
                 int i_581_ = i
@@ -2889,9 +2890,9 @@ public final class Model extends Renderable {
                         * class_w.an_int_115)
                         / (i_571_ * class_w.an_int_117);
                 anIntArray_171[i_576_] = int_method85(i_580_, i_581_, 0);
-            } else if ((anIntArray_168[i_576_] & 0x1) == 0) {
+            } else if ((triangleRenderTypes[i_576_] & 0x1) == 0) {
                 int i_582_ = modelColors[i_576_];
-                int i_583_ = anIntArray_168[i_576_];
+                int i_583_ = triangleRenderTypes[i_576_];
                 VertexNormal class_w = vertexNormals[i_577_];
                 int i_584_ = i
                         + (i_572_ * class_w.an_int_116 + i_573_
@@ -2918,12 +2919,12 @@ public final class Model extends Renderable {
         }
         vertexNormals = null;
         aVertexNormaArray = null;
-        anIntArray_178 = null;
-        anIntArray_153 = null;
-        if (anIntArray_168 != null) {
+        vertexSkins = null;
+        triangleSkins = null;
+        if (triangleRenderTypes != null) {
             int i_585_ = i_576_ = 0;
             while (i_585_ < modelCount) {
-                if ((anIntArray_168[i_576_] & 0x2) == 2) {
+                if ((triangleRenderTypes[i_576_] & 0x2) == 2) {
                     return;
                 }
                 i_585_ = ++i_576_;

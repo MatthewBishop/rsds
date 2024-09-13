@@ -43,17 +43,16 @@ public class ModelViewerFrame extends JFrame {
     public static ProducingGraphicsBuffer graphicsBuffer;
 
     public static Model getModelFromCache(int file) { // lol naming
-        byte[] buffer;
+        byte[] buffer = GUI.cache.data(7, file, 0);
         Model model;
 
-        if ((buffer = GUI.cache.data(7, file, 0))[buffer.length - 1] == -1
-                && buffer[buffer.length - 2] == -1) {
+        if (buffer[buffer.length - 1] == -1 && buffer[buffer.length - 2] == -1) {
             model = Model.createModel(buffer);
             if (model.aBoolean_211) {
                 model.void_method79(4);
             }
         } else {
-            Model.method83(buffer, 0);
+            Model.decode1(buffer, 0);
             model = Model.createModel(0);
         }
         return model;
@@ -190,7 +189,7 @@ public class ModelViewerFrame extends JFrame {
                     var_a_sub_46.void_method79(4);
                 }
             } else {
-                Model.method83(is, 0);
+                Model.decode1(is, 0);
                 var_a_sub_46 = Model.createModel(0);
             }
             var_a_sub_46.light(84, 1000, -90, -580, -90, true);
