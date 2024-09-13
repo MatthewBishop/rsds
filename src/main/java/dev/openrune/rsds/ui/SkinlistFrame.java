@@ -105,9 +105,7 @@ public class SkinlistFrame extends JFrame {
             if (!file.exists() || file.isFile()) {
                 AnimFrameset class_n = new AnimFrameset();
                 class_n.load(GUI.cache, anInt_69, true);
-                byte[] is = new byte[class_n.buffer.getOffset()];
-                System.arraycopy(class_n.buffer.payload, 0, is, 0,
-                        class_n.buffer.getOffset());
+                byte[] is = class_n.buffer.array();
                 byte[] vals = class_n.base.writeValues();
                 try {
                     RandomAccessFile raf = new RandomAccessFile(
@@ -146,9 +144,7 @@ public class SkinlistFrame extends JFrame {
             if (!file.exists() || file.isFile()) {
                 AnimFrameset class_n = new AnimFrameset();
                 class_n.load(GUI.cache, anInt_69, true);
-                byte[] vals = new byte[class_n.buffer.getOffset()];
-                System.arraycopy(class_n.buffer.payload, 0, vals, 0,
-                        class_n.buffer.getOffset());
+                byte[] vals = class_n.buffer.array();
                 FileUtils.write(file.getAbsolutePath(), vals);
                 System.gc();
             }

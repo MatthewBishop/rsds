@@ -2,7 +2,6 @@ package dev.openrune.rsds.fs.def;
 
 import com.displee.io.impl.InputBuffer;
 import com.displee.io.impl.OutputBuffer;
-import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 
 public class AnimBase {

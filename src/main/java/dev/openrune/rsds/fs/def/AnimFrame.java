@@ -1,7 +1,7 @@
 package dev.openrune.rsds.fs.def;
 
 import com.displee.io.impl.InputBuffer;
-import dev.openrune.rsds.io.Buffer;
+import com.displee.io.impl.OutputBuffer;
 import dev.openrune.rsds.GUI;
 
 public class AnimFrame {
@@ -24,7 +24,7 @@ public class AnimFrame {
     public AnimBase framemap = null;
 
     public AnimFrame(byte[] is, AnimBase class_y, int i, boolean bool,
-                     Buffer buffer) {
+                     OutputBuffer buffer) {
         showing = false;
         framemap = class_y;
         InputBuffer buffer_2 = new InputBuffer(is);

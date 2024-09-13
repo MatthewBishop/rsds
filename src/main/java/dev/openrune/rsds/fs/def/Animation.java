@@ -24,9 +24,7 @@ public final class Animation {
             AnimFrameset class_n;
             (class_n = new AnimFrameset()).load(GUI.cache, id, true);
             byte[] is = class_n.base.writeValues();
-            byte[] is_0_ = new byte[class_n.buffer.getOffset()];
-            System.arraycopy(class_n.buffer.payload, 0, is_0_, 0,
-                    class_n.buffer.getOffset());
+            byte[] is_0_ = class_n.buffer.array();
             InputBuffer buffer = new InputBuffer(is_0_);
             Skins skins = new Skins(new InputBuffer(is));
             int i_1_ = buffer.readUnsignedShort();

@@ -5,7 +5,6 @@ import java.util.HashMap;
 import com.displee.cache.CacheLibrary;
 import com.displee.io.impl.InputBuffer;
 import com.displee.io.impl.OutputBuffer;
-import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.client.Model;
 import dev.openrune.rsds.ui.ModelViewerFrame;

@@ -3,7 +3,6 @@ package dev.openrune.rsds.client;
 import com.displee.io.impl.InputBuffer;
 import dev.openrune.rsds.fs.def.Animation;
 import dev.openrune.rsds.fs.def.Skins;
-import dev.openrune.rsds.io.Buffer;
 
 public final class Model extends Renderable {
 

@@ -1,7 +1,6 @@
 package dev.openrune.rsds.fs.def;
 
 import com.displee.io.impl.InputBuffer;
-import dev.openrune.rsds.io.Buffer;
 
 public final class Skins {
 

@@ -9,7 +9,6 @@ import java.io.FileWriter;
 
 import com.displee.io.impl.OutputBuffer;
 import dev.openrune.rsds.fs.def.GraphicDefinition;
-import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.io.FileUtils;
 import dev.openrune.rsds.GUI;
 

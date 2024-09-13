@@ -2,7 +2,7 @@ package dev.openrune.rsds.fs.def;
 
 import com.displee.cache.CacheLibrary;
 import com.displee.io.impl.InputBuffer;
-import dev.openrune.rsds.io.Buffer;
+import com.displee.io.impl.OutputBuffer;
 import dev.openrune.rsds.GUI;
 
 public class AnimFrameset {
@@ -12,14 +12,14 @@ public class AnimFrameset {
     }
 
     public AnimFrame[] frames;
-    public Buffer buffer;
+    public OutputBuffer buffer;
 
     public AnimBase base;
 
     public void load(CacheLibrary cache, int file, boolean bool) {
         int size = cache.index(0).archive(file).files().length;
         if (bool) {
-            buffer = new Buffer(new byte[(size + 1) * 6000]);
+            buffer = new OutputBuffer((size + 1) * 6000);
             buffer.writeShort(size);
         }
         frames = new AnimFrame[size];

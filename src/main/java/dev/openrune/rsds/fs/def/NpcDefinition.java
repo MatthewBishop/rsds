@@ -4,7 +4,6 @@ import java.util.HashMap;
 
 import com.displee.cache.CacheLibrary;
 import com.displee.io.impl.InputBuffer;
-import dev.openrune.rsds.io.Buffer;
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.client.Model;
 import dev.openrune.rsds.ui.ModelViewerFrame;
@@ -159,10 +158,6 @@ public class NpcDefinition {
             i = ++child;
         }
         return getDefinition(GUI.cache, configs[child], true);
-    }
-
-    public void void_method156(Buffer buffer) {
-        /* empty */
     }
 
     private void readValues(InputBuffer buffer) {
