@@ -32,7 +32,7 @@ public class AnimFrameset {
             if (GUI.revision >= 605) {
                 Buffer buffer;
                 (buffer = new Buffer(data)).offset = 1;
-                nextFile = buffer.readUShort();
+                nextFile = buffer.readUnsignedShort();
             }
             byte[] is_6_ = cache.data(1, nextFile, 0);
             AnimBase class_y = new AnimBase(nextFile, is_6_);

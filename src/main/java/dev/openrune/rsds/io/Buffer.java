@@ -14,7 +14,7 @@ public class Buffer {
         return payload[offset++];
     }
 
-    public int int_method138() {
+    public int readInt() {
         offset += 4;
         return ((payload[offset - 4] & 0xff) << 24)
                 - (-(payload[offset - 3] << 48 & 0xff0000) - (((payload[offset - 2] & 0xff) << 8) + (payload[offset - 1] & 0xff)));
@@ -22,13 +22,13 @@ public class Buffer {
 
     public final int readSmarts2() {
         if ((payload[offset] & 0xff) >= 128) {
-            return readUShort() - 49152;
+            return readUnsignedShort() - 49152;
         }
         return readUnsignedByte() - 64;
     }
 
     public int readUShort4() {
-        return readUShort();
+        return readUnsignedShort();
     }
 
     public int readShort3() {
@@ -59,10 +59,6 @@ public class Buffer {
         return i;
     }
 
-    public final int read24BitInt() {
-        return readMediumInt();
-    }
-
     public int readSmarts() {
         if ((payload[offset] & 0xff) < 128) {
             return readUByte2() - 64;
@@ -70,25 +66,18 @@ public class Buffer {
         return readUShort4() - 49152;
     }
 
-    public final int readUShort() {
+    public final int readUnsignedShort() {
         offset += 2;
         return (payload[offset - 2] << 8 & 0xff00)
                 + (payload[offset - 1] & 0xff);
     }
 
     public int readUShort2() {
-        return readUShort();
+        return readUnsignedShort();
     }
 
     public int readUByte2() {
         return readUnsignedByte();
-    }
-
-    public final int readMediumInt() {
-        offset += 3;
-        return (payload[offset - 1] & 0xff)
-                + (payload[offset - 3] << 16 & 0xff0000)
-                + (payload[offset - 2] << 8 & 0xff00);
     }
 
     public final int readShort() {
@@ -113,13 +102,13 @@ public class Buffer {
         return payload[offset++] & 0xff;
     }
 
-    public int readMediumInt2() {
+    public int read24BitInt() {
         offset += 3;
         return (payload[offset - 3] << 16 & 0xff0000)
-                - (-(payload[offset - 2] << 40 & 0xff00) - (payload[offset - 1] & 0xff));
+                - (-(payload[offset - 2] << 8 & 0xff00) - (payload[offset - 1] & 0xff));
     }
 
-    public String readJString() {
+    public String readString() {
         int i = offset;
         Buffer buffer = this;
         while (buffer.payload[offset++] != 0) {

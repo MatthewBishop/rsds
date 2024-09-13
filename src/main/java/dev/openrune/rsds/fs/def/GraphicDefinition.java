@@ -154,13 +154,13 @@ public class GraphicDefinition {
             if (GUI.revision > 700) {
                 modelId = buffer.method229();
             } else {
-                modelId = buffer.readUShort();
+                modelId = buffer.readUnsignedShort();
             }
         } else if (opcode == 2) {
             if (GUI.revision > 700) {
                 animationId = buffer.method229();
             } else {
-                animationId = buffer.readUShort();
+                animationId = buffer.readUnsignedShort();
             }
             try {
                 animationDefinition = AnimationDefinition.getDefinition(
@@ -168,11 +168,11 @@ public class GraphicDefinition {
             } catch (Exception exception) {
             }
         } else if (opcode == 4) {
-            resizeX = buffer.readUShort();
+            resizeX = buffer.readUnsignedShort();
         } else if (opcode == 5) {
-            resizeY = buffer.readUShort();
+            resizeY = buffer.readUnsignedShort();
         } else if (opcode == 6) {
-            rotation = buffer.readUShort();
+            rotation = buffer.readUnsignedShort();
         } else if (opcode == 7) {
             ambient = buffer.readUnsignedByte();
         } else if (opcode == 8) {
@@ -190,7 +190,7 @@ public class GraphicDefinition {
         } else if (opcode == 14) {
             return;
         } else if (opcode == 15) {
-            buffer.readUShort();
+            buffer.readUnsignedShort();
         } else if (opcode == 16) {
             buffer.readInt3();
         } else if (opcode == 40) {
@@ -200,8 +200,8 @@ public class GraphicDefinition {
             int i_8_;
             int i_7_ = i_8_ = 0;
             while (i_7_ < i_6_) {
-                recolorToFind[i_8_] = (short) buffer.readUShort();
-                recolorToReplace[i_8_] = (short) buffer.readUShort();
+                recolorToFind[i_8_] = (short) buffer.readUnsignedShort();
+                recolorToReplace[i_8_] = (short) buffer.readUnsignedShort();
                 i_7_ = ++i_8_;
             }
         } else if (opcode == 41) {
@@ -211,8 +211,8 @@ public class GraphicDefinition {
             int i_10_ = 0;
             int i_11_ = i_9_;
             while (i_11_ > i_10_) {
-                textureToFind[i_10_] = (short) buffer.readUShort();
-                textureToReplace[i_10_] = (short) buffer.readUShort();
+                textureToFind[i_10_] = (short) buffer.readUnsignedShort();
+                textureToReplace[i_10_] = (short) buffer.readUnsignedShort();
                 i_10_++;
                 i_11_ = i_9_;
             }

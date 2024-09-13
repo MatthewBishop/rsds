@@ -138,7 +138,7 @@ public class IdentityKit {
                 if (GUI.revision >= 696) {
                     models[i_2_] = buffer.method229();
                 } else {
-                    models[i_2_] = buffer.readUShort();
+                    models[i_2_] = buffer.readUnsignedShort();
                 }
                 i_1_ = ++i_2_;
             }
@@ -151,8 +151,8 @@ public class IdentityKit {
             int i_5_;
             int i_4_ = i_5_ = 0;
             while (i_4_ < i_3_) {
-                recolorToFind[i_5_] = (short) buffer.readUShort();
-                recolorToReplace[i_5_] = (short) buffer.readUShort();
+                recolorToFind[i_5_] = (short) buffer.readUnsignedShort();
+                recolorToReplace[i_5_] = (short) buffer.readUnsignedShort();
                 i_4_ = ++i_5_;
             }
         } else if (opcode == 41) {
@@ -162,15 +162,15 @@ public class IdentityKit {
             int i_8_;
             int i_7_ = i_8_ = 0;
             while (i_7_ < i_6_) {
-                retextureToFind[i_8_] = (short) buffer.readUShort();
-                retextureToReplace[i_8_] = (short) buffer.readUShort();
+                retextureToFind[i_8_] = (short) buffer.readUnsignedShort();
+                retextureToReplace[i_8_] = (short) buffer.readUnsignedShort();
                 i_7_ = ++i_8_;
             }
         } else if (opcode >= 60 && opcode < 70) {
             if (GUI.revision >= 696) {
                 chatheadModels[opcode - 60] = buffer.method229();
             } else {
-                chatheadModels[opcode - 60] = buffer.readUShort();
+                chatheadModels[opcode - 60] = buffer.readUnsignedShort();
             }
         } else {
             System.out.println(new StringBuilder()

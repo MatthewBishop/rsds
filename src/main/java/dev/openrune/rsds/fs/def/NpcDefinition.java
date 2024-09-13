@@ -54,14 +54,14 @@ public class NpcDefinition {
     public String[] actions;
     public boolean rotationFlag;
     public boolean isInteractable;
-    public boolean an_boolean_519;
+    public boolean hasShadow;
     private boolean aBoolean527;
     public boolean isMinimapVisible;
     public boolean hasRenderPriority;
-    public byte an_byte_483;
-    public byte an_byte_485;
-    public byte an_byte_522;
-    public byte an_byte_526;
+    public byte walkMask;
+    public byte innerShadowBrightness;
+    public byte outerShadowBrightness;
+    public byte respawnDirection;
     public int rotate180Animation;
     public int varpIndex;
     public int idleRotateLeftAnimation;
@@ -76,7 +76,7 @@ public class NpcDefinition {
     public int an_int_503;
     public int widthScale;
     public int an_int_506;
-    public int an_int_507;
+    public int renderEmote;
     public int an_int_508;
     public int an_int_509;
     public int rotationSpeed;
@@ -89,8 +89,8 @@ public class NpcDefinition {
     public int walkingAnimation;
     public int rotateRightAnimation;
     public short an_short_490;
-    public short an_short_496;
-    public short an_short_514;
+    public short outerShadowColor;
+    public short innerShadowColor;
     public short an_short_531;
     public String name;
 
@@ -184,29 +184,29 @@ public class NpcDefinition {
                         models[i_8_] = -1;
                     }
                 } else {
-                    models[i_8_] = buffer.readUShort();
+                    models[i_8_] = buffer.readUnsignedShort();
                 }
                 i_7_ = ++i_8_;
             }
         } else if (opcode == 2) {
-            name = buffer.readJString();
+            name = buffer.readString();
         } else if (opcode == 12) {
             size = buffer.readUnsignedByte();
         } else if (opcode == 13) {
-            standingAnimation = buffer.readUShort();
+            standingAnimation = buffer.readUnsignedShort();
         } else if (opcode == 14) {
-            walkingAnimation = buffer.readUShort();
+            walkingAnimation = buffer.readUnsignedShort();
         } else if (opcode == 15) {
-            idleRotateLeftAnimation = buffer.readUShort();
+            idleRotateLeftAnimation = buffer.readUnsignedShort();
         } else if (opcode == 16) {
-            idleRotateRightAnimation = buffer.readUShort();
+            idleRotateRightAnimation = buffer.readUnsignedShort();
         } else if (opcode == 17) {
-            walkingAnimation = buffer.readUShort();
-            rotate180Animation = buffer.readUShort();
-            rotateLeftAnimation = buffer.readUShort();
-            rotateRightAnimation = buffer.readUShort();
+            walkingAnimation = buffer.readUnsignedShort();
+            rotate180Animation = buffer.readUnsignedShort();
+            rotateLeftAnimation = buffer.readUnsignedShort();
+            rotateRightAnimation = buffer.readUnsignedShort();
         } else if (opcode >= 30 && opcode < 35) {
-            actions[opcode - 30] = buffer.readJString();
+            actions[opcode - 30] = buffer.readString();
         } else if (opcode == 40) {
             int i_9_ = buffer.readUnsignedByte();
             recolorToFind = new short[i_9_];
@@ -214,8 +214,8 @@ public class NpcDefinition {
             int i_10_ = 0;
             int i_11_ = i_9_;
             while (i_11_ > i_10_) {
-                recolorToFind[i_10_] = (short) buffer.readUShort();
-                recolorToReplace[i_10_] = (short) buffer.readUShort();
+                recolorToFind[i_10_] = (short) buffer.readUnsignedShort();
+                recolorToReplace[i_10_] = (short) buffer.readUnsignedShort();
                 i_10_++;
                 i_11_ = i_9_;
             }
@@ -226,8 +226,8 @@ public class NpcDefinition {
             int i_14_;
             int i_13_ = i_14_ = 0;
             while (i_13_ < i_12_) {
-                retextureToFind[i_14_] = (short) buffer.readUShort();
-                retextureToReplace[i_14_] = (short) buffer.readUShort();
+                retextureToFind[i_14_] = (short) buffer.readUnsignedShort();
+                retextureToReplace[i_14_] = (short) buffer.readUnsignedShort();
                 i_13_ = ++i_14_;
             }
         } else if (opcode == 42) {
@@ -249,18 +249,18 @@ public class NpcDefinition {
                 if (GUI.revision >= 667) {
                     chatheadModels[i_20_] = buffer.method229();
                 } else {
-                    chatheadModels[i_20_] = buffer.readUShort();
+                    chatheadModels[i_20_] = buffer.readUnsignedShort();
                 }
                 i_19_ = ++i_20_;
             }
         } else if (opcode == 93) {
             isMinimapVisible = false;
         } else if (opcode == 95) {
-            combatLevel = buffer.readUShort();
+            combatLevel = buffer.readUnsignedShort();
         } else if (opcode == 97) {
-            widthScale = buffer.readUShort();
+            widthScale = buffer.readUnsignedShort();
         } else if (opcode == 98) {
-            heightScale = buffer.readUShort();
+            heightScale = buffer.readUnsignedShort();
         } else if (opcode == 99) {
             hasRenderPriority = true;
         } else if (opcode == 100) {
@@ -268,20 +268,20 @@ public class NpcDefinition {
         } else if (opcode == 101) {
             contrast = buffer.readByte() * 5;
         } else if (opcode == 102) {
-            headIconSprite = buffer.readUShort();
+            headIconSprite = buffer.readUnsignedShort();
         } else if (opcode == 103) {
-            rotationSpeed = buffer.readUShort();
+            rotationSpeed = buffer.readUnsignedShort();
         } else if (opcode == 106 || opcode == 118) {
-            varbitId = buffer.readUShort();
+            varbitId = buffer.readUnsignedShort();
             if (varbitId == 65535) {
                 varbitId = -1;
             }
-            varpIndex = buffer.readUShort();
+            varpIndex = buffer.readUnsignedShort();
             int i_21_ = -1;
             if (varpIndex == 65535) {
                 varpIndex = -1;
             }
-            if (opcode == 118 && (i_21_ = buffer.readUShort()) == 65535) {
+            if (opcode == 118 && (i_21_ = buffer.readUnsignedShort()) == 65535) {
                 i_21_ = -1;
             }
             int i_22_ = buffer.readUnsignedByte();
@@ -289,7 +289,7 @@ public class NpcDefinition {
             int i_24_;
             int i_23_ = i_24_ = 0;
             while (i_23_ <= i_22_) {
-                configs[i_24_] = buffer.readUShort();
+                configs[i_24_] = buffer.readUnsignedShort();
                 if (configs[i_24_] == 65535) {
                     configs[i_24_] = -1;
                 }
@@ -301,22 +301,22 @@ public class NpcDefinition {
         } else if (opcode == 109) {
             rotationFlag = false;
         } else if (opcode == 111) {
-            an_boolean_519 = false;
+            hasShadow = false;
         } else if (opcode == 113) {
-            an_short_514 = (short) buffer.readUShort();
-            an_short_496 = (short) buffer.readUShort();
+            innerShadowColor = (short) buffer.readUnsignedShort();
+            outerShadowColor = (short) buffer.readUnsignedShort();
         } else if (opcode == 114) {
-            an_byte_485 = buffer.readByte();
-            an_byte_522 = buffer.readByte();
+            innerShadowBrightness = buffer.readByte();
+            outerShadowBrightness = buffer.readByte();
         } else if (opcode == 115) {
             an_short_490 = (short) (buffer.readUnsignedByte() * 4);
             an_short_531 = (short) (buffer.readUnsignedByte() * 4);
         } else if (opcode == 119) {
-            an_byte_483 = buffer.readByte();
+            walkMask = buffer.readByte();
         } else if (opcode == 120) {
-            an_int_524 = buffer.readUShort();
-            an_int_509 = buffer.readUShort();
-            an_int_506 = buffer.readUShort();
+            an_int_524 = buffer.readUnsignedShort();
+            an_int_509 = buffer.readUnsignedShort();
+            an_int_506 = buffer.readUnsignedShort();
             an_int_494 = buffer.readUnsignedByte();
         } else if (opcode == 121) {
             an_an_2Dims_int_array502_502 = new int[models.length][];
@@ -336,60 +336,60 @@ public class NpcDefinition {
             if (GUI.revision >= 667) {
                 an_int_508 = buffer.method229();
             } else {
-                an_int_508 = buffer.readUShort();
+                an_int_508 = buffer.readUnsignedShort();
             }
         } else if (opcode == 123) {
-            an_int_498 = buffer.readUShort();
+            an_int_498 = buffer.readUnsignedShort();
         } else if (opcode == 125) {
-            an_byte_526 = buffer.readByte();
+            respawnDirection = buffer.readByte();
         } else if (opcode == 126) {
-            an_int_503 = buffer.readUShort();
+            an_int_503 = buffer.readUnsignedShort();
         } else if (opcode == 127) {
-            an_int_507 = buffer.readUShort();
-            RenderAnimation class_a = RenderAnimation.get(GUI.cache, an_int_507,
+            renderEmote = buffer.readUnsignedShort();
+            RenderAnimation class_a = RenderAnimation.get(GUI.cache, renderEmote,
                     true);
             standingAnimation = class_a.anInt_383;
             walkingAnimation = class_a.anInt_381;
         } else if (opcode == 128) {
             buffer.readUnsignedByte();
         } else if (opcode == 134) {
-            if ((buffer.readUShort()) == 65535) {
+            if ((buffer.readUnsignedShort()) == 65535) {
             }
-            if ((buffer.readUShort()) == 65535) {
+            if ((buffer.readUnsignedShort()) == 65535) {
             }
-            if ((buffer.readUShort()) == 65535) {
+            if ((buffer.readUnsignedShort()) == 65535) {
             }
-            if ((buffer.readUShort()) == 65535) {
+            if ((buffer.readUnsignedShort()) == 65535) {
             }
             buffer.readUnsignedByte();
         } else if (opcode == 135) {
             buffer.readUnsignedByte();
-            buffer.readUShort();
+            buffer.readUnsignedShort();
         } else if (opcode == 136) {
             buffer.readUnsignedByte();
-            buffer.readUShort();
+            buffer.readUnsignedShort();
         } else if (opcode == 137) {
             if (GUI.revision >= 667) {
                 buffer.method229();
             } else {
-                buffer.readUShort();
+                buffer.readUnsignedShort();
             }
         } else if (opcode == 138) {
             if (GUI.revision >= 667) {
                 buffer.method229();
             } else {
-                buffer.readUShort();
+                buffer.readUnsignedShort();
             }
         } else if (opcode == 139) {
-            buffer.readUShort();
+            buffer.readUnsignedShort();
         } else if (opcode == 140) {
             buffer.readUnsignedByte();
         } else if (opcode == 141) {
         } else if (opcode == 142) {
-            buffer.readUShort();
+            buffer.readUnsignedShort();
         } else if (opcode == 143) {
         } else if (opcode >= 150 && opcode < 155) {
-            actions[opcode - 150] = buffer.readJString();
+            actions[opcode - 150] = buffer.readString();
         } else if (opcode == 155) {
             buffer.readByte();
             buffer.readByte();
@@ -402,7 +402,7 @@ public class NpcDefinition {
                 int i_46_ = 0;
                 int i_47_ = i_45_;
                 while (i_47_ > i_46_) {
-                    is[i_46_] = buffer.readUShort();
+                    is[i_46_] = buffer.readUnsignedShort();
                     i_46_++;
                     i_47_ = i_45_;
                 }
@@ -411,8 +411,8 @@ public class NpcDefinition {
             } else if (opcode == 163) {
                 buffer.readUnsignedByte();
             } else if (opcode == 164) {
-                buffer.readUShort();
-                buffer.readUShort();
+                buffer.readUnsignedShort();
+                buffer.readUnsignedShort();
             } else if (opcode == 165) {
                 buffer.readUnsignedByte();
             } else if (opcode == 168) {
@@ -423,18 +423,17 @@ public class NpcDefinition {
                 int i_54_ = i_55_ = 0;
                 while (i_54_ < i_53_) {
                     boolean bool = buffer.readUnsignedByte() == 1;
-                    buffer.readMediumInt2();
+                    buffer.read24BitInt();
                     if (!bool) {
-                        buffer.int_method138();
+                        buffer.readInt();
                     } else {
-                        buffer.readJString();
+                        buffer.readString();
                     }
                     i_54_ = ++i_55_;
                 }
             } else {
                 System.out.println(new StringBuilder()
-                        .append("UNRECOGNIZED NPCDEF OPCODE: ").append(opcode)
-                        .toString());
+                        .append("UNRECOGNIZED NPCDEF OPCODE: ").append(opcode));
             }
         }
     }
@@ -443,9 +442,7 @@ public class NpcDefinition {
         byte[] is;
         if ((is = class_n.data(18, method178(an_int_489),
                 method152(an_int_489))) == null) {
-            System.out.println(new StringBuilder()
-                    .append("FAILED LOADING NPCDEF ").append(an_int_489)
-                    .toString());
+            System.out.println("FAILED LOADING NPCDEF " + an_int_489);
         } else {
             readValues(new Buffer(is));
             aBoolean527 = true;
@@ -453,13 +450,13 @@ public class NpcDefinition {
     }
 
     private void void_method65() {
-        an_byte_485 = (byte) -96;
+        innerShadowBrightness = (byte) -96;
         size = 1;
         widthScale = 128;
         an_int_524 = -1;
         name = null;
-        an_short_514 = (short) 0;
-        an_byte_526 = (byte) 7;
+        innerShadowColor = (short) 0;
+        respawnDirection = (byte) 7;
         an_int_509 = -1;
         an_int_508 = -1;
         an_short_490 = (short) 0;
@@ -470,10 +467,10 @@ public class NpcDefinition {
         headIconSprite = -1;
         varbitId = -1;
         rotate180Animation = -1;
-        an_boolean_519 = true;
-        an_short_496 = (short) 0;
+        hasShadow = true;
+        outerShadowColor = (short) 0;
         rotationSpeed = 32;
-        an_byte_522 = (byte) -16;
+        outerShadowBrightness = (byte) -16;
         an_short_531 = (short) 0;
         isInteractable = true;
         rotateRightAnimation = -1;
@@ -482,14 +479,14 @@ public class NpcDefinition {
         rotationFlag = true;
         hasRenderPriority = false;
         standingAnimation = -1;
-        an_int_507 = -1;
+        renderEmote = -1;
         idleRotateLeftAnimation = -1;
         an_int_506 = -1;
         an_int_494 = 0;
         contrast = 0;
         heightScale = 128;
         isMinimapVisible = true;
-        an_byte_483 = (byte) 0;
+        walkMask = (byte) 0;
         an_int_498 = -1;
     }
 
