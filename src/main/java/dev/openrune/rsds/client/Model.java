@@ -1566,40 +1566,42 @@ public final class Model extends Renderable {
         buf5.setOffset(faceSkinsOffset);
         buf6.setOffset(faceMaterialsOffset);
         buf7.setOffset(faceTextureIndicesOffset);
-        int i_82_;
-        int i_87_ = i_82_ = 0;
-        while (i_87_ < triangleCount) {
-            modelColors[i_82_] = buf1.readUnsignedShort();
-            if (footerFlags == 1) {
-                triangleRenderTypes[i_82_] = buf2.readByte();
-                if (triangleRenderTypes[i_82_] == 2) {
-                    modelColors[i_82_] = 65535;
+        {
+            int i_82_;
+            int i_87_ = i_82_ = 0;
+            while (i_87_ < triangleCount) {
+                modelColors[i_82_] = buf1.readUnsignedShort();
+                if (footerFlags == 1) {
+                    triangleRenderTypes[i_82_] = buf2.readByte();
+                    if (triangleRenderTypes[i_82_] == 2) {
+                        modelColors[i_82_] = 65535;
+                    }
+                    triangleRenderTypes[i_82_] = 0;
                 }
-                triangleRenderTypes[i_82_] = 0;
-            }
-            if (modelPriority == 255) {
-                triangleRenderPriorities[i_82_] = buf3.readByte();
-            }
-            if (hasFaceAlphas == 1) {
-                triangleAlphas[i_82_] = buf4.readByte();
-                if (triangleAlphas[i_82_] < 0) {
-                    triangleAlphas[i_82_] = triangleAlphas[i_82_] + 256;
+                if (modelPriority == 255) {
+                    triangleRenderPriorities[i_82_] = buf3.readByte();
                 }
-            }
-            if (hasFaceSkins == 1) {
-                triangleSkins[i_82_] = buf5.readUnsignedByte();
-            }
-            if (hasTextures == 1) {
-                is_38_[i_82_] = (short) (buf6.readUnsignedShort() - 1);
-            }
-            if (is_28_ != null) {
-                if (is_38_[i_82_] != -1) {
-                    is_28_[i_82_] = (byte) (buf7.readUnsignedByte() - 1);
-                } else {
-                    is_28_[i_82_] = (byte) -1;
+                if (hasFaceAlphas == 1) {
+                    triangleAlphas[i_82_] = buf4.readByte();
+                    if (triangleAlphas[i_82_] < 0) {
+                        triangleAlphas[i_82_] = triangleAlphas[i_82_] + 256;
+                    }
                 }
+                if (hasFaceSkins == 1) {
+                    triangleSkins[i_82_] = buf5.readUnsignedByte();
+                }
+                if (hasTextures == 1) {
+                    is_38_[i_82_] = (short) (buf6.readUnsignedShort() - 1);
+                }
+                if (is_28_ != null) {
+                    if (is_38_[i_82_] != -1) {
+                        is_28_[i_82_] = (byte) (buf7.readUnsignedByte() - 1);
+                    } else {
+                        is_28_[i_82_] = (byte) -1;
+                    }
+                }
+                i_87_ = ++i_82_;
             }
-            i_87_ = ++i_82_;
         }
         buf1.setOffset(faceIndicesOffset);
         buf2.setOffset(faceCompressTypeOffset);
@@ -1610,52 +1612,55 @@ public final class Model extends Renderable {
         buf4.setOffset(texturesRotationOffset);
         buf5.setOffset(texturesDirectionOffset);
         buf6.setOffset(texturesTranslationOffset);
-        int i_92_;
-        int i_95_ = i_92_ = 0;
-        while (i_95_ < textureTriangleCount) {
-            int i_96_;
-            if ((i_96_ = textureRenderTypes[i_92_] & 0xff) == 0) {
-                is_75_[i_92_] = buf1.readUnsignedShort();
-                is_76_[i_92_] = buf1.readUnsignedShort();
-                is_77_[i_92_] = buf1.readUnsignedShort();
+        {
+            int i_92_;
+            int i_95_ = i_92_ = 0;
+            while (i_95_ < textureTriangleCount) {
+                int i_96_;
+                if ((i_96_ = textureRenderTypes[i_92_] & 0xff) == 0) {
+                    is_75_[i_92_] = buf1.readUnsignedShort();
+                    is_76_[i_92_] = buf1.readUnsignedShort();
+                    is_77_[i_92_] = buf1.readUnsignedShort();
+                }
+                if (i_96_ == 1) {
+                    is_75_[i_92_] = buf2.readUnsignedShort();
+                    is_76_[i_92_] = buf2.readUnsignedShort();
+                    is_77_[i_92_] = buf2.readUnsignedShort();
+                    is_35_[i_92_] = buf3.readUnsignedShort();
+                    is_37_[i_92_] = buf3.readUnsignedShort();
+                    is_36_[i_92_] = buf3.readUnsignedShort();
+                    is_33_[i_92_] = buf4.readByte();
+                    is_34_[i_92_] = buf5.readByte();
+                    is_31_[i_92_] = buf6.readByte();
+                }
+                if (i_96_ == 2) {
+                    is_75_[i_92_] = buf2.readUnsignedShort();
+                    is_76_[i_92_] = buf2.readUnsignedShort();
+                    is_77_[i_92_] = buf2.readUnsignedShort();
+                    is_35_[i_92_] = buf3.readUnsignedShort();
+                    is_37_[i_92_] = buf3.readUnsignedShort();
+                    is_36_[i_92_] = buf3.readUnsignedShort();
+                    is_33_[i_92_] = buf4.readByte();
+                    is_34_[i_92_] = buf5.readByte();
+                    is_31_[i_92_] = buf6.readByte();
+                    is_32_[i_92_] = buf6.readByte();
+                    is_30_[i_92_] = buf6.readByte();
+                }
+                if (i_96_ == 3) {
+                    is_75_[i_92_] = buf2.readUnsignedShort();
+                    is_76_[i_92_] = buf2.readUnsignedShort();
+                    is_77_[i_92_] = buf2.readUnsignedShort();
+                    is_35_[i_92_] = buf3.readUnsignedShort();
+                    is_37_[i_92_] = buf3.readUnsignedShort();
+                    is_36_[i_92_] = buf3.readUnsignedShort();
+                    is_33_[i_92_] = buf4.readByte();
+                    is_34_[i_92_] = buf5.readByte();
+                    is_31_[i_92_] = buf6.readByte();
+                }
+                i_95_ = ++i_92_;
             }
-            if (i_96_ == 1) {
-                is_75_[i_92_] = buf2.readUnsignedShort();
-                is_76_[i_92_] = buf2.readUnsignedShort();
-                is_77_[i_92_] = buf2.readUnsignedShort();
-                is_35_[i_92_] = buf3.readUnsignedShort();
-                is_37_[i_92_] = buf3.readUnsignedShort();
-                is_36_[i_92_] = buf3.readUnsignedShort();
-                is_33_[i_92_] = buf4.readByte();
-                is_34_[i_92_] = buf5.readByte();
-                is_31_[i_92_] = buf6.readByte();
-            }
-            if (i_96_ == 2) {
-                is_75_[i_92_] = buf2.readUnsignedShort();
-                is_76_[i_92_] = buf2.readUnsignedShort();
-                is_77_[i_92_] = buf2.readUnsignedShort();
-                is_35_[i_92_] = buf3.readUnsignedShort();
-                is_37_[i_92_] = buf3.readUnsignedShort();
-                is_36_[i_92_] = buf3.readUnsignedShort();
-                is_33_[i_92_] = buf4.readByte();
-                is_34_[i_92_] = buf5.readByte();
-                is_31_[i_92_] = buf6.readByte();
-                is_32_[i_92_] = buf6.readByte();
-                is_30_[i_92_] = buf6.readByte();
-            }
-            if (i_96_ == 3) {
-                is_75_[i_92_] = buf2.readUnsignedShort();
-                is_76_[i_92_] = buf2.readUnsignedShort();
-                is_77_[i_92_] = buf2.readUnsignedShort();
-                is_35_[i_92_] = buf3.readUnsignedShort();
-                is_37_[i_92_] = buf3.readUnsignedShort();
-                is_36_[i_92_] = buf3.readUnsignedShort();
-                is_33_[i_92_] = buf4.readByte();
-                is_34_[i_92_] = buf5.readByte();
-                is_31_[i_92_] = buf6.readByte();
-            }
-            i_95_ = ++i_92_;
         }
+        int i_92_;
         if (modelPriority != 255) {
             int i_97_ = i_92_ = 0;
             while (i_97_ < triangleCount) {
