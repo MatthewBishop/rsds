@@ -92,21 +92,13 @@ public final class Model extends Renderable {
         return new Model(is);
     }
 
-    public static Model createModel(byte[] data, int i) {
-        Model.decode1(data, 0);
-        if (modelHeaders == null) {
-            return null;
-        }
-        return new Model(i);
-    }
-
     public static void resetModelHeaders(int i) {
         modelHeaders = new ModelHeader[i];
     }
 
-    public static void decode1(byte[] is, int i) {
+    public static Model decode1(byte[] is) {
         if (is == null) {
-            ModelHeader class_i = modelHeaders[i] = new ModelHeader();
+            ModelHeader class_i = modelHeaders[0] = new ModelHeader();
             class_i.vertexCount = 0;
             class_i.triangleCount = 0;
             class_i.textureTriangleCount = 0;
@@ -116,7 +108,7 @@ public final class Model extends Renderable {
             if (modelHeaders == null) {
                 resetModelHeaders(1);
             }
-            ModelHeader class_i = modelHeaders[i] = new ModelHeader();
+            ModelHeader class_i = modelHeaders[0] = new ModelHeader();
             class_i.aByteArray_442 = is;
             class_i.vertexCount = buf1.readUnsignedShort();
             class_i.triangleCount = buf1.readUnsignedShort();
@@ -178,6 +170,10 @@ public final class Model extends Renderable {
             class_i.vertexZOffsetOffset = position;
             position += vertexZBufIndex;
         }
+        if (modelHeaders == null) {
+            return null;
+        }
+        return new Model(0);
     }
 
     public int[][] anIntArrayArray_173;
