@@ -482,7 +482,6 @@ public class IdentityKitDefinitionFrame extends JFrame {
         IdentityKit.caches = new HashMap();
         an_IdentityKit_269 = IdentityKit.get(GUI.cache, 20000, false);
         void_method38();
-        Model.resetModelHeaders(1);
         method3();
         thread = new Thread_sub_130();
         thread.start();

@@ -527,7 +527,6 @@ public class NpcDefinitionFrame extends JFrame {
         an_JLabel_631.setText("" + npcId);
         NpcDefinition.definitionMap = new HashMap();
         void_method65();
-        Model.resetModelHeaders(1);
         thread = new Thread_sub_19();
         thread.start();
     }

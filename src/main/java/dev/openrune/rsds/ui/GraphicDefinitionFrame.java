@@ -837,7 +837,6 @@ public class GraphicDefinitionFrame extends JFrame {
         graphicDefinition = GraphicDefinition.getDefinition(
                 GUI.cache, 20000, false);
         method38();
-        Model.resetModelHeaders(1);
         thread = new Thread_sub_105();
         thread.start();
     }

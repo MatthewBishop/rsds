@@ -499,7 +499,6 @@ public class ModelViewerFrame extends JFrame {
         an_JList_87.setSelectedIndex(an_int_109);
         an_JLabel_96.setText("" + an_int_109);
         void_method38();
-        Model.resetModelHeaders(1);
         thread = new Thread_sub_27();
         thread.start();
     }
