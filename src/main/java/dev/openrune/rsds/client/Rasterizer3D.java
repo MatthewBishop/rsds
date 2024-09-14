@@ -218,8 +218,8 @@ public class Rasterizer3D extends Rasterizer {
             int i_53_;
             if (aBoolean_128) {
                 i_53_ = (i_43_ - i_42_) / (i_41_ - i_40_);
-                if (i_41_ > anInt_434) {
-                    i_41_ = anInt_434;
+                if (i_41_ > boundX) {
+                    i_41_ = boundX;
                 }
                 if (i_40_ < 0) {
                     i_42_ -= i_40_ * i_53_;
@@ -624,8 +624,8 @@ public class Rasterizer3D extends Rasterizer {
                 } else {
                     i_90_ = 0;
                 }
-                if (i_86_ > anInt_434) {
-                    i_86_ = anInt_434;
+                if (i_86_ > boundX) {
+                    i_86_ = boundX;
                 }
                 if (i_85_ < 0) {
                     i_87_ -= i_85_ * i_90_;
@@ -726,8 +726,8 @@ public class Rasterizer3D extends Rasterizer {
         } else if (i_85_ < i_86_) {
             int i_97_ = (i_88_ - i_87_) / (i_86_ - i_85_);
             if (aBoolean_128) {
-                if (i_86_ > anInt_434) {
-                    i_86_ = anInt_434;
+                if (i_86_ > boundX) {
+                    i_86_ = boundX;
                 }
                 if (i_85_ < 0) {
                     i_87_ -= i_85_ * i_97_;
@@ -2147,8 +2147,8 @@ public class Rasterizer3D extends Rasterizer {
     private static void method62(int[] is, int i, int i_165_, int i_166_,
                                  int i_167_) {
         if (aBoolean_128) {
-            if (i_167_ > anInt_434) {
-                i_167_ = anInt_434;
+            if (i_167_ > boundX) {
+                i_167_ = boundX;
             }
             if (i_166_ < 0) {
                 i_166_ = 0;

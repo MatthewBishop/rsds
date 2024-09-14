@@ -13,7 +13,7 @@ public class Rasterizer {
     public static int anInt_431;
     public static int anInt_432;
     public static int anInt_433;
-    public static int anInt_434;
+    public static int boundX;
     public static int anInt_435;
 
     private static void void_method162(int i, int i_0_, int i_1_, int i_2_,
@@ -63,7 +63,7 @@ public class Rasterizer {
         anInt_431 = i_17_;
         anInt_435 = width;
         anInt_429 = height;
-        anInt_434 = anInt_435 - 1;
+        boundX = anInt_435 - 1;
         anInt_430 = anInt_435 / 2;
         anInt_432 = anInt_429 / 2;
     }
@@ -209,7 +209,7 @@ public class Rasterizer {
         anInt_431 = 0;
         anInt_435 = width;
         anInt_429 = height;
-        anInt_434 = anInt_435 - 1;
+        boundX = anInt_435 - 1;
         anInt_430 = anInt_435 / 2;
     }
 
