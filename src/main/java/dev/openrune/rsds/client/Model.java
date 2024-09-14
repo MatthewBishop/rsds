@@ -411,6 +411,7 @@ public final class Model extends Renderable {
         textureTriangleVertex3 = var_a_sub_46_329_.textureTriangleVertex3;
     }
 
+    @SuppressWarnings("InverseElseComparator")
     public Model(byte[] is) {
         InputBuffer buf1 = new InputBuffer(is);
         InputBuffer buf2 = new InputBuffer(is);
@@ -422,7 +423,7 @@ public final class Model extends Renderable {
         buf1.setOffset(is.length - 23);
         this.vertexCount = buf1.readUnsignedShort();
         this.triangleCount = buf1.readUnsignedShort();
-        int textureTriangleCount = buf1.readUnsignedByte();
+        this.textureTriangleCount = buf1.readUnsignedByte();
         int footerFlags = buf1.readUnsignedByte();
         boolean hasFaceTypes = (footerFlags & 0x1) == 1;//FACE_TYPES_FLAG
         boolean hasVersion = (footerFlags & 0x8) == 8;//VERSION_FLAG
@@ -567,9 +568,9 @@ public final class Model extends Renderable {
             if (hasTextures == 1 && textureTriangleCount > 0) {
                 textureCoordinates = new byte[triangleCount];
             }
-            int[] textureTriangleVertex1 = null;
-            int[] textureTriangleVertex2 = null;
-            int[] textureTriangleVertex3 = null;
+            this.textureTriangleVertex1 = null;
+            this.textureTriangleVertex2 = null;
+            this.textureTriangleVertex3 = null;
             if (textureTriangleCount > 0) {
                 textureTriangleVertex1 = new int[textureTriangleCount];
                 textureTriangleVertex2 = new int[textureTriangleCount];
@@ -610,7 +611,7 @@ public final class Model extends Renderable {
             buf4.setOffset(texturesRotationOffset);
             buf5.setOffset(texturesDirectionOffset);
             buf6.setOffset(texturesTranslationOffset);
-            readVersionedTextures(buf1, buf2, buf3, buf4, buf5, buf6, textureTriangleCount, version, textureRenderTypes, textureTransV, textureDirection, textureTransU, textureRotation, textureScaleY, textureScaleZ, textureScaleX, textureSpeed, textureTriangleVertex1, textureTriangleVertex2, textureTriangleVertex3);
+            readVersionedTextures(buf1, buf2, buf3, buf4, buf5, buf6, version, textureRenderTypes, textureTransV, textureDirection, textureTransU, textureRotation, textureScaleY, textureScaleZ, textureScaleX, textureSpeed);
             if (modelPriority != 255) {
                 int index ;
                 int carat = index = 0;
@@ -1298,7 +1299,7 @@ public final class Model extends Renderable {
         buf1.setOffset(data.length - 23);
         this.vertexCount = buf1.readUnsignedShort();
         this.triangleCount = buf1.readUnsignedShort();
-        int textureTriangleCount = buf1.readUnsignedByte();
+        this.textureTriangleCount = buf1.readUnsignedByte();
         int footerFlags = buf1.readUnsignedByte();
         boolean hasFaceTypes = (footerFlags & 0x1) == 1;
         int modelPriority = buf1.readUnsignedByte();
@@ -1419,9 +1420,9 @@ public final class Model extends Renderable {
             textureCoordinates = new byte[triangleCount];
         }
         modelColors = new int[triangleCount];
-        int[] textureTriangleVertex1 = null;
-        int[] textureTriangleVertex2 = null;
-        int[] textureTriangleVertex3 = null;
+        this.textureTriangleVertex1 = null;
+        this.textureTriangleVertex2 = null;
+        this.textureTriangleVertex3 = null;
         if (textureTriangleCount > 0) {
             textureTriangleVertex1 = new int[textureTriangleCount];
             textureTriangleVertex2 = new int[textureTriangleCount];
@@ -1462,7 +1463,7 @@ public final class Model extends Renderable {
         buf4.setOffset(texturesRotationOffset);
         buf5.setOffset(texturesDirectionOffset);
         buf6.setOffset(texturesTranslationOffset);
-        readVersionedTextures(buf1, buf2, buf3, buf4, buf5, buf6, textureTriangleCount, 12, textureRenderTypes, textureTransV, textureDirection, textureTransU, textureRotation, textureScaleY, textureScaleZ, textureScaleX, textureSpeed, textureTriangleVertex1, textureTriangleVertex2, textureTriangleVertex3);
+        readVersionedTextures(buf1, buf2, buf3, buf4, buf5, buf6, 12, textureRenderTypes, textureTransV, textureDirection, textureTransU, textureRotation, textureScaleY, textureScaleZ, textureScaleX, textureSpeed);
         if (modelPriority != 255) {
             int index;
             int carat = index = 0;
@@ -2623,7 +2624,7 @@ public final class Model extends Renderable {
     }
 
 
-    private static void readVersionedTextures(InputBuffer buf1, InputBuffer buf2, InputBuffer buf3, InputBuffer buf4, InputBuffer buf5, InputBuffer buf6, int textureTriangleCount, int version, byte[] textureRenderTypes, byte[] textureTransV, byte[] textureDirection, byte[] textureTransU, byte[] textureRotation, byte[] textureScaleY, int[] textureScaleZ, int[] textureScaleX, int[] textureSpeed, int[] textureTriangleVertex1, int[] textureTriangleVertex2, int[] textureTriangleVertex3) {
+    private void readVersionedTextures(InputBuffer buf1, InputBuffer buf2, InputBuffer buf3, InputBuffer buf4, InputBuffer buf5, InputBuffer buf6, int version, byte[] textureRenderTypes, byte[] textureTransV, byte[] textureDirection, byte[] textureTransU, byte[] textureRotation, byte[] textureScaleY, int[] textureScaleZ, int[] textureScaleX, int[] textureSpeed) {
         int index;
         int carat = index = 0;
         while (carat < textureTriangleCount) {
