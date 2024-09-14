@@ -44,6 +44,9 @@ public class ModelViewerFrame extends JFrame {
 
     public static Model getModelFromCache(int file) { // lol naming
         byte[] buffer = GUI.cache.data(7, file, 0);
+        if (buffer == null) {
+            System.out.println("model" + file + " data is null");
+        }
         Model model;
 
         if (buffer[buffer.length - 1] == -1 && buffer[buffer.length - 2] == -1) {
@@ -174,21 +177,9 @@ public class ModelViewerFrame extends JFrame {
                     .getElementAt(an_JList_87.getAnchorSelectionIndex())
                     .toString();
             an_int_109 = Integer.parseInt(string);
-            an_JLabel_96.setText("" +
-                    an_int_109);
-            byte[] buffer = GUI.cache.data(7, an_int_109, 0);
-            if (buffer == null) {
-                System.out.println("model" + an_int_109 + " data is null");
-            }
-            Model model;
-            if (buffer[buffer.length - 1] == -1 && buffer[buffer.length - 2] == -1) {
-                model = Model.createModel(buffer);
-                if (model.aBoolean_211) {
-                    model.void_method79(4);
-                }
-            } else {
-                model = Model.decode1(buffer);
-            }
+            an_JLabel_96.setText("" + an_int_109);
+
+            Model model = getModelFromCache(an_int_109);
             model.light(84, 1000, -90, -580, -90, true);
             this.model = model;
         }
