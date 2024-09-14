@@ -1430,14 +1430,14 @@ public final class Model extends Renderable {
         int cubeTextureFaceCount = 0;
         byte[] is_28_ = null;
         byte[] textureRenderTypes = null;
-        byte[] is_30_ = null;
-        byte[] is_31_ = null;
-        byte[] is_32_ = null;
-        byte[] is_33_ = null;
-        byte[] is_34_ = null;
-        int[] is_35_ = null;
-        int[] is_36_ = null;
-        int[] is_37_ = null;
+        byte[] textureTransV = null;
+        byte[] textureDirection = null;
+        byte[] textureTransU = null;
+        byte[] textureRotation = null;
+        byte[] textureScaleY = null;
+        int[] textureScaleZ = null;
+        int[] textureScaleX = null;
+        int[] textureSpeed = null;
         short[] is_38_ = null;
         modelColors = new int[triangleCount];
         if (textureTriangleCount > 0) {
@@ -1533,24 +1533,24 @@ public final class Model extends Renderable {
             is_28_ = new byte[triangleCount];
         }
         modelColors = new int[triangleCount];
-        int[] is_75_ = null;
-        int[] is_76_ = null;
-        int[] is_77_ = null;
+        int[] textureTriangleVertex1 = null;
+        int[] textureTriangleVertex2 = null;
+        int[] textureTriangleVertex3 = null;
         if (textureTriangleCount > 0) {
-            is_75_ = new int[textureTriangleCount];
-            is_76_ = new int[textureTriangleCount];
-            is_77_ = new int[textureTriangleCount];
+            textureTriangleVertex1 = new int[textureTriangleCount];
+            textureTriangleVertex2 = new int[textureTriangleCount];
+            textureTriangleVertex3 = new int[textureTriangleCount];
             if (complexTextureFaceCount > 0) {
-                is_35_ = new int[complexTextureFaceCount];
-                is_37_ = new int[complexTextureFaceCount];
-                is_36_ = new int[complexTextureFaceCount];
-                is_33_ = new byte[complexTextureFaceCount];
-                is_34_ = new byte[complexTextureFaceCount];
-                is_31_ = new byte[complexTextureFaceCount];
+                textureScaleZ = new int[complexTextureFaceCount];
+                textureSpeed = new int[complexTextureFaceCount];
+                textureScaleX = new int[complexTextureFaceCount];
+                textureRotation = new byte[complexTextureFaceCount];
+                textureScaleY = new byte[complexTextureFaceCount];
+                textureDirection = new byte[complexTextureFaceCount];
             }
             if (cubeTextureFaceCount > 0) {
-                is_32_ = new byte[cubeTextureFaceCount];
-                is_30_ = new byte[cubeTextureFaceCount];
+                textureTransU = new byte[cubeTextureFaceCount];
+                textureTransV = new byte[cubeTextureFaceCount];
             }
         }
         buf1.setOffset(vertexFlagsOffset);
@@ -1618,44 +1618,44 @@ public final class Model extends Renderable {
             while (i_95_ < textureTriangleCount) {
                 int i_96_;
                 if ((i_96_ = textureRenderTypes[i_92_] & 0xff) == 0) {
-                    is_75_[i_92_] = buf1.readUnsignedShort();
-                    is_76_[i_92_] = buf1.readUnsignedShort();
-                    is_77_[i_92_] = buf1.readUnsignedShort();
+                    textureTriangleVertex1[i_92_] = buf1.readUnsignedShort();
+                    textureTriangleVertex2[i_92_] = buf1.readUnsignedShort();
+                    textureTriangleVertex3[i_92_] = buf1.readUnsignedShort();
                 }
                 if (i_96_ == 1) {
-                    is_75_[i_92_] = buf2.readUnsignedShort();
-                    is_76_[i_92_] = buf2.readUnsignedShort();
-                    is_77_[i_92_] = buf2.readUnsignedShort();
-                    is_35_[i_92_] = buf3.readUnsignedShort();
-                    is_37_[i_92_] = buf3.readUnsignedShort();
-                    is_36_[i_92_] = buf3.readUnsignedShort();
-                    is_33_[i_92_] = buf4.readByte();
-                    is_34_[i_92_] = buf5.readByte();
-                    is_31_[i_92_] = buf6.readByte();
+                    textureTriangleVertex1[i_92_] = buf2.readUnsignedShort();
+                    textureTriangleVertex2[i_92_] = buf2.readUnsignedShort();
+                    textureTriangleVertex3[i_92_] = buf2.readUnsignedShort();
+                    textureScaleZ[i_92_] = buf3.readUnsignedShort();
+                    textureSpeed[i_92_] = buf3.readUnsignedShort();
+                    textureScaleX[i_92_] = buf3.readUnsignedShort();
+                    textureRotation[i_92_] = buf4.readByte();
+                    textureScaleY[i_92_] = buf5.readByte();
+                    textureDirection[i_92_] = buf6.readByte();
                 }
                 if (i_96_ == 2) {
-                    is_75_[i_92_] = buf2.readUnsignedShort();
-                    is_76_[i_92_] = buf2.readUnsignedShort();
-                    is_77_[i_92_] = buf2.readUnsignedShort();
-                    is_35_[i_92_] = buf3.readUnsignedShort();
-                    is_37_[i_92_] = buf3.readUnsignedShort();
-                    is_36_[i_92_] = buf3.readUnsignedShort();
-                    is_33_[i_92_] = buf4.readByte();
-                    is_34_[i_92_] = buf5.readByte();
-                    is_31_[i_92_] = buf6.readByte();
-                    is_32_[i_92_] = buf6.readByte();
-                    is_30_[i_92_] = buf6.readByte();
+                    textureTriangleVertex1[i_92_] = buf2.readUnsignedShort();
+                    textureTriangleVertex2[i_92_] = buf2.readUnsignedShort();
+                    textureTriangleVertex3[i_92_] = buf2.readUnsignedShort();
+                    textureScaleZ[i_92_] = buf3.readUnsignedShort();
+                    textureSpeed[i_92_] = buf3.readUnsignedShort();
+                    textureScaleX[i_92_] = buf3.readUnsignedShort();
+                    textureRotation[i_92_] = buf4.readByte();
+                    textureScaleY[i_92_] = buf5.readByte();
+                    textureDirection[i_92_] = buf6.readByte();
+                    textureTransU[i_92_] = buf6.readByte();
+                    textureTransV[i_92_] = buf6.readByte();
                 }
                 if (i_96_ == 3) {
-                    is_75_[i_92_] = buf2.readUnsignedShort();
-                    is_76_[i_92_] = buf2.readUnsignedShort();
-                    is_77_[i_92_] = buf2.readUnsignedShort();
-                    is_35_[i_92_] = buf3.readUnsignedShort();
-                    is_37_[i_92_] = buf3.readUnsignedShort();
-                    is_36_[i_92_] = buf3.readUnsignedShort();
-                    is_33_[i_92_] = buf4.readByte();
-                    is_34_[i_92_] = buf5.readByte();
-                    is_31_[i_92_] = buf6.readByte();
+                    textureTriangleVertex1[i_92_] = buf2.readUnsignedShort();
+                    textureTriangleVertex2[i_92_] = buf2.readUnsignedShort();
+                    textureTriangleVertex3[i_92_] = buf2.readUnsignedShort();
+                    textureScaleZ[i_92_] = buf3.readUnsignedShort();
+                    textureSpeed[i_92_] = buf3.readUnsignedShort();
+                    textureScaleX[i_92_] = buf3.readUnsignedShort();
+                    textureRotation[i_92_] = buf4.readByte();
+                    textureScaleY[i_92_] = buf5.readByte();
+                    textureDirection[i_92_] = buf6.readByte();
                 }
                 i_95_ = ++i_92_;
             }
