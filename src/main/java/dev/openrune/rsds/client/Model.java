@@ -635,80 +635,73 @@ public final class Model extends Renderable {
     }
 
     private Model(byte[] is, int junk) {
-        ModelHeader class_i = new ModelHeader();
-        if (is == null) {
-            class_i.vertexCount = 0;
-            class_i.triangleCount = 0;
-            class_i.textureTriangleCount = 0;
+        InputBuffer buf1 = new InputBuffer(is);
+        InputBuffer buf2 = new InputBuffer(is);
+        InputBuffer buf3 = new InputBuffer(is);
+        InputBuffer buf4 = new InputBuffer(is);
+        InputBuffer buf5 = new InputBuffer(is);
+        buf1.setOffset(is.length - 18);
+        this.vertexCount = buf1.readUnsignedShort();
+        this.triangleCount = buf1.readUnsignedShort();
+        this.textureTriangleCount = buf1.readUnsignedByte();
+        int hasTextures = buf1.readUnsignedByte();
+        int modelPriority = buf1.readUnsignedByte();
+        int hasFaceAlphas = buf1.readUnsignedByte();
+        int hasFaceSkins = buf1.readUnsignedByte();
+        int hasVertexSkins = buf1.readUnsignedByte();
+        int vertexXBufIndex = buf1.readUnsignedShort();
+        int vertexYBufIndex = buf1.readUnsignedShort();
+        int vertexZBufIndex = buf1.readUnsignedShort();
+        int triangleIndicesBufIndex = buf1.readUnsignedShort();
+        int position = 0;
+        int vertexFlagsOffset = position;
+        position += this.vertexCount;
+        int facesCompressTypeOffset = position;
+        position += this.triangleCount;
+        int facePrioritiesOffset = position;
+        if (modelPriority == 255) {
+            position += this.triangleCount;
         } else {
-            InputBuffer buf1 = new InputBuffer(is);
-            buf1.setOffset(is.length - 18);
-            class_i.aByteArray_442 = is;
-            class_i.vertexCount = buf1.readUnsignedShort();
-            class_i.triangleCount = buf1.readUnsignedShort();
-            class_i.textureTriangleCount = buf1.readUnsignedByte();
-            int hasTextures = buf1.readUnsignedByte();
-            int modelPriority = buf1.readUnsignedByte();
-            int hasFaceAlphas = buf1.readUnsignedByte();
-            int hasFaceSkins = buf1.readUnsignedByte();
-            int hasVertexSkins = buf1.readUnsignedByte();
-            int vertexXBufIndex = buf1.readUnsignedShort();
-            int vertexYBufIndex = buf1.readUnsignedShort();
-            int vertexZBufIndex = buf1.readUnsignedShort();
-            int triangleIndicesBufIndex = buf1.readUnsignedShort();
-            int position = 0;
-            class_i.vertexFlagsOffset = position;
-            position += class_i.vertexCount;
-            class_i.facesCompressTypeOffset = position;
-            position += class_i.triangleCount;
-            class_i.facePrioritiesOffset = position;
-            if (modelPriority == 255) {
-                position += class_i.triangleCount;
-            } else {
-                class_i.facePrioritiesOffset = -modelPriority - 1;
-            }
-            class_i.faceSkinsOffset = position;
-            if (hasFaceSkins == 1) {
-                position += class_i.triangleCount;
-            } else {
-                class_i.faceSkinsOffset = -1;
-            }
-            class_i.faceTypesOffset = position;
-            if (hasTextures == 1) {
-                position += class_i.triangleCount;
-            } else {
-                class_i.faceTypesOffset = -1;
-            }
-            class_i.vertexSkinsOffset = position;
-            if (hasVertexSkins == 1) {
-                position += class_i.vertexCount;
-            } else {
-                class_i.vertexSkinsOffset = -1;
-            }
-            class_i.faceAlphasOffset = position;
-            if (hasFaceAlphas == 1) {
-                position += class_i.triangleCount;
-            } else {
-                class_i.faceAlphasOffset = -1;
-            }
-            class_i.faceIndicesOffset = position;
-            position += triangleIndicesBufIndex;
-            class_i.faceColorsOffset = position;
-            position += class_i.triangleCount * 2;
-            class_i.faceMappingsOffset = position;
-            position += class_i.textureTriangleCount * 6;
-            class_i.vertexXOffsetOffset = position;
-            position += vertexXBufIndex;
-            class_i.vertexYOffsetOffset = position;
-            position += vertexYBufIndex;
-            class_i.vertexZOffsetOffset = position;
-            position += vertexZBufIndex;
+            facePrioritiesOffset = -modelPriority - 1;
         }
+        int faceSkinsOffset = position;
+        if (hasFaceSkins == 1) {
+            position += this.triangleCount;
+        } else {
+            faceSkinsOffset = -1;
+        }
+        int faceTypesOffset = position;
+        if (hasTextures == 1) {
+            position += this.triangleCount;
+        } else {
+            faceTypesOffset = -1;
+        }
+        int vertexSkinsOffset = position;
+        if (hasVertexSkins == 1) {
+            position += this.vertexCount;
+        } else {
+            vertexSkinsOffset = -1;
+        }
+        int faceAlphasOffset = position;
+        if (hasFaceAlphas == 1) {
+            position += this.triangleCount;
+        } else {
+            faceAlphasOffset = -1;
+        }
+        int faceIndicesOffset = position;
+        position += triangleIndicesBufIndex;
+        int faceColorsOffset = position;
+        position += this.triangleCount * 2;
+        int faceMappingsOffset = position;
+        position += this.textureTriangleCount * 6;
+        int vertexXOffsetOffset = position;
+        position += vertexXBufIndex;
+        int vertexYOffsetOffset = position;
+        position += vertexYBufIndex;
+        int vertexZOffsetOffset = position;
+        position += vertexZBufIndex;
 
         aBoolean_217 = false;
-        vertexCount = class_i.vertexCount;
-        triangleCount = class_i.triangleCount;
-        textureTriangleCount = class_i.textureTriangleCount;
         vertexPositionsX = new int[vertexCount];
         vertexPositionsY = new int[vertexCount];
         vertexPositionsZ = new int[vertexCount];
@@ -718,45 +711,40 @@ public final class Model extends Renderable {
         textureTriangleVertex1 = new int[textureTriangleCount];
         textureTriangleVertex2 = new int[textureTriangleCount];
         textureTriangleVertex3 = new int[textureTriangleCount];
-        if (class_i.vertexSkinsOffset >= 0) {
+        if (vertexSkinsOffset >= 0) {
             vertexSkins = new int[vertexCount];
         }
-        if (class_i.faceTypesOffset >= 0) {
+        if (faceTypesOffset >= 0) {
             triangleRenderTypes = new int[triangleCount];
         }
-        if (class_i.facePrioritiesOffset >= 0) {
+        if (facePrioritiesOffset >= 0) {
             triangleRenderPriorities = new int[triangleCount];
         } else {
-            anInt_213 = -class_i.facePrioritiesOffset - 1;
+            anInt_213 = -facePrioritiesOffset - 1;
         }
-        if (class_i.faceAlphasOffset >= 0) {
+        if (faceAlphasOffset >= 0) {
             triangleAlphas = new int[triangleCount];
         }
-        if (class_i.faceSkinsOffset >= 0) {
+        if (faceSkinsOffset >= 0) {
             triangleSkins = new int[triangleCount];
         }
         modelColors = new int[triangleCount];
-        InputBuffer buf1 = new InputBuffer(class_i.aByteArray_442);
-        buf1.setOffset(class_i.vertexFlagsOffset);
-        InputBuffer buf2 = new InputBuffer(class_i.aByteArray_442);
-        buf2.setOffset(class_i.vertexXOffsetOffset);
-        InputBuffer buf3 = new InputBuffer(class_i.aByteArray_442);
-        buf3.setOffset(class_i.vertexYOffsetOffset);
-        InputBuffer buf4 = new InputBuffer(class_i.aByteArray_442);
-        buf4.setOffset(class_i.vertexZOffsetOffset);
-        InputBuffer buf5 = new InputBuffer(class_i.aByteArray_442);
-        buf5.setOffset(class_i.vertexSkinsOffset);
+        buf1.setOffset(vertexFlagsOffset);
+        buf2.setOffset(vertexXOffsetOffset);
+        buf3.setOffset(vertexYOffsetOffset);
+        buf4.setOffset(vertexZOffsetOffset);
+        buf5.setOffset(vertexSkinsOffset);
         readVertexPositions(buf1, buf2, buf3, buf4, buf5);
-        buf1.setOffset(class_i.faceColorsOffset);
-        buf2.setOffset(class_i.faceTypesOffset);
-        buf3.setOffset(class_i.facePrioritiesOffset);
-        buf4.setOffset(class_i.faceAlphasOffset);
-        buf5.setOffset(class_i.faceSkinsOffset);
+        buf1.setOffset(faceColorsOffset);
+        buf2.setOffset(faceTypesOffset);
+        buf3.setOffset(facePrioritiesOffset);
+        buf4.setOffset(faceAlphasOffset);
+        buf5.setOffset(faceSkinsOffset);
         readUnversionedTriangleInfo(buf1, buf2, buf3, buf4, buf5);
-        buf1.setOffset(class_i.faceIndicesOffset);
-        buf2.setOffset(class_i.facesCompressTypeOffset);
+        buf1.setOffset(faceIndicesOffset);
+        buf2.setOffset(facesCompressTypeOffset);
         readTriangleVertices(buf1, buf2);
-        buf1.setOffset(class_i.faceMappingsOffset);
+        buf1.setOffset(faceMappingsOffset);
         readUnversionedTextureVertices(buf1);
     }
 
