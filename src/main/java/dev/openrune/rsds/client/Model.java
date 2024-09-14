@@ -601,43 +601,7 @@ public final class Model extends Renderable {
             buf5.setOffset(faceSkinsOffset);
             buf6.setOffset(faceMaterialsOffset);
             buf7.setOffset(faceTextureIndicesOffset);
-            {
-                int index;
-                int carat = index = 0;
-                while (carat < triangleCount) {
-                    modelColors[index] = buf1.readUnsignedShort();
-                    if (footerFlags == 1) {
-                        triangleRenderTypes[index] = buf2.readByte();
-                        if (triangleRenderTypes[index] == 2) {
-                            modelColors[index] = 65535;
-                        }
-                        triangleRenderTypes[index] = 0;
-                    }
-                    if (modelPriority == 255) {
-                        triangleRenderPriorities[index] = buf3.readByte();
-                    }
-                    if (hasFaceAlphas == 1) {
-                        triangleAlphas[index] = buf4.readByte();
-                        if (triangleAlphas[index] < 0) {
-                            triangleAlphas[index] = triangleAlphas[index] + 256;
-                        }
-                    }
-                    if (hasFaceSkins == 1) {
-                        triangleSkins[index] = buf5.readUnsignedByte();
-                    }
-                    if (hasTextures == 1) {
-                        triangleTextures[index] = (short) (buf6.readUnsignedShort() - 1);
-                    }
-                    if (textureCoordinates != null) {
-                        if (triangleTextures[index] != -1) {
-                            textureCoordinates[index] = (byte) (buf7.readUnsignedByte() - 1);
-                        } else {
-                            textureCoordinates[index] = (byte) -1;
-                        }
-                    }
-                    carat = ++index;
-                }
-            }
+            readVersionedTriangleInfo(hasTextures, modelPriority, hasFaceAlphas, hasFaceSkins, footerFlags, buf1, buf2, buf3, buf4, buf5, buf6, buf7, textureCoordinates, triangleTextures);
             buf1.setOffset(faceIndicesOffset);
             buf2.setOffset(faceCompressTypeOffset);
             readTriangleVertices(buf1, buf2);
@@ -1566,43 +1530,7 @@ public final class Model extends Renderable {
         buf5.setOffset(faceSkinsOffset);
         buf6.setOffset(faceMaterialsOffset);
         buf7.setOffset(faceTextureIndicesOffset);
-        {
-            int index;
-            int carat = index = 0;
-            while (carat < triangleCount) {
-                modelColors[index] = buf1.readUnsignedShort();
-                if (footerFlags == 1) {
-                    triangleRenderTypes[index] = buf2.readByte();
-                    if (triangleRenderTypes[index] == 2) {
-                        modelColors[index] = 65535;
-                    }
-                    triangleRenderTypes[index] = 0;
-                }
-                if (modelPriority == 255) {
-                    triangleRenderPriorities[index] = buf3.readByte();
-                }
-                if (hasFaceAlphas == 1) {
-                    triangleAlphas[index] = buf4.readByte();
-                    if (triangleAlphas[index] < 0) {
-                        triangleAlphas[index] = triangleAlphas[index] + 256;
-                    }
-                }
-                if (hasFaceSkins == 1) {
-                    triangleSkins[index] = buf5.readUnsignedByte();
-                }
-                if (hasTextures == 1) {
-                    triangleTextures[index] = (short) (buf6.readUnsignedShort() - 1);
-                }
-                if (textureCoordinates != null) {
-                    if (triangleTextures[index] != -1) {
-                        textureCoordinates[index] = (byte) (buf7.readUnsignedByte() - 1);
-                    } else {
-                        textureCoordinates[index] = (byte) -1;
-                    }
-                }
-                carat = ++index;
-            }
-        }
+        readVersionedTriangleInfo(hasTextures, modelPriority, hasFaceAlphas, hasFaceSkins, footerFlags, buf1, buf2, buf3, buf4, buf5, buf6, buf7, textureCoordinates, triangleTextures);
         buf1.setOffset(faceIndicesOffset);
         buf2.setOffset(faceCompressTypeOffset);
         readTriangleVertices(buf1, buf2);
@@ -1667,6 +1595,44 @@ public final class Model extends Renderable {
                 triangleRenderPriorities[i_92_] = modelPriority;
                 i_97_ = ++i_92_;
             }
+        }
+    }
+
+    private void readVersionedTriangleInfo(int hasTextures, int modelPriority, int hasFaceAlphas, int hasFaceSkins, int footerFlags, InputBuffer buf1, InputBuffer buf2, InputBuffer buf3, InputBuffer buf4, InputBuffer buf5, InputBuffer buf6, InputBuffer buf7, byte[] textureCoordinates, short[] triangleTextures) {
+        int index;
+        int carat = index = 0;
+        while (carat < triangleCount) {
+            modelColors[index] = buf1.readUnsignedShort();
+            if (footerFlags == 1) {
+                triangleRenderTypes[index] = buf2.readByte();
+                if (triangleRenderTypes[index] == 2) {
+                    modelColors[index] = 65535;
+                }
+                triangleRenderTypes[index] = 0;
+            }
+            if (modelPriority == 255) {
+                triangleRenderPriorities[index] = buf3.readByte();
+            }
+            if (hasFaceAlphas == 1) {
+                triangleAlphas[index] = buf4.readByte();
+                if (triangleAlphas[index] < 0) {
+                    triangleAlphas[index] = triangleAlphas[index] + 256;
+                }
+            }
+            if (hasFaceSkins == 1) {
+                triangleSkins[index] = buf5.readUnsignedByte();
+            }
+            if (hasTextures == 1) {
+                triangleTextures[index] = (short) (buf6.readUnsignedShort() - 1);
+            }
+            if (textureCoordinates != null) {
+                if (triangleTextures[index] != -1) {
+                    textureCoordinates[index] = (byte) (buf7.readUnsignedByte() - 1);
+                } else {
+                    textureCoordinates[index] = (byte) -1;
+                }
+            }
+            carat = ++index;
         }
     }
 
