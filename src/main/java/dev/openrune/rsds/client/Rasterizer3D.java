@@ -8,10 +8,10 @@ public class Rasterizer3D extends Rasterizer {
     private static boolean[] aBooleanArray_142;
     private static int[] anIntArray_120;
     public static int[] cos;
-    private static int[] anIntArray_124;
-    public static int[] anIntArray_129;
+    private static int[] reciprocal15;
+    public static int[] palette;
     public static int[] anIntArray_131;
-    public static final int[] anIntArray_133;
+    public static final int[] reciprocal16;
     public static int[] anIntArray_134;
     public static int[] anIntArray_136;
     public static int[] sin;
@@ -34,21 +34,21 @@ public class Rasterizer3D extends Rasterizer {
         anIntArray_120 = new int[50];
         anIntArrayArray_127 = new int[50][];
         anIntArray_131 = new int[50];
-        anIntArray_129 = new int[65536];
+        palette = new int[65536];
         anIntArrayArray_143 = new int[50][];
-        anIntArray_124 = new int[512];
-        anIntArray_133 = new int[2048];
+        reciprocal15 = new int[512];
+        reciprocal16 = new int[2048];
         sin = new int[2048];
         cos = new int[2048];
         int i_27_;
         int i = i_27_ = 1;
         while (i < 512) {
-            anIntArray_124[i_27_] = 32768 / i_27_;
+            reciprocal15[i_27_] = 32768 / i_27_;
             i = ++i_27_;
         }
         int i_28_ = i_27_ = 1;
         while (i_28_ < 2048) {
-            anIntArray_133[i_27_] = 65536 / i_27_;
+            reciprocal16[i_27_] = 65536 / i_27_;
             i_28_ = ++i_27_;
         }
         int i_29_ = i_27_ = 0;
@@ -173,7 +173,7 @@ public class Rasterizer3D extends Rasterizer {
                         + i_17_, d)) == 0) {
                     i_18_ = 1;
                 }
-                anIntArray_129[i++] = i_18_;
+                palette[i++] = i_18_;
                 i_4_ = ++i_5_;
             }
             i_0_ = ++i_1_;
@@ -234,7 +234,7 @@ public class Rasterizer3D extends Rasterizer {
             } else {
                 if (i_41_ - i_40_ > 7) {
                     i_52_ = i_41_ - i_40_ >> 3;
-                    i_53_ = (i_43_ - i_42_) * anIntArray_124[i_52_] >> 6;
+                    i_53_ = (i_43_ - i_42_) * reciprocal15[i_52_] >> 6;
                 } else {
                     i_52_ = 0;
                     i_53_ = 0;
@@ -643,14 +643,14 @@ public class Rasterizer3D extends Rasterizer {
                 }
                 i += i_85_;
                 if ((i_89_ = i_86_ - i_85_ >> 2) > 0) {
-                    i_90_ = (i_88_ - i_87_) * anIntArray_124[i_89_] >> 15;
+                    i_90_ = (i_88_ - i_87_) * reciprocal15[i_89_] >> 15;
                 } else {
                     i_90_ = 0;
                 }
             }
             if (anInt_126 == 0) {
                 for (i_89_--; i_89_ >= 0; i_89_--) {
-                    int i_91_ = anIntArray_129[i_87_ >> 8];
+                    int i_91_ = palette[i_87_ >> 8];
                     i_87_ += i_90_;
                     is[i++] = i_91_;
                     is[i++] = i_91_;
@@ -658,7 +658,7 @@ public class Rasterizer3D extends Rasterizer {
                     is[i++] = i_91_;
                 }
                 if ((i_89_ = i_86_ - i_85_ & 0x3) > 0) {
-                    int i_92_ = anIntArray_129[i_87_ >> 8];
+                    int i_92_ = palette[i_87_ >> 8];
                     do {
                         is[i++] = i_92_;
                     } while (--i_89_ > 0);
@@ -667,7 +667,7 @@ public class Rasterizer3D extends Rasterizer {
                 int i_93_ = anInt_126;
                 int i_94_ = 256 - anInt_126;
                 while (--i_89_ >= 0) {
-                    int i_95_ = anIntArray_129[i_87_ >> 8];
+                    int i_95_ = palette[i_87_ >> 8];
                     i_87_ += i_90_;
                     i_95_ = ((i_95_ & 0xff00ff) * i_94_ >> 8 & 0xff00ff)
                             + ((i_95_ & 0xff00) * i_94_ >> 8 & 0xff00);
@@ -704,7 +704,7 @@ public class Rasterizer3D extends Rasterizer {
                     }
                 }
                 if ((i_89_ = i_86_ - i_85_ & 0x3) > 0) {
-                    int i_96_ = (((i_96_ = anIntArray_129[i_87_ >> 8]) & 0xff00ff)
+                    int i_96_ = (((i_96_ = palette[i_87_ >> 8]) & 0xff00ff)
                             * i_94_ >> 8 & 0xff00ff)
                             + ((i_96_ & 0xff00) * i_94_ >> 8 & 0xff00);
                     if (aBoolean_125) {
@@ -741,14 +741,14 @@ public class Rasterizer3D extends Rasterizer {
             int i_98_ = i_86_ - i_85_;
             if (anInt_126 == 0) {
                 do {
-                    is[i++] = anIntArray_129[i_87_ >> 8];
+                    is[i++] = palette[i_87_ >> 8];
                     i_87_ += i_97_;
                 } while (--i_98_ > 0);
             } else {
                 int i_99_ = anInt_126;
                 int i_100_ = 256 - anInt_126;
                 do {
-                    int i_101_ = anIntArray_129[i_87_ >> 8];
+                    int i_101_ = palette[i_87_ >> 8];
                     i_87_ += i_97_;
                     i_101_ = ((i_101_ & 0xff00ff) * i_100_ >> 8 & 0xff00ff)
                             + ((i_101_ & 0xff00) * i_100_ >> 8 & 0xff00);
@@ -2226,8 +2226,8 @@ public class Rasterizer3D extends Rasterizer {
     }
 
     public static void method63() {
-        anIntArray_124 = null;
-        anIntArray_124 = null;
+        reciprocal15 = null;
+        reciprocal15 = null;
         sin = null;
         cos = null;
         anIntArray_134 = null;
@@ -2236,7 +2236,7 @@ public class Rasterizer3D extends Rasterizer {
         anIntArrayArray_138 = null;
         anIntArrayArray_127 = null;
         anIntArray_131 = null;
-        anIntArray_129 = null;
+        palette = null;
         anIntArrayArray_143 = null;
     }
 
