@@ -16,35 +16,35 @@ public final class Model extends Renderable {
     static int[] anIntArray_154;
     private static int[] tmpPriorityFaceCount;
     private static int[] vertexViewSpaceY;
-    private static int[] anIntArray_161;
+    private static int[] tmpFaceAlpha;
     public static int[] anIntArray_164;
-    private static int[] anIntArray_169;
+    private static int[] tmpVertexZ;
     private static int[] tmpPriorityDepthSum;
     private static int[] tmpPriority11FaceDepth;
-    private static final int[] anIntArray_180;
-    private static final int[] anIntArray_187;
+    private static final int[] clippedY;
+    private static final int[] clippedColor;
     private static int[] vertexViewSpaceX;
-    private static int[] anIntArray_193 = new int[2000];
+    private static int[] tmpVertexX = new int[2000];
     private static int[] vertexViewSpaceZ;
     private static int[] vertexScreenY;
     private static int[] tmpDepthFaceCount;
-    private static int[] anIntArray_202 = new int[2000];
+    private static int[] tmpVertexY = new int[2000];
     private static int[] tmpPriority10FaceDepth;
     public static final int[] pickedBitsets;
     private static int[] vertexScreenZ;
-    private static final int[] anIntArray_214;
+    private static final int[] clippedX;
     public static boolean aBoolean_212;
-    private static int anInt_157;
+    private static int baseY;
     public static int anInt_162;
-    private static int anInt_167;
+    private static int baseZ;
     public static int anInt_176;
     public static int pickedCount;
-    private static int anInt_192;
+    private static int baseX;
     public static final Model model = new Model();
 
     static {
-        anIntArray_169 = new int[2000];
-        anIntArray_161 = new int[2000];
+        tmpVertexZ = new int[2000];
+        tmpFaceAlpha = new int[2000];
         faceClippedX = new boolean[4096];
         faceNearClipped = new boolean[4096];
         vertexScreenX = new int[4096];
@@ -60,12 +60,12 @@ public final class Model extends Renderable {
         tmpPriority10FaceDepth = new int[2000];
         tmpPriority11FaceDepth = new int[2000];
         tmpPriorityDepthSum = new int[12];
-        anIntArray_214 = new int[10];
-        anIntArray_180 = new int[10];
-        anIntArray_187 = new int[10];
+        clippedX = new int[10];
+        clippedY = new int[10];
+        clippedColor = new int[10];
         pickedBitsets = new int[1000];
-        anIntArray_150 = Rasterizer3D.anIntArray_137;
-        anIntArray_164 = Rasterizer3D.anIntArray_121;
+        anIntArray_150 = Rasterizer3D.sin;
+        anIntArray_164 = Rasterizer3D.cos;
         anIntArray_154 = Rasterizer3D.anIntArray_129;
         anIntArray_151 = Rasterizer3D.anIntArray_133;
     }
@@ -88,7 +88,7 @@ public final class Model extends Renderable {
     }
 
     public int[][] anIntArrayArray_173;
-    public int[][] anIntArrayArray_209;
+    public int[][] labelVertices;
     public int[] triangleVertex2;
     private int[] triangleSkins;
     private int[] textureTriangleVertex2;
@@ -1173,17 +1173,17 @@ public final class Model extends Renderable {
                 }
                 i_332_ = ++i_333_;
             }
-            anIntArrayArray_209 = new int[i + 1][];
+            labelVertices = new int[i + 1][];
             int i_335_ = i_333_ = 0;
             while (i_335_ <= i) {
-                anIntArrayArray_209[i_333_] = new int[is[i_333_]];
+                labelVertices[i_333_] = new int[is[i_333_]];
                 is[i_333_] = 0;
                 i_335_ = ++i_333_;
             }
             int i_336_ = i_333_ = 0;
             while (i_336_ < vertexCount) {
                 int i_337_ = vertexSkins[i_333_];
-                anIntArrayArray_209[i_337_][is[i_337_]++] = i_333_;
+                labelVertices[i_337_][is[i_337_]++] = i_333_;
                 i_336_ = ++i_333_;
             }
             vertexSkins = null;
@@ -1747,18 +1747,18 @@ public final class Model extends Renderable {
         }
     }
 
-    public void void_method69(Model var_a_sub_46_164_, boolean bool) {
+    public void set(Model var_a_sub_46_164_, boolean bool) {
         vertexCount = var_a_sub_46_164_.vertexCount;
         triangleCount = var_a_sub_46_164_.triangleCount;
         textureTriangleCount = var_a_sub_46_164_.textureTriangleCount;
-        if (anIntArray_193.length < vertexCount) {
-            anIntArray_193 = new int[vertexCount + 100];
-            anIntArray_202 = new int[vertexCount + 100];
-            anIntArray_169 = new int[vertexCount + 100];
+        if (tmpVertexX.length < vertexCount) {
+            tmpVertexX = new int[vertexCount + 100];
+            tmpVertexY = new int[vertexCount + 100];
+            tmpVertexZ = new int[vertexCount + 100];
         }
-        vertexPositionsX = anIntArray_193;
-        vertexPositionsY = anIntArray_202;
-        vertexPositionsZ = anIntArray_169;
+        vertexPositionsX = tmpVertexX;
+        vertexPositionsY = tmpVertexY;
+        vertexPositionsZ = tmpVertexZ;
         int i_165_;
         int i = i_165_ = 0;
         while (i < vertexCount) {
@@ -1770,10 +1770,10 @@ public final class Model extends Renderable {
         if (bool) {
             triangleAlphas = var_a_sub_46_164_.triangleAlphas;
         } else {
-            if (anIntArray_161.length < triangleCount) {
-                anIntArray_161 = new int[triangleCount + 100];
+            if (tmpFaceAlpha.length < triangleCount) {
+                tmpFaceAlpha = new int[triangleCount + 100];
             }
-            triangleAlphas = anIntArray_161;
+            triangleAlphas = tmpFaceAlpha;
             if (var_a_sub_46_164_.triangleAlphas == null) {
                 int i_166_ = i_165_ = 0;
                 while (i_166_ < triangleCount) {
@@ -1790,7 +1790,7 @@ public final class Model extends Renderable {
         triangleRenderPriorities = var_a_sub_46_164_.triangleRenderPriorities;
         anInt_213 = var_a_sub_46_164_.anInt_213;
         anIntArrayArray_173 = var_a_sub_46_164_.anIntArrayArray_173;
-        anIntArrayArray_209 = var_a_sub_46_164_.anIntArrayArray_209;
+        labelVertices = var_a_sub_46_164_.labelVertices;
         triangleVertex1 = var_a_sub_46_164_.triangleVertex1;
         triangleVertex2 = var_a_sub_46_164_.triangleVertex2;
         triangleVertex3 = var_a_sub_46_164_.triangleVertex3;
@@ -1829,116 +1829,116 @@ public final class Model extends Renderable {
         int i_285_ = vertexViewSpaceZ[i_282_];
         int i_286_ = vertexViewSpaceZ[i_283_];
         if (i_284_ >= 50) {
-            anIntArray_214[i_280_] = vertexScreenX[i_281_];
-            anIntArray_180[i_280_] = vertexScreenY[i_281_];
-            anIntArray_187[i_280_++] = anIntArray_182[i];
+            clippedX[i_280_] = vertexScreenX[i_281_];
+            clippedY[i_280_] = vertexScreenY[i_281_];
+            clippedColor[i_280_++] = anIntArray_182[i];
         } else {
             int i_287_ = vertexViewSpaceX[i_281_];
             int i_288_ = vertexViewSpaceY[i_281_];
             int i_289_ = anIntArray_182[i];
             if (i_286_ >= 50) {
                 int i_290_ = (50 - i_284_) * anIntArray_151[i_286_ - i_284_];
-                anIntArray_214[i_280_] = i_278_
+                clippedX[i_280_] = i_278_
                         + (i_287_
                         + ((vertexViewSpaceX[i_283_] - i_287_) * i_290_ >> 16) << 9)
                         / 50;
-                anIntArray_180[i_280_] = i_279_
+                clippedY[i_280_] = i_279_
                         + (i_288_
                         + ((vertexViewSpaceY[i_283_] - i_288_) * i_290_ >> 16) << 9)
                         / 50;
-                anIntArray_187[i_280_++] = i_289_
+                clippedColor[i_280_++] = i_289_
                         + ((anIntArray_171[i] - i_289_) * i_290_ >> 16);
             }
             if (i_285_ >= 50) {
                 int i_291_ = (50 - i_284_) * anIntArray_151[i_285_ - i_284_];
-                anIntArray_214[i_280_] = i_278_
+                clippedX[i_280_] = i_278_
                         + (i_287_
                         + ((vertexViewSpaceX[i_282_] - i_287_) * i_291_ >> 16) << 9)
                         / 50;
-                anIntArray_180[i_280_] = i_279_
+                clippedY[i_280_] = i_279_
                         + (i_288_
                         + ((vertexViewSpaceY[i_282_] - i_288_) * i_291_ >> 16) << 9)
                         / 50;
-                anIntArray_187[i_280_++] = i_289_
+                clippedColor[i_280_++] = i_289_
                         + ((anIntArray_156[i] - i_289_) * i_291_ >> 16);
             }
         }
         if (i_285_ >= 50) {
-            anIntArray_214[i_280_] = vertexScreenX[i_282_];
-            anIntArray_180[i_280_] = vertexScreenY[i_282_];
-            anIntArray_187[i_280_++] = anIntArray_156[i];
+            clippedX[i_280_] = vertexScreenX[i_282_];
+            clippedY[i_280_] = vertexScreenY[i_282_];
+            clippedColor[i_280_++] = anIntArray_156[i];
         } else {
             int i_292_ = vertexViewSpaceX[i_282_];
             int i_293_ = vertexViewSpaceY[i_282_];
             int i_294_ = anIntArray_156[i];
             if (i_284_ >= 50) {
                 int i_295_ = (50 - i_285_) * anIntArray_151[i_284_ - i_285_];
-                anIntArray_214[i_280_] = i_278_
+                clippedX[i_280_] = i_278_
                         + (i_292_
                         + ((vertexViewSpaceX[i_281_] - i_292_) * i_295_ >> 16) << 9)
                         / 50;
-                anIntArray_180[i_280_] = i_279_
+                clippedY[i_280_] = i_279_
                         + (i_293_
                         + ((vertexViewSpaceY[i_281_] - i_293_) * i_295_ >> 16) << 9)
                         / 50;
-                anIntArray_187[i_280_++] = i_294_
+                clippedColor[i_280_++] = i_294_
                         + ((anIntArray_182[i] - i_294_) * i_295_ >> 16);
             }
             if (i_286_ >= 50) {
                 int i_296_ = (50 - i_285_) * anIntArray_151[i_286_ - i_285_];
-                anIntArray_214[i_280_] = i_278_
+                clippedX[i_280_] = i_278_
                         + (i_292_
                         + ((vertexViewSpaceX[i_283_] - i_292_) * i_296_ >> 16) << 9)
                         / 50;
-                anIntArray_180[i_280_] = i_279_
+                clippedY[i_280_] = i_279_
                         + (i_293_
                         + ((vertexViewSpaceY[i_283_] - i_293_) * i_296_ >> 16) << 9)
                         / 50;
-                anIntArray_187[i_280_++] = i_294_
+                clippedColor[i_280_++] = i_294_
                         + ((anIntArray_171[i] - i_294_) * i_296_ >> 16);
             }
         }
         if (i_286_ >= 50) {
-            anIntArray_214[i_280_] = vertexScreenX[i_283_];
-            anIntArray_180[i_280_] = vertexScreenY[i_283_];
-            anIntArray_187[i_280_++] = anIntArray_171[i];
+            clippedX[i_280_] = vertexScreenX[i_283_];
+            clippedY[i_280_] = vertexScreenY[i_283_];
+            clippedColor[i_280_++] = anIntArray_171[i];
         } else {
             int i_297_ = vertexViewSpaceX[i_283_];
             int i_298_ = vertexViewSpaceY[i_283_];
             int i_299_ = anIntArray_171[i];
             if (i_285_ >= 50) {
                 int i_300_ = (50 - i_286_) * anIntArray_151[i_285_ - i_286_];
-                anIntArray_214[i_280_] = i_278_
+                clippedX[i_280_] = i_278_
                         + (i_297_
                         + ((vertexViewSpaceX[i_282_] - i_297_) * i_300_ >> 16) << 9)
                         / 50;
-                anIntArray_180[i_280_] = i_279_
+                clippedY[i_280_] = i_279_
                         + (i_298_
                         + ((vertexViewSpaceY[i_282_] - i_298_) * i_300_ >> 16) << 9)
                         / 50;
-                anIntArray_187[i_280_++] = i_299_
+                clippedColor[i_280_++] = i_299_
                         + ((anIntArray_156[i] - i_299_) * i_300_ >> 16);
             }
             if (i_284_ >= 50) {
                 int i_301_ = (50 - i_286_) * anIntArray_151[i_284_ - i_286_];
-                anIntArray_214[i_280_] = i_278_
+                clippedX[i_280_] = i_278_
                         + (i_297_
                         + ((vertexViewSpaceX[i_281_] - i_297_) * i_301_ >> 16) << 9)
                         / 50;
-                anIntArray_180[i_280_] = i_279_
+                clippedY[i_280_] = i_279_
                         + (i_298_
                         + ((vertexViewSpaceY[i_281_] - i_298_) * i_301_ >> 16) << 9)
                         / 50;
-                anIntArray_187[i_280_++] = i_299_
+                clippedColor[i_280_++] = i_299_
                         + ((anIntArray_182[i] - i_299_) * i_301_ >> 16);
             }
         }
-        int i_302_ = anIntArray_214[0];
-        int i_303_ = anIntArray_214[1];
-        int i_304_ = anIntArray_214[2];
-        int i_305_ = anIntArray_180[0];
-        int i_306_ = anIntArray_180[1];
-        int i_307_ = anIntArray_180[2];
+        int i_302_ = clippedX[0];
+        int i_303_ = clippedX[1];
+        int i_304_ = clippedX[2];
+        int i_305_ = clippedY[0];
+        int i_306_ = clippedY[1];
+        int i_307_ = clippedY[2];
         if ((i_302_ - i_303_) * (i_307_ - i_306_) - (i_305_ - i_306_)
                 * (i_304_ - i_303_) > 0) {
             Rasterizer3D.aBoolean_128 = false;
@@ -1957,8 +1957,8 @@ public final class Model extends Renderable {
                 }
                 if (i_308_ == 0) {
                     Rasterizer3D.void_method58(i_305_, i_306_, i_307_, i_302_,
-                            i_303_, i_304_, anIntArray_187[0],
-                            anIntArray_187[1], anIntArray_187[2]);
+                            i_303_, i_304_, clippedColor[0],
+                            clippedColor[1], clippedColor[2]);
                 } else if (i_308_ == 1) {
                     Rasterizer3D.method60(i_305_, i_306_, i_307_, i_302_,
                             i_303_, i_304_, anIntArray_154[anIntArray_182[i]]);
@@ -1968,8 +1968,8 @@ public final class Model extends Renderable {
                     int i_311_ = textureTriangleVertex2[i_309_];
                     int i_312_ = textureTriangleVertex3[i_309_];
                     Rasterizer3D.void_method59(i_305_, i_306_, i_307_, i_302_,
-                            i_303_, i_304_, anIntArray_187[0],
-                            anIntArray_187[1], anIntArray_187[2],
+                            i_303_, i_304_, clippedColor[0],
+                            clippedColor[1], clippedColor[2],
                             vertexViewSpaceX[i_310_], vertexViewSpaceX[i_311_],
                             vertexViewSpaceX[i_312_], vertexViewSpaceY[i_310_],
                             vertexViewSpaceY[i_311_], vertexViewSpaceY[i_312_],
@@ -1995,8 +1995,8 @@ public final class Model extends Renderable {
                         || i_302_ > Rasterizer.boundX
                         || i_303_ > Rasterizer.boundX
                         || i_304_ > Rasterizer.boundX
-                        || anIntArray_214[3] < 0
-                        || anIntArray_214[3] > Rasterizer.boundX) {
+                        || clippedX[3] < 0
+                        || clippedX[3] > Rasterizer.boundX) {
                     Rasterizer3D.aBoolean_128 = true;
                 }
                 int i_317_;
@@ -2007,35 +2007,35 @@ public final class Model extends Renderable {
                 }
                 if (i_317_ == 0) {
                     Rasterizer3D.void_method58(i_305_, i_306_, i_307_, i_302_,
-                            i_303_, i_304_, anIntArray_187[0],
-                            anIntArray_187[1], anIntArray_187[2]);
+                            i_303_, i_304_, clippedColor[0],
+                            clippedColor[1], clippedColor[2]);
                     Rasterizer3D.void_method58(i_305_, i_307_,
-                            anIntArray_180[3], i_302_, i_304_,
-                            anIntArray_214[3], anIntArray_187[0],
-                            anIntArray_187[2], anIntArray_187[3]);
+                            clippedY[3], i_302_, i_304_,
+                            clippedX[3], clippedColor[0],
+                            clippedColor[2], clippedColor[3]);
                 } else if (i_317_ == 1) {
                     int i_318_ = anIntArray_154[anIntArray_182[i]];
                     Rasterizer3D.method60(i_305_, i_306_, i_307_, i_302_,
                             i_303_, i_304_, i_318_);
-                    Rasterizer3D.method60(i_305_, i_307_, anIntArray_180[3],
-                            i_302_, i_304_, anIntArray_214[3], i_318_);
+                    Rasterizer3D.method60(i_305_, i_307_, clippedY[3],
+                            i_302_, i_304_, clippedX[3], i_318_);
                 } else if (i_317_ == 2) {
                     int i_319_ = triangleRenderTypes[i] >> 2;
                     int i_320_ = textureTriangleVertex1[i_319_];
                     int i_321_ = textureTriangleVertex2[i_319_];
                     int i_322_ = textureTriangleVertex3[i_319_];
                     Rasterizer3D.void_method59(i_305_, i_306_, i_307_, i_302_,
-                            i_303_, i_304_, anIntArray_187[0],
-                            anIntArray_187[1], anIntArray_187[2],
+                            i_303_, i_304_, clippedColor[0],
+                            clippedColor[1], clippedColor[2],
                             vertexViewSpaceX[i_320_], vertexViewSpaceX[i_321_],
                             vertexViewSpaceX[i_322_], vertexViewSpaceY[i_320_],
                             vertexViewSpaceY[i_321_], vertexViewSpaceY[i_322_],
                             vertexViewSpaceZ[i_320_], vertexViewSpaceZ[i_321_],
                             vertexViewSpaceZ[i_322_], modelColors[i]);
                     Rasterizer3D.void_method59(i_305_, i_307_,
-                            anIntArray_180[3], i_302_, i_304_,
-                            anIntArray_214[3], anIntArray_187[0],
-                            anIntArray_187[2], anIntArray_187[3],
+                            clippedY[3], i_302_, i_304_,
+                            clippedX[3], clippedColor[0],
+                            clippedColor[2], clippedColor[3],
                             vertexViewSpaceX[i_320_], vertexViewSpaceX[i_321_],
                             vertexViewSpaceX[i_322_], vertexViewSpaceY[i_320_],
                             vertexViewSpaceY[i_321_], vertexViewSpaceY[i_322_],
@@ -2055,8 +2055,8 @@ public final class Model extends Renderable {
                             vertexViewSpaceZ[i_324_], vertexViewSpaceZ[i_325_],
                             vertexViewSpaceZ[i_326_], modelColors[i]);
                     Rasterizer3D.void_method59(i_305_, i_307_,
-                            anIntArray_180[3], i_302_, i_304_,
-                            anIntArray_214[3], anIntArray_182[i],
+                            clippedY[3], i_302_, i_304_,
+                            clippedX[3], anIntArray_182[i],
                             anIntArray_182[i], anIntArray_182[i],
                             vertexViewSpaceX[i_324_], vertexViewSpaceX[i_325_],
                             vertexViewSpaceX[i_326_], vertexViewSpaceY[i_324_],
@@ -2269,26 +2269,26 @@ public final class Model extends Renderable {
         }
     }
 
-    private void method84(int i, int[] is, int i_494_, int i_495_, int i_496_) {
-        int i_497_ = is.length;
-        if (i == 0) {
+    private void applyTransform(int type, int[] labels, int x, int y, int z) {
+        int i_497_ = labels.length;
+        if (type == 0) {
             int i_498_ = 0;
-            anInt_192 = 0;
-            anInt_157 = 0;
-            anInt_167 = 0;
+            baseX = 0;
+            baseY = 0;
+            baseZ = 0;
             int i_500_;
             int i_499_ = i_500_ = 0;
             while (i_499_ < i_497_) {
                 int i_501_;
-                if ((i_501_ = is[i_500_]) < anIntArrayArray_209.length) {
-                    int[] is_502_ = anIntArrayArray_209[i_501_];
+                if ((i_501_ = labels[i_500_]) < labelVertices.length) {
+                    int[] is_502_ = labelVertices[i_501_];
                     int i_504_;
                     int i_503_ = i_504_ = 0;
                     while (i_503_ < is_502_.length) {
                         int i_505_ = is_502_[i_504_];
-                        anInt_192 += vertexPositionsX[i_505_];
-                        anInt_157 += vertexPositionsY[i_505_];
-                        anInt_167 += vertexPositionsZ[i_505_];
+                        baseX += vertexPositionsX[i_505_];
+                        baseY += vertexPositionsY[i_505_];
+                        baseZ += vertexPositionsZ[i_505_];
                         i_498_++;
                         i_503_ = ++i_504_;
                     }
@@ -2296,49 +2296,49 @@ public final class Model extends Renderable {
                 i_499_ = ++i_500_;
             }
             if (i_498_ > 0) {
-                anInt_192 = anInt_192 / i_498_ + i_494_;
-                anInt_157 = anInt_157 / i_498_ + i_495_;
-                anInt_167 = anInt_167 / i_498_ + i_496_;
+                baseX = baseX / i_498_ + x;
+                baseY = baseY / i_498_ + y;
+                baseZ = baseZ / i_498_ + z;
             } else {
-                anInt_192 = i_494_;
-                anInt_157 = i_495_;
-                anInt_167 = i_496_;
+                baseX = x;
+                baseY = y;
+                baseZ = z;
             }
-        } else if (i == 1) {
+        } else if (type == 1) {
             int i_507_;
             int i_506_ = i_507_ = 0;
             while (i_506_ < i_497_) {
                 int i_508_;
-                if ((i_508_ = is[i_507_]) < anIntArrayArray_209.length) {
-                    int[] is_509_ = anIntArrayArray_209[i_508_];
+                if ((i_508_ = labels[i_507_]) < labelVertices.length) {
+                    int[] is_509_ = labelVertices[i_508_];
                     int i_511_;
                     int i_510_ = i_511_ = 0;
                     while (i_510_ < is_509_.length) {
                         int i_512_ = is_509_[i_511_];
-                        vertexPositionsX[i_512_] += i_494_;
-                        vertexPositionsY[i_512_] += i_495_;
-                        vertexPositionsZ[i_512_] += i_496_;
+                        vertexPositionsX[i_512_] += x;
+                        vertexPositionsY[i_512_] += y;
+                        vertexPositionsZ[i_512_] += z;
                         i_510_ = ++i_511_;
                     }
                 }
                 i_506_ = ++i_507_;
             }
-        } else if (i == 2) {
+        } else if (type == 2) {
             int i_514_;
             int i_513_ = i_514_ = 0;
             while (i_513_ < i_497_) {
                 int i_515_;
-                if ((i_515_ = is[i_514_]) < anIntArrayArray_209.length) {
-                    int[] is_516_ = anIntArrayArray_209[i_515_];
+                if ((i_515_ = labels[i_514_]) < labelVertices.length) {
+                    int[] is_516_ = labelVertices[i_515_];
                     for (int element : is_516_) {
                         int i_518_ = element;
-                        vertexPositionsX[i_518_] -= anInt_192;
-                        vertexPositionsY[i_518_] -= anInt_157;
-                        vertexPositionsZ[i_518_] -= anInt_167;
-                        int i_519_ = (i_494_ & 0xff) * 8;
-                        int i_520_ = (i_495_ & 0xff) * 8;
+                        vertexPositionsX[i_518_] -= baseX;
+                        vertexPositionsY[i_518_] -= baseY;
+                        vertexPositionsZ[i_518_] -= baseZ;
+                        int i_519_ = (x & 0xff) * 8;
+                        int i_520_ = (y & 0xff) * 8;
                         int i_521_;
-                        if ((i_521_ = (i_496_ & 0xff) * 8) != 0) {
+                        if ((i_521_ = (z & 0xff) * 8) != 0) {
                             int i_522_ = anIntArray_150[i_521_];
                             int i_523_ = anIntArray_164[i_521_];
                             int i_524_ = vertexPositionsY[i_518_] * i_522_
@@ -2365,54 +2365,54 @@ public final class Model extends Renderable {
                                     * i_529_ - vertexPositionsX[i_518_] * i_528_ >> 16;
                             vertexPositionsX[i_518_] = i_530_;
                         }
-                        vertexPositionsX[i_518_] += anInt_192;
-                        vertexPositionsY[i_518_] += anInt_157;
-                        vertexPositionsZ[i_518_] += anInt_167;
+                        vertexPositionsX[i_518_] += baseX;
+                        vertexPositionsY[i_518_] += baseY;
+                        vertexPositionsZ[i_518_] += baseZ;
                     }
                 }
                 i_513_ = ++i_514_;
             }
-        } else if (i == 3) {
+        } else if (type == 3) {
             int i_532_;
             int i_531_ = i_532_ = 0;
             while (i_531_ < i_497_) {
                 int i_533_;
-                if ((i_533_ = is[i_532_]) < anIntArrayArray_209.length) {
-                    int[] is_534_ = anIntArrayArray_209[i_533_];
+                if ((i_533_ = labels[i_532_]) < labelVertices.length) {
+                    int[] is_534_ = labelVertices[i_533_];
                     int i_536_;
                     int i_535_ = i_536_ = 0;
                     while (i_535_ < is_534_.length) {
                         int i_537_ = is_534_[i_536_];
-                        vertexPositionsX[i_537_] -= anInt_192;
-                        vertexPositionsY[i_537_] -= anInt_157;
-                        vertexPositionsZ[i_537_] -= anInt_167;
+                        vertexPositionsX[i_537_] -= baseX;
+                        vertexPositionsY[i_537_] -= baseY;
+                        vertexPositionsZ[i_537_] -= baseZ;
                         vertexPositionsX[i_537_] = vertexPositionsX[i_537_]
-                                * i_494_ / 128;
+                                * x / 128;
                         vertexPositionsY[i_537_] = vertexPositionsY[i_537_]
-                                * i_495_ / 128;
+                                * y / 128;
                         vertexPositionsZ[i_537_] = vertexPositionsZ[i_537_]
-                                * i_496_ / 128;
-                        vertexPositionsX[i_537_] += anInt_192;
-                        vertexPositionsY[i_537_] += anInt_157;
-                        vertexPositionsZ[i_537_] += anInt_167;
+                                * z / 128;
+                        vertexPositionsX[i_537_] += baseX;
+                        vertexPositionsY[i_537_] += baseY;
+                        vertexPositionsZ[i_537_] += baseZ;
                         i_535_ = ++i_536_;
                     }
                 }
                 i_531_ = ++i_532_;
             }
-        } else if (i == 5 && anIntArrayArray_173 != null
+        } else if (type == 5 && anIntArrayArray_173 != null
                 && triangleAlphas != null) {
             int i_539_;
             int i_538_ = i_539_ = 0;
             while (i_538_ < i_497_) {
                 int i_540_;
-                if ((i_540_ = is[i_539_]) < anIntArrayArray_173.length) {
+                if ((i_540_ = labels[i_539_]) < anIntArrayArray_173.length) {
                     int[] is_541_ = anIntArrayArray_173[i_540_];
                     int i_543_;
                     int i_542_ = i_543_ = 0;
                     while (i_542_ < is_541_.length) {
                         int i_544_ = is_541_[i_543_];
-                        triangleAlphas[i_544_] += i_494_ * 8;
+                        triangleAlphas[i_544_] += x * 8;
                         if (triangleAlphas[i_544_] < 0) {
                             triangleAlphas[i_544_] = 0;
                         }
@@ -2514,18 +2514,18 @@ public final class Model extends Renderable {
 
     public void transform(int frame) {
         Animation animation;
-        if (anIntArrayArray_209 != null
+        if (labelVertices != null
                 && frame != -1
                 && (animation = Animation.getAnimation(frame)) != null) {
             Skins skins = animation.skins;
-            anInt_192 = 0;
-            anInt_157 = 0;
-            anInt_167 = 0;
+            baseX = 0;
+            baseY = 0;
+            baseZ = 0;
             int linkIndex;
             int pointer = linkIndex = 0;
             while (pointer < animation.translatorCount) {
                 int opcode = animation.indexFrameIds[linkIndex];
-                method84(skins.opcodes[opcode],
+                applyTransform(skins.opcodes[opcode],
                         skins.anIntArrayArray_582[opcode],
                         animation.translator_x[linkIndex],
                         animation.translator_y[linkIndex],

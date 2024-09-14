@@ -44,7 +44,7 @@ public class AnimableObject extends Renderable {
         model_2.createBones();
         model_2.transform(frame);
         model_2.anIntArrayArray_173 = null;
-        model_2.anIntArrayArray_209 = null;
+        model_2.labelVertices = null;
         if (graphic.resizeX != 128 || graphic.resizeY != 128) {
             model_2.scale(graphic.resizeX, graphic.resizeX,
                     graphic.resizeY);

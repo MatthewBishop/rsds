@@ -101,8 +101,8 @@ public class ProducingGraphicsBuffer implements ImageProducer, ImageObserver {
         Rasterizer3D.anIntArray_134 = anIntArray_225;
         int i_9_ = Rasterizer3D.anInt_132;
         int i_10_ = Rasterizer3D.anInt_135;
-        int i_11_ = Rasterizer3D.anIntArray_137[i_5_] * i_8_ >> 16;
-        int i_12_ = Rasterizer3D.anIntArray_121[i_5_] * i_8_ >> 16;
+        int i_11_ = Rasterizer3D.sin[i_5_] * i_8_ >> 16;
+        int i_12_ = Rasterizer3D.cos[i_5_] * i_8_ >> 16;
         if (model != null) {
             Rasterizer.method88(16053492);
             model.method60(i, i_7_, i_6_, i_5_, 0, i_11_, i_12_);

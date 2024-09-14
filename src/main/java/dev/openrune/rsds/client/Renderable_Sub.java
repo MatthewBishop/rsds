@@ -35,7 +35,7 @@ public class Renderable_Sub extends Renderable {
         model_2.createBones();
         model_2.transform(frame);
         model_2.anIntArrayArray_173 = null;
-        model_2.anIntArrayArray_209 = null;
+        model_2.labelVertices = null;
         model_2.light(84, 1000, -90, -580, -90, true);
         return model_2;
     }

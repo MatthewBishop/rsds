@@ -7,14 +7,14 @@ public class Rasterizer3D extends Rasterizer {
     private static int[][] anIntArrayArray_143;
     private static boolean[] aBooleanArray_142;
     private static int[] anIntArray_120;
-    public static int[] anIntArray_121;
+    public static int[] cos;
     private static int[] anIntArray_124;
     public static int[] anIntArray_129;
     public static int[] anIntArray_131;
     public static final int[] anIntArray_133;
     public static int[] anIntArray_134;
     public static int[] anIntArray_136;
-    public static int[] anIntArray_137;
+    public static int[] sin;
     public static boolean aBoolean_123;
     public static boolean aBoolean_125 = true;
     static boolean aBoolean_128;
@@ -38,8 +38,8 @@ public class Rasterizer3D extends Rasterizer {
         anIntArrayArray_143 = new int[50][];
         anIntArray_124 = new int[512];
         anIntArray_133 = new int[2048];
-        anIntArray_137 = new int[2048];
-        anIntArray_121 = new int[2048];
+        sin = new int[2048];
+        cos = new int[2048];
         int i_27_;
         int i = i_27_ = 1;
         while (i < 512) {
@@ -53,9 +53,9 @@ public class Rasterizer3D extends Rasterizer {
         }
         int i_29_ = i_27_ = 0;
         while (i_29_ < 2048) {
-            anIntArray_137[i_27_] = (int) (Math
+            sin[i_27_] = (int) (Math
                     .sin((double) i_27_ * 0.0030679615) * 65536.0);
-            anIntArray_121[i_27_] = (int) (Math
+            cos[i_27_] = (int) (Math
                     .cos((double) i_27_ * 0.0030679615) * 65536.0);
             i_29_ = ++i_27_;
         }
@@ -2228,8 +2228,8 @@ public class Rasterizer3D extends Rasterizer {
     public static void method63() {
         anIntArray_124 = null;
         anIntArray_124 = null;
-        anIntArray_137 = null;
-        anIntArray_121 = null;
+        sin = null;
+        cos = null;
         anIntArray_134 = null;
         aBooleanArray_142 = null;
         anIntArray_120 = null;
