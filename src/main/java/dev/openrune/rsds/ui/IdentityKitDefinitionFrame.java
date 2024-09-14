@@ -786,7 +786,7 @@ public class IdentityKitDefinitionFrame extends JFrame {
             }
         });
         buttonGroup.add(shemaleRadioButton);
-        shemaleRadioButton.setText("Shemale");
+        shemaleRadioButton.setText("Female");
         shemaleRadioButton.setBorder(null);
         shemaleRadioButton.addActionListener(new ActionListener() {
 
