@@ -176,22 +176,21 @@ public class ModelViewerFrame extends JFrame {
             an_int_109 = Integer.parseInt(string);
             an_JLabel_96.setText("" +
                     an_int_109);
-            byte[] is;
-            if ((is = GUI.cache.data(7, an_int_109, 0)) == null) {
-                System.out.println("model" +
-                        an_int_109 + " data is null");
+            byte[] buffer = GUI.cache.data(7, an_int_109, 0);
+            if (buffer == null) {
+                System.out.println("model" + an_int_109 + " data is null");
             }
-            Model var_a_sub_46;
-            if (is[is.length - 1] == -1 && is[is.length - 2] == -1) {
-                var_a_sub_46 = Model.createModel(is);
-                if (var_a_sub_46.aBoolean_211) {
-                    var_a_sub_46.void_method79(4);
+            Model model;
+            if (buffer[buffer.length - 1] == -1 && buffer[buffer.length - 2] == -1) {
+                model = Model.createModel(buffer);
+                if (model.aBoolean_211) {
+                    model.void_method79(4);
                 }
             } else {
-                var_a_sub_46 = Model.decode1(is);
+                model = Model.decode1(buffer);
             }
-            var_a_sub_46.light(84, 1000, -90, -580, -90, true);
-            model = var_a_sub_46;
+            model.light(84, 1000, -90, -580, -90, true);
+            this.model = model;
         }
     }
 
