@@ -31,6 +31,7 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 import com.displee.cache.CacheLibrary;
+import dev.openrune.rsds.client.ModelData;
 import dev.openrune.rsds.io.FileUtils;
 import dev.openrune.rsds.GUI;
 import dev.openrune.rsds.client.Model;
@@ -47,7 +48,7 @@ public class ModelViewerFrame extends JFrame {
         if (buffer == null) {
             System.out.println("model" + file + " data is null");
         }
-        return Model.loadModel(buffer);
+        return new Model(ModelData.loadModel(buffer));
     }
 
     static void processWindowEvent(ModelViewerFrame modelViewerFrame,
