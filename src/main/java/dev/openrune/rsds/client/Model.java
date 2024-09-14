@@ -110,11 +110,11 @@ public final class Model extends Renderable {
     private int[] vertexSkins;
     private int[] anIntArray_182;
     private int[] triangleAlphas;
-    public int[] anIntArray_189;
+    public int[] vertexPositionsZ;
     public int[] triangleVertex3;
-    public int[] anIntArray_191;
+    public int[] vertexPositionsY;
     public int[] triangleVertex1;
-    public int[] anIntArray_205;
+    public int[] vertexPositionsX;
     private int[] textureTriangleVertex3;
     VertexNormal[] aVertexNormaArray;
     public boolean aBoolean_211 = false;
@@ -173,9 +173,9 @@ public final class Model extends Renderable {
             }
             i_352_ = ++i_353_;
         }
-        anIntArray_205 = new int[vertexCount];
-        anIntArray_191 = new int[vertexCount];
-        anIntArray_189 = new int[vertexCount];
+        vertexPositionsX = new int[vertexCount];
+        vertexPositionsY = new int[vertexCount];
+        vertexPositionsZ = new int[vertexCount];
         triangleVertex1 = new int[triangleCount];
         triangleVertex2 = new int[triangleCount];
         triangleVertex3 = new int[triangleCount];
@@ -210,9 +210,9 @@ public final class Model extends Renderable {
                 int i_360_;
                 int i_359_ = i_360_ = 0;
                 while (i_359_ < var_a_sub_46_357_.vertexCount) {
-                    anIntArray_205[vertexCount] = var_a_sub_46_357_.anIntArray_205[i_360_];
-                    anIntArray_191[vertexCount] = var_a_sub_46_357_.anIntArray_191[i_360_];
-                    anIntArray_189[vertexCount] = var_a_sub_46_357_.anIntArray_189[i_360_];
+                    vertexPositionsX[vertexCount] = var_a_sub_46_357_.vertexPositionsX[i_360_];
+                    vertexPositionsY[vertexCount] = var_a_sub_46_357_.vertexPositionsY[i_360_];
+                    vertexPositionsZ[vertexCount] = var_a_sub_46_357_.vertexPositionsZ[i_360_];
                     vertexCount++;
                     i_359_ = ++i_360_;
                 }
@@ -282,11 +282,11 @@ public final class Model extends Renderable {
         triangleCount = var_a_sub_46_143_.triangleCount;
         textureTriangleCount = var_a_sub_46_143_.textureTriangleCount;
         if (bool) {
-            anIntArray_191 = new int[vertexCount];
-            System.arraycopy(var_a_sub_46_143_.anIntArray_191, 0,
-                    anIntArray_191, 0, vertexCount);
+            vertexPositionsY = new int[vertexCount];
+            System.arraycopy(var_a_sub_46_143_.vertexPositionsY, 0,
+                    vertexPositionsY, 0, vertexCount);
         } else {
-            anIntArray_191 = var_a_sub_46_143_.anIntArray_191;
+            vertexPositionsY = var_a_sub_46_143_.vertexPositionsY;
         }
         if (bool_142_) {
             anIntArray_182 = new int[triangleCount];
@@ -329,8 +329,8 @@ public final class Model extends Renderable {
             anIntArray_171 = var_a_sub_46_143_.anIntArray_171;
             triangleRenderTypes = var_a_sub_46_143_.triangleRenderTypes;
         }
-        anIntArray_205 = var_a_sub_46_143_.anIntArray_205;
-        anIntArray_189 = var_a_sub_46_143_.anIntArray_189;
+        vertexPositionsX = var_a_sub_46_143_.vertexPositionsX;
+        vertexPositionsZ = var_a_sub_46_143_.vertexPositionsZ;
         modelColors = var_a_sub_46_143_.modelColors;
         triangleAlphas = var_a_sub_46_143_.triangleAlphas;
         triangleRenderPriorities = var_a_sub_46_143_.triangleRenderPriorities;
@@ -359,19 +359,19 @@ public final class Model extends Renderable {
         triangleCount = var_a_sub_46_329_.triangleCount;
         textureTriangleCount = var_a_sub_46_329_.textureTriangleCount;
         if (bool_328_) {
-            anIntArray_205 = var_a_sub_46_329_.anIntArray_205;
-            anIntArray_191 = var_a_sub_46_329_.anIntArray_191;
-            anIntArray_189 = var_a_sub_46_329_.anIntArray_189;
+            vertexPositionsX = var_a_sub_46_329_.vertexPositionsX;
+            vertexPositionsY = var_a_sub_46_329_.vertexPositionsY;
+            vertexPositionsZ = var_a_sub_46_329_.vertexPositionsZ;
         } else {
-            anIntArray_205 = new int[vertexCount];
-            anIntArray_191 = new int[vertexCount];
-            anIntArray_189 = new int[vertexCount];
+            vertexPositionsX = new int[vertexCount];
+            vertexPositionsY = new int[vertexCount];
+            vertexPositionsZ = new int[vertexCount];
             int i_330_;
             int i = i_330_ = 0;
             while (i < vertexCount) {
-                anIntArray_205[i_330_] = var_a_sub_46_329_.anIntArray_205[i_330_];
-                anIntArray_191[i_330_] = var_a_sub_46_329_.anIntArray_191[i_330_];
-                anIntArray_189[i_330_] = var_a_sub_46_329_.anIntArray_189[i_330_];
+                vertexPositionsX[i_330_] = var_a_sub_46_329_.vertexPositionsX[i_330_];
+                vertexPositionsY[i_330_] = var_a_sub_46_329_.vertexPositionsY[i_330_];
+                vertexPositionsZ[i_330_] = var_a_sub_46_329_.vertexPositionsZ[i_330_];
                 i = ++i_330_;
             }
         }
@@ -421,8 +421,8 @@ public final class Model extends Renderable {
         InputBuffer buf6 = new InputBuffer(is);
         InputBuffer buf7 = new InputBuffer(is);
         buf1.setOffset(is.length - 23);
-        int vertexCount = buf1.readUnsignedShort();
-        int triangleCount = buf1.readUnsignedShort();
+        this.vertexCount = buf1.readUnsignedShort();
+        this.triangleCount = buf1.readUnsignedShort();
         int textureTriangleCount = buf1.readUnsignedByte();
         int footerFlags = buf1.readUnsignedByte();
         boolean hasFaceTypes = (footerFlags & 0x1) == 1;//FACE_TYPES_FLAG
@@ -463,7 +463,7 @@ public final class Model extends Renderable {
             int[] is_205_ = null;
             int[] is_206_ = null;
             short[] triangleTextures = null;
-            int[] is_208_ = new int[triangleCount];
+            this.modelColors = new int[triangleCount];
             if (textureTriangleCount > 0) {
                 is_198_ = new byte[textureTriangleCount];
                 buf1.setOffset(0);
@@ -535,9 +535,9 @@ public final class Model extends Renderable {
             int texturesDirectionOffset = offset += complexTextureFaceCount;
             int texturesTranslationOffset = offset += complexTextureFaceCount;
             offset += complexTextureFaceCount + cubeTextureFaceCount * 2;
-            int[] vertexPositionsX = new int[vertexCount];
-            int[] vertexPositionsY = new int[vertexCount];
-            int[] vertexPositionsZ = new int[vertexCount];
+            this.vertexPositionsX = new int[vertexCount];
+            this.vertexPositionsY = new int[vertexCount];
+            this.vertexPositionsZ = new int[vertexCount];
             triangleVertex1 = new int[triangleCount];
             triangleVertex2 = new int[triangleCount];
             triangleVertex3 = new int[triangleCount];
@@ -568,7 +568,6 @@ public final class Model extends Renderable {
             if (hasTextures == 1 && textureTriangleCount > 0) {
                 textureCoordinates = new byte[triangleCount];
             }
-            is_208_ = new int[triangleCount];
             int[] is_245_ = null;
             int[] is_246_ = null;
             int[] is_247_ = null;
@@ -633,11 +632,11 @@ public final class Model extends Renderable {
             buf7.setOffset(faceTextureIndicesOffset);
             int i_257_ = index = 0;
             while (i_257_ < triangleCount) {
-                is_208_[index] = buf1.readUnsignedShort();
+                modelColors[index] = buf1.readUnsignedShort();
                 if (footerFlags == 1) {
                     triangleRenderTypes[index] = buf2.readByte();
                     if (triangleRenderTypes[index] == 2) {
-                        is_208_[index] = 65535;
+                        modelColors[index] = 65535;
                     }
                     triangleRenderTypes[index] = 0;
                 }
@@ -757,12 +756,6 @@ public final class Model extends Renderable {
                     i_267_ = ++i_262_;
                 }
             }
-            modelColors = is_208_;
-            this.vertexCount = vertexCount;
-            this.triangleCount = triangleCount;
-            anIntArray_205 = vertexPositionsX;
-            anIntArray_191 = vertexPositionsY;
-            anIntArray_189 = vertexPositionsZ;
             if (triangleRenderPriorities != null) {
                 int i_268_ = i_262_ = 0;
                 while (i_268_ < triangleRenderPriorities.length) {
@@ -852,9 +845,9 @@ public final class Model extends Renderable {
         vertexCount = class_i.vertexCount;
         triangleCount = class_i.triangleCount;
         textureTriangleCount = class_i.textureTriangleCount;
-        anIntArray_205 = new int[vertexCount];
-        anIntArray_191 = new int[vertexCount];
-        anIntArray_189 = new int[vertexCount];
+        vertexPositionsX = new int[vertexCount];
+        vertexPositionsY = new int[vertexCount];
+        vertexPositionsZ = new int[vertexCount];
         triangleVertex1 = new int[triangleCount];
         triangleVertex2 = new int[triangleCount];
         triangleVertex3 = new int[triangleCount];
@@ -923,12 +916,12 @@ public final class Model extends Renderable {
             if ((i_558_ & 0x4) != 0) {
                 i_561_ = buf4.readSmart();
             }
-            anIntArray_205[i_557_] = i_553_ + i_559_;
-            anIntArray_191[i_557_] = i_554_ + i_560_;
-            anIntArray_189[i_557_] = i_555_ + i_561_;
-            i_553_ = anIntArray_205[i_557_];
-            i_554_ = anIntArray_191[i_557_];
-            i_555_ = anIntArray_189[i_557_];
+            vertexPositionsX[i_557_] = i_553_ + i_559_;
+            vertexPositionsY[i_557_] = i_554_ + i_560_;
+            vertexPositionsZ[i_557_] = i_555_ + i_561_;
+            i_553_ = vertexPositionsX[i_557_];
+            i_554_ = vertexPositionsY[i_557_];
+            i_555_ = vertexPositionsZ[i_557_];
             if (vertexSkins != null) {
                 vertexSkins[i_557_] = buf5.readUnsignedByte();
             }
@@ -1004,9 +997,9 @@ public final class Model extends Renderable {
             }
             i_151_ = ++i_152_;
         }
-        anIntArray_205 = new int[vertexCount];
-        anIntArray_191 = new int[vertexCount];
-        anIntArray_189 = new int[vertexCount];
+        vertexPositionsX = new int[vertexCount];
+        vertexPositionsY = new int[vertexCount];
+        vertexPositionsZ = new int[vertexCount];
         vertexSkins = new int[vertexCount];
         triangleVertex1 = new int[triangleCount];
         triangleVertex2 = new int[triangleCount];
@@ -1111,21 +1104,21 @@ public final class Model extends Renderable {
 
     private int int_method72(Model var_a_sub_46_272_, int i) {
         int i_273_ = -1;
-        int i_274_ = var_a_sub_46_272_.anIntArray_205[i];
-        int i_275_ = var_a_sub_46_272_.anIntArray_191[i];
-        int i_276_ = var_a_sub_46_272_.anIntArray_189[i];
+        int i_274_ = var_a_sub_46_272_.vertexPositionsX[i];
+        int i_275_ = var_a_sub_46_272_.vertexPositionsY[i];
+        int i_276_ = var_a_sub_46_272_.vertexPositionsZ[i];
         for (int i_277_ = 0; i_277_ < vertexCount; i_277_++) {
-            if (i_274_ == anIntArray_205[i_277_]
-                    && i_275_ == anIntArray_191[i_277_]
-                    && i_276_ == anIntArray_189[i_277_]) {
+            if (i_274_ == vertexPositionsX[i_277_]
+                    && i_275_ == vertexPositionsY[i_277_]
+                    && i_276_ == vertexPositionsZ[i_277_]) {
                 i_273_ = i_277_;
                 break;
             }
         }
         if (i_273_ == -1) {
-            anIntArray_205[vertexCount] = i_274_;
-            anIntArray_191[vertexCount] = i_275_;
-            anIntArray_189[vertexCount] = i_276_;
+            vertexPositionsX[vertexCount] = i_274_;
+            vertexPositionsY[vertexCount] = i_275_;
+            vertexPositionsZ[vertexCount] = i_276_;
             if (var_a_sub_46_272_.vertexSkins != null) {
                 vertexSkins[vertexCount] = var_a_sub_46_272_.vertexSkins[i];
             }
@@ -1141,9 +1134,9 @@ public final class Model extends Renderable {
         int i_593_;
         int i = i_593_ = 0;
         while (i < vertexCount) {
-            int i_594_ = anIntArray_205[i_593_];
-            int i_595_ = anIntArray_191[i_593_];
-            int i_596_ = anIntArray_189[i_593_];
+            int i_594_ = vertexPositionsX[i_593_];
+            int i_595_ = vertexPositionsY[i_593_];
+            int i_596_ = vertexPositionsZ[i_593_];
             if (-i_595_ > modelHeight) {
                 modelHeight = -i_595_;
             }
@@ -1245,9 +1238,9 @@ public final class Model extends Renderable {
                     int i_401_;
                     int i_400_ = i_401_ = 0;
                     while (i_400_ < vertexCount) {
-                        int i_402_ = anIntArray_205[i_401_];
-                        int i_403_ = anIntArray_191[i_401_];
-                        int i_404_ = anIntArray_189[i_401_];
+                        int i_402_ = vertexPositionsX[i_401_];
+                        int i_403_ = vertexPositionsY[i_401_];
+                        int i_404_ = vertexPositionsZ[i_401_];
                         if (i != 0) {
                             int i_405_ = i_404_ * i_398_ + i_402_ * i_399_ >> 16;
                             i_404_ = i_404_ * i_399_ - i_402_ * i_398_ >> 16;
@@ -1306,9 +1299,9 @@ public final class Model extends Renderable {
         int i_471_;
         int i_470_ = i_471_ = 0;
         while (i_470_ < i_469_) {
-            int i_472_ = anIntArray_205[i_471_];
-            int i_473_ = anIntArray_191[i_471_];
-            int i_474_ = anIntArray_189[i_471_];
+            int i_472_ = vertexPositionsX[i_471_];
+            int i_473_ = vertexPositionsY[i_471_];
+            int i_474_ = vertexPositionsZ[i_471_];
             if (i_453_ != 0) {
                 int i_475_ = i_473_ * i_464_ + i_472_ * i_465_ >> 16;
                 i_473_ = i_473_ * i_465_ - i_472_ * i_464_ >> 16;
@@ -1417,9 +1410,9 @@ public final class Model extends Renderable {
         int i_479_;
         int i = i_479_ = 0;
         while (i < vertexCount) {
-            int i_480_ = anIntArray_205[i_479_];
-            int i_481_ = anIntArray_191[i_479_];
-            int i_482_ = anIntArray_189[i_479_];
+            int i_480_ = vertexPositionsX[i_479_];
+            int i_481_ = vertexPositionsY[i_479_];
+            int i_482_ = vertexPositionsZ[i_479_];
             if (i_480_ < anInt_201) {
                 anInt_201 = i_480_;
             }
@@ -1457,9 +1450,9 @@ public final class Model extends Renderable {
         int i_545_;
         int i = i_545_ = 0;
         while (i < vertexCount) {
-            int i_546_ = anIntArray_205[i_545_];
-            anIntArray_205[i_545_] = anIntArray_189[i_545_];
-            anIntArray_189[i_545_] = -i_546_;
+            int i_546_ = vertexPositionsX[i_545_];
+            vertexPositionsX[i_545_] = vertexPositionsZ[i_545_];
+            vertexPositionsZ[i_545_] = -i_546_;
             i = ++i_545_;
         }
     }
@@ -1562,9 +1555,9 @@ public final class Model extends Renderable {
         int texturesDirectionOffset = offset += complexTextureFaceCount;
         int texturesTranslationOffset = offset += complexTextureFaceCount;
         offset += complexTextureFaceCount + cubeTextureFaceCount * 2;
-        anIntArray_205 = new int[vertexCount];
-        anIntArray_191 = new int[vertexCount];
-        anIntArray_189 = new int[vertexCount];
+        vertexPositionsX = new int[vertexCount];
+        vertexPositionsY = new int[vertexCount];
+        vertexPositionsZ = new int[vertexCount];
         triangleVertex1 = new int[triangleCount];
         triangleVertex2 = new int[triangleCount];
         triangleVertex3 = new int[triangleCount];
@@ -1640,12 +1633,12 @@ public final class Model extends Renderable {
             if ((i_83_ & 0x4) != 0) {
                 i_86_ = buffer_3.readSmart();
             }
-            anIntArray_205[i_82_] = i_78_ + i_84_;
-            anIntArray_191[i_82_] = i_79_ + i_85_;
-            anIntArray_189[i_82_] = i_80_ + i_86_;
-            i_78_ = anIntArray_205[i_82_];
-            i_79_ = anIntArray_191[i_82_];
-            i_80_ = anIntArray_189[i_82_];
+            vertexPositionsX[i_82_] = i_78_ + i_84_;
+            vertexPositionsY[i_82_] = i_79_ + i_85_;
+            vertexPositionsZ[i_82_] = i_80_ + i_86_;
+            i_78_ = vertexPositionsX[i_82_];
+            i_79_ = vertexPositionsY[i_82_];
+            i_80_ = vertexPositionsZ[i_82_];
             if (vertexSkins != null) {
                 vertexSkins[i_82_] = buffer_4.readUnsignedByte();
             }
@@ -1763,7 +1756,7 @@ public final class Model extends Renderable {
         int i = i_98_ = 0;
         while (i < vertexCount) {
             int i_99_;
-            if (-(i_99_ = anIntArray_191[i_98_]) > modelHeight) {
+            if (-(i_99_ = vertexPositionsY[i_98_]) > modelHeight) {
                 modelHeight = -i_99_;
             }
             if (i_99_ > anInt_181) {
@@ -2011,15 +2004,15 @@ public final class Model extends Renderable {
             anIntArray_202 = new int[vertexCount + 100];
             anIntArray_169 = new int[vertexCount + 100];
         }
-        anIntArray_205 = anIntArray_193;
-        anIntArray_191 = anIntArray_202;
-        anIntArray_189 = anIntArray_169;
+        vertexPositionsX = anIntArray_193;
+        vertexPositionsY = anIntArray_202;
+        vertexPositionsZ = anIntArray_169;
         int i_165_;
         int i = i_165_ = 0;
         while (i < vertexCount) {
-            anIntArray_205[i_165_] = var_a_sub_46_164_.anIntArray_205[i_165_];
-            anIntArray_191[i_165_] = var_a_sub_46_164_.anIntArray_191[i_165_];
-            anIntArray_189[i_165_] = var_a_sub_46_164_.anIntArray_189[i_165_];
+            vertexPositionsX[i_165_] = var_a_sub_46_164_.vertexPositionsX[i_165_];
+            vertexPositionsY[i_165_] = var_a_sub_46_164_.vertexPositionsY[i_165_];
+            vertexPositionsZ[i_165_] = var_a_sub_46_164_.vertexPositionsZ[i_165_];
             i = ++i_165_;
         }
         if (bool) {
@@ -2061,7 +2054,7 @@ public final class Model extends Renderable {
         int i_269_;
         int i = i_269_ = 0;
         while (i < vertexCount) {
-            anIntArray_189[i_269_] = -anIntArray_189[i_269_];
+            vertexPositionsZ[i_269_] = -vertexPositionsZ[i_269_];
             i = ++i_269_;
         }
         int i_270_ = i_269_ = 0;
@@ -2329,11 +2322,11 @@ public final class Model extends Renderable {
         int i_347_;
         int i_346_ = i_347_ = 0;
         while (i_346_ < vertexCount) {
-            int i_348_ = anIntArray_191[i_347_] * i_345_
-                    - anIntArray_189[i_347_] * i_344_ >> 16;
-            anIntArray_189[i_347_] = anIntArray_191[i_347_] * i_344_
-                    + anIntArray_189[i_347_] * i_345_ >> 16;
-            anIntArray_191[i_347_] = i_348_;
+            int i_348_ = vertexPositionsY[i_347_] * i_345_
+                    - vertexPositionsZ[i_347_] * i_344_ >> 16;
+            vertexPositionsZ[i_347_] = vertexPositionsY[i_347_] * i_344_
+                    + vertexPositionsZ[i_347_] * i_345_ >> 16;
+            vertexPositionsY[i_347_] = i_348_;
             i_346_ = ++i_347_;
         }
     }
@@ -2407,9 +2400,9 @@ public final class Model extends Renderable {
         int i_420_;
         int i_419_ = i_420_ = 0;
         while (i_419_ < vertexCount) {
-            anIntArray_205[i_420_] = anIntArray_205[i_420_] / i;
-            anIntArray_191[i_420_] = anIntArray_191[i_420_] / i;
-            anIntArray_189[i_420_] = anIntArray_189[i_420_] / i;
+            vertexPositionsX[i_420_] = vertexPositionsX[i_420_] / i;
+            vertexPositionsY[i_420_] = vertexPositionsY[i_420_] / i;
+            vertexPositionsZ[i_420_] = vertexPositionsZ[i_420_] / i;
             i_419_ = ++i_420_;
         }
     }
@@ -2443,12 +2436,12 @@ public final class Model extends Renderable {
             int i_431_ = triangleVertex1[i_430_];
             int i_432_ = triangleVertex2[i_430_];
             int i_433_ = triangleVertex3[i_430_];
-            int i_434_ = anIntArray_205[i_432_] - anIntArray_205[i_431_];
-            int i_435_ = anIntArray_191[i_432_] - anIntArray_191[i_431_];
-            int i_436_ = anIntArray_189[i_432_] - anIntArray_189[i_431_];
-            int i_437_ = anIntArray_205[i_433_] - anIntArray_205[i_431_];
-            int i_438_ = anIntArray_191[i_433_] - anIntArray_191[i_431_];
-            int i_439_ = anIntArray_189[i_433_] - anIntArray_189[i_431_];
+            int i_434_ = vertexPositionsX[i_432_] - vertexPositionsX[i_431_];
+            int i_435_ = vertexPositionsY[i_432_] - vertexPositionsY[i_431_];
+            int i_436_ = vertexPositionsZ[i_432_] - vertexPositionsZ[i_431_];
+            int i_437_ = vertexPositionsX[i_433_] - vertexPositionsX[i_431_];
+            int i_438_ = vertexPositionsY[i_433_] - vertexPositionsY[i_431_];
+            int i_439_ = vertexPositionsZ[i_433_] - vertexPositionsZ[i_431_];
             int i_440_ = i_435_ * i_439_ - i_438_ * i_436_;
             int i_441_ = i_436_ * i_437_ - i_439_ * i_434_;
             int i_442_ = i_434_ * i_438_ - i_437_ * i_435_;
@@ -2517,9 +2510,9 @@ public final class Model extends Renderable {
         int vertex;
         int i_450_ = vertex = 0;
         while (i_450_ < vertexCount) {
-            anIntArray_205[vertex] = anIntArray_205[vertex] * i / 128;
-            anIntArray_191[vertex] = anIntArray_191[vertex] * i_449_ / 128;
-            anIntArray_189[vertex] = anIntArray_189[vertex] * i_448_ / 128;
+            vertexPositionsX[vertex] = vertexPositionsX[vertex] * i / 128;
+            vertexPositionsY[vertex] = vertexPositionsY[vertex] * i_449_ / 128;
+            vertexPositionsZ[vertex] = vertexPositionsZ[vertex] * i_448_ / 128;
             i_450_ = ++vertex;
         }
     }
@@ -2541,9 +2534,9 @@ public final class Model extends Renderable {
                     int i_503_ = i_504_ = 0;
                     while (i_503_ < is_502_.length) {
                         int i_505_ = is_502_[i_504_];
-                        anInt_192 += anIntArray_205[i_505_];
-                        anInt_157 += anIntArray_191[i_505_];
-                        anInt_167 += anIntArray_189[i_505_];
+                        anInt_192 += vertexPositionsX[i_505_];
+                        anInt_157 += vertexPositionsY[i_505_];
+                        anInt_167 += vertexPositionsZ[i_505_];
                         i_498_++;
                         i_503_ = ++i_504_;
                     }
@@ -2570,9 +2563,9 @@ public final class Model extends Renderable {
                     int i_510_ = i_511_ = 0;
                     while (i_510_ < is_509_.length) {
                         int i_512_ = is_509_[i_511_];
-                        anIntArray_205[i_512_] += i_494_;
-                        anIntArray_191[i_512_] += i_495_;
-                        anIntArray_189[i_512_] += i_496_;
+                        vertexPositionsX[i_512_] += i_494_;
+                        vertexPositionsY[i_512_] += i_495_;
+                        vertexPositionsZ[i_512_] += i_496_;
                         i_510_ = ++i_511_;
                     }
                 }
@@ -2587,42 +2580,42 @@ public final class Model extends Renderable {
                     int[] is_516_ = anIntArrayArray_209[i_515_];
                     for (int element : is_516_) {
                         int i_518_ = element;
-                        anIntArray_205[i_518_] -= anInt_192;
-                        anIntArray_191[i_518_] -= anInt_157;
-                        anIntArray_189[i_518_] -= anInt_167;
+                        vertexPositionsX[i_518_] -= anInt_192;
+                        vertexPositionsY[i_518_] -= anInt_157;
+                        vertexPositionsZ[i_518_] -= anInt_167;
                         int i_519_ = (i_494_ & 0xff) * 8;
                         int i_520_ = (i_495_ & 0xff) * 8;
                         int i_521_;
                         if ((i_521_ = (i_496_ & 0xff) * 8) != 0) {
                             int i_522_ = anIntArray_150[i_521_];
                             int i_523_ = anIntArray_164[i_521_];
-                            int i_524_ = anIntArray_191[i_518_] * i_522_
-                                    + anIntArray_205[i_518_] * i_523_ >> 16;
-                            anIntArray_191[i_518_] = anIntArray_191[i_518_]
-                                    * i_523_ - anIntArray_205[i_518_] * i_522_ >> 16;
-                            anIntArray_205[i_518_] = i_524_;
+                            int i_524_ = vertexPositionsY[i_518_] * i_522_
+                                    + vertexPositionsX[i_518_] * i_523_ >> 16;
+                            vertexPositionsY[i_518_] = vertexPositionsY[i_518_]
+                                    * i_523_ - vertexPositionsX[i_518_] * i_522_ >> 16;
+                            vertexPositionsX[i_518_] = i_524_;
                         }
                         if (i_519_ != 0) {
                             int i_525_ = anIntArray_150[i_519_];
                             int i_526_ = anIntArray_164[i_519_];
-                            int i_527_ = anIntArray_191[i_518_] * i_526_
-                                    - anIntArray_189[i_518_] * i_525_ >> 16;
-                            anIntArray_189[i_518_] = anIntArray_191[i_518_]
-                                    * i_525_ + anIntArray_189[i_518_] * i_526_ >> 16;
-                            anIntArray_191[i_518_] = i_527_;
+                            int i_527_ = vertexPositionsY[i_518_] * i_526_
+                                    - vertexPositionsZ[i_518_] * i_525_ >> 16;
+                            vertexPositionsZ[i_518_] = vertexPositionsY[i_518_]
+                                    * i_525_ + vertexPositionsZ[i_518_] * i_526_ >> 16;
+                            vertexPositionsY[i_518_] = i_527_;
                         }
                         if (i_520_ != 0) {
                             int i_528_ = anIntArray_150[i_520_];
                             int i_529_ = anIntArray_164[i_520_];
-                            int i_530_ = anIntArray_189[i_518_] * i_528_
-                                    + anIntArray_205[i_518_] * i_529_ >> 16;
-                            anIntArray_189[i_518_] = anIntArray_189[i_518_]
-                                    * i_529_ - anIntArray_205[i_518_] * i_528_ >> 16;
-                            anIntArray_205[i_518_] = i_530_;
+                            int i_530_ = vertexPositionsZ[i_518_] * i_528_
+                                    + vertexPositionsX[i_518_] * i_529_ >> 16;
+                            vertexPositionsZ[i_518_] = vertexPositionsZ[i_518_]
+                                    * i_529_ - vertexPositionsX[i_518_] * i_528_ >> 16;
+                            vertexPositionsX[i_518_] = i_530_;
                         }
-                        anIntArray_205[i_518_] += anInt_192;
-                        anIntArray_191[i_518_] += anInt_157;
-                        anIntArray_189[i_518_] += anInt_167;
+                        vertexPositionsX[i_518_] += anInt_192;
+                        vertexPositionsY[i_518_] += anInt_157;
+                        vertexPositionsZ[i_518_] += anInt_167;
                     }
                 }
                 i_513_ = ++i_514_;
@@ -2638,18 +2631,18 @@ public final class Model extends Renderable {
                     int i_535_ = i_536_ = 0;
                     while (i_535_ < is_534_.length) {
                         int i_537_ = is_534_[i_536_];
-                        anIntArray_205[i_537_] -= anInt_192;
-                        anIntArray_191[i_537_] -= anInt_157;
-                        anIntArray_189[i_537_] -= anInt_167;
-                        anIntArray_205[i_537_] = anIntArray_205[i_537_]
+                        vertexPositionsX[i_537_] -= anInt_192;
+                        vertexPositionsY[i_537_] -= anInt_157;
+                        vertexPositionsZ[i_537_] -= anInt_167;
+                        vertexPositionsX[i_537_] = vertexPositionsX[i_537_]
                                 * i_494_ / 128;
-                        anIntArray_191[i_537_] = anIntArray_191[i_537_]
+                        vertexPositionsY[i_537_] = vertexPositionsY[i_537_]
                                 * i_495_ / 128;
-                        anIntArray_189[i_537_] = anIntArray_189[i_537_]
+                        vertexPositionsZ[i_537_] = vertexPositionsZ[i_537_]
                                 * i_496_ / 128;
-                        anIntArray_205[i_537_] += anInt_192;
-                        anIntArray_191[i_537_] += anInt_157;
-                        anIntArray_189[i_537_] += anInt_167;
+                        vertexPositionsX[i_537_] += anInt_192;
+                        vertexPositionsY[i_537_] += anInt_157;
+                        vertexPositionsZ[i_537_] += anInt_167;
                         i_535_ = ++i_536_;
                     }
                 }
@@ -2760,9 +2753,9 @@ public final class Model extends Renderable {
         int i_589_;
         int i_588_ = i_589_ = 0;
         while (i_588_ < vertexCount) {
-            anIntArray_205[i_589_] += i;
-            anIntArray_191[i_589_] += i_586_;
-            anIntArray_189[i_589_] += i_587_;
+            vertexPositionsX[i_589_] += i;
+            vertexPositionsY[i_589_] += i_586_;
+            vertexPositionsZ[i_589_] += i_587_;
             i_588_ = ++i_589_;
         }
     }
