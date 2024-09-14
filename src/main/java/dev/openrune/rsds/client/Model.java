@@ -629,7 +629,7 @@ public final class Model extends Renderable {
                 System.out.println("Too many vertices for this poor 317 rendering engine.");
             }
             if (version == 15) {
-                model.downscale(2);
+                downscale(2);
             }
         }
     }
