@@ -538,9 +538,9 @@ public final class Model extends Renderable {
             int[] vertexPositionsX = new int[vertexCount];
             int[] vertexPositionsY = new int[vertexCount];
             int[] vertexPositionsZ = new int[vertexCount];
-            int[] is_240_ = new int[triangleCount];
-            int[] is_241_ = new int[triangleCount];
-            int[] is_242_ = new int[triangleCount];
+            triangleVertex1 = new int[triangleCount];
+            triangleVertex2 = new int[triangleCount];
+            triangleVertex3 = new int[triangleCount];
             vertexSkins = new int[vertexCount];
             triangleRenderTypes = new int[triangleCount];
             triangleRenderPriorities = new int[triangleCount];
@@ -667,53 +667,17 @@ public final class Model extends Renderable {
             }
             buf1.setOffset(faceIndicesOffset);
             buf2.setOffset(faceCompressTypeOffset);
-            int vertex1 = 0;
-            int vertex2 = 0;
-            int i_259_ = 0;
-            int i_260_ = 0;
-            int i_262_;
-            int i_261_ = i_262_ = 0;
-            while (i_261_ < triangleCount) {
-                int i_263_ = buf2.readUnsignedByte();
-                if (i_263_ == 1) {
-                    i_260_ = vertex1 = buf1.readSmart() + i_260_;
-                    i_260_ = vertex2 = buf1.readSmart() + i_260_;
-                    i_260_ = i_259_ = buf1.readSmart() + i_260_;
-                    is_240_[i_262_] = vertex1;
-                    is_241_[i_262_] = vertex2;
-                    is_242_[i_262_] = i_259_;
-                }
-                if (i_263_ == 2) {
-                    vertex2 = i_259_;
-                    i_260_ = i_259_ = buf1.readSmart() + i_260_;
-                    is_240_[i_262_] = vertex1;
-                    is_241_[i_262_] = vertex2;
-                    is_242_[i_262_] = i_259_;
-                }
-                if (i_263_ == 3) {
-                    vertex1 = i_259_;
-                    i_260_ = i_259_ = buf1.readSmart() + i_260_;
-                    is_240_[i_262_] = vertex1;
-                    is_241_[i_262_] = vertex2;
-                    is_242_[i_262_] = i_259_;
-                }
-                if (i_263_ == 4) {
-                    int i_264_ = vertex1;
-                    vertex1 = vertex2;
-                    vertex2 = i_264_;
-                    i_260_ = i_259_ = buf1.readSmart() + i_260_;
-                    is_240_[i_262_] = vertex1;
-                    is_241_[i_262_] = vertex2;
-                    is_242_[i_262_] = i_259_;
-                }
-                i_261_ = ++i_262_;
-            }
+            readTriangleVerticesIdk2(
+                    buf1,
+                    buf2
+            );
             buf1.setOffset(simpleTexturesOffset);
             buf2.setOffset(complexTexturesOffset);
             buf3.setOffset(texturesScaleOffset);
             buf4.setOffset(texturesRotationOffset);
             buf5.setOffset(texturesDirectionOffset);
             buf6.setOffset(texturesTranslationOffset);
+            int i_262_;
             int i_265_ = i_262_ = 0;
             while (i_265_ < textureTriangleCount) {
                 int i_266_;
@@ -802,9 +766,6 @@ public final class Model extends Renderable {
             anIntArray_205 = vertexPositionsX;
             anIntArray_191 = vertexPositionsY;
             anIntArray_189 = vertexPositionsZ;
-            triangleVertex1 = is_240_;
-            triangleVertex2 = is_241_;
-            triangleVertex3 = is_242_;
             if (triangleRenderPriorities != null) {
                 int i_268_ = i_262_ = 0;
                 while (i_268_ < triangleRenderPriorities.length) {
@@ -996,50 +957,6 @@ public final class Model extends Renderable {
                 triangleSkins[i_557_] = buf5.readUnsignedByte();
             }
             i_562_ = ++i_557_;
-        }
-    }
-
-    private void readTriangleVertices(InputBuffer buf1, InputBuffer buf2) {
-        int i_557_ = 0;
-        int i_563_ = 0;
-        int i_564_ = 0;
-        int i_565_ = 0;
-        int i_567_;
-        int i_566_ = i_567_ = 0;
-        while (i_566_ < triangleCount) {
-            int i_568_ = buf2.readUnsignedByte();
-            if (i_568_ == 1) {
-                i_565_ = i_557_ = buf1.readSmart() + i_565_;
-                i_565_ = i_563_ = buf1.readSmart() + i_565_;
-                i_565_ = i_564_ = buf1.readSmart() + i_565_;
-                triangleVertex1[i_567_] = i_557_;
-                triangleVertex2[i_567_] = i_563_;
-                triangleVertex3[i_567_] = i_564_;
-            }
-            if (i_568_ == 2) {
-                i_563_ = i_564_;
-                i_565_ = i_564_ = buf1.readSmart() + i_565_;
-                triangleVertex1[i_567_] = i_557_;
-                triangleVertex2[i_567_] = i_563_;
-                triangleVertex3[i_567_] = i_564_;
-            }
-            if (i_568_ == 3) {
-                i_557_ = i_564_;
-                i_565_ = i_564_ = buf1.readSmart() + i_565_;
-                triangleVertex1[i_567_] = i_557_;
-                triangleVertex2[i_567_] = i_563_;
-                triangleVertex3[i_567_] = i_564_;
-            }
-            if (i_568_ == 4) {
-                int i_569_ = i_557_;
-                i_557_ = i_563_;
-                i_563_ = i_569_;
-                i_565_ = i_564_ = buf1.readSmart() + i_565_;
-                triangleVertex1[i_567_] = i_557_;
-                triangleVertex2[i_567_] = i_563_;
-                triangleVertex3[i_567_] = i_564_;
-            }
-            i_566_ = ++i_567_;
         }
     }
 
@@ -1552,7 +1469,7 @@ public final class Model extends Renderable {
 
     public void idkDecode(byte[] data, int i) {
         InputBuffer buf1 = new InputBuffer(data);
-        InputBuffer buffer_1 = new InputBuffer(data);
+        InputBuffer buf2 = new InputBuffer(data);
         InputBuffer buffer_2 = new InputBuffer(data);
         InputBuffer buffer_3 = new InputBuffer(data);
         InputBuffer buffer_4 = new InputBuffer(data);
@@ -1651,9 +1568,9 @@ public final class Model extends Renderable {
         int[] is_67_ = new int[vertexCount];
         int[] is_68_ = new int[vertexCount];
         int[] is_69_ = new int[vertexCount];
-        int[] is_70_ = new int[triangleCount];
-        int[] is_71_ = new int[triangleCount];
-        int[] is_72_ = new int[triangleCount];
+        triangleVertex1 = new int[triangleCount];
+        triangleVertex2 = new int[triangleCount];
+        triangleVertex3 = new int[triangleCount];
         vertexSkins = new int[vertexCount];
         triangleRenderTypes = new int[triangleCount];
         triangleRenderPriorities = new int[triangleCount];
@@ -1703,7 +1620,7 @@ public final class Model extends Renderable {
             }
         }
         buf1.setOffset(vertexFlagsOffset);
-        buffer_1.setOffset(vertexXOffsetOffset);
+        buf2.setOffset(vertexXOffsetOffset);
         buffer_2.setOffset(vertexYOffsetOffset);
         buffer_3.setOffset(vertexZOffsetOffset);
         buffer_4.setOffset(vertexSkinsOffset);
@@ -1716,7 +1633,7 @@ public final class Model extends Renderable {
             int i_83_ = buf1.readUnsignedByte();
             int i_84_ = 0;
             if ((i_83_ & 0x1) != 0) {
-                i_84_ = buffer_1.readSmart();
+                i_84_ = buf2.readSmart();
             }
             int i_85_ = 0;
             if ((i_83_ & 0x2) != 0) {
@@ -1738,7 +1655,7 @@ public final class Model extends Renderable {
             i_81_ = ++i_82_;
         }
         buf1.setOffset(faceColorsOffset);
-        buffer_1.setOffset(faceTypesOffset);
+        buf2.setOffset(faceTypesOffset);
         buffer_2.setOffset(facePrioritiesOffset);
         buffer_3.setOffset(faceAlphasOffset);
         buffer_4.setOffset(faceSkinsOffset);
@@ -1748,7 +1665,7 @@ public final class Model extends Renderable {
         while (i_87_ < triangleCount) {
             is_39_[i_82_] = buf1.readUnsignedShort();
             if (footerFlags == 1) {
-                triangleRenderTypes[i_82_] = buffer_1.readByte();
+                triangleRenderTypes[i_82_] = buf2.readByte();
                 if (triangleRenderTypes[i_82_] == 2) {
                     is_39_[i_82_] = 65535;
                 }
@@ -1779,54 +1696,15 @@ public final class Model extends Renderable {
             i_87_ = ++i_82_;
         }
         buf1.setOffset(faceIndicesOffset);
-        buffer_1.setOffset(faceCompressTypeOffset);
-        i_82_ = 0;
-        int i_88_ = 0;
-        int i_89_ = 0;
-        int i_90_ = 0;
-        int i_92_;
-        int i_91_ = i_92_ = 0;
-        while (i_91_ < triangleCount) {
-            int i_93_;
-            if ((i_93_ = buffer_1.readUnsignedByte()) == 1) {
-                i_90_ = i_82_ = buf1.readSmart() + i_90_;
-                i_90_ = i_88_ = buf1.readSmart() + i_90_;
-                i_90_ = i_89_ = buf1.readSmart() + i_90_;
-                is_70_[i_92_] = i_82_;
-                is_71_[i_92_] = i_88_;
-                is_72_[i_92_] = i_89_;
-            }
-            if (i_93_ == 2) {
-                i_88_ = i_89_;
-                i_90_ = i_89_ = buf1.readSmart() + i_90_;
-                is_70_[i_92_] = i_82_;
-                is_71_[i_92_] = i_88_;
-                is_72_[i_92_] = i_89_;
-            }
-            if (i_93_ == 3) {
-                i_82_ = i_89_;
-                i_90_ = i_89_ = buf1.readSmart() + i_90_;
-                is_70_[i_92_] = i_82_;
-                is_71_[i_92_] = i_88_;
-                is_72_[i_92_] = i_89_;
-            }
-            if (i_93_ == 4) {
-                int i_94_ = i_82_;
-                i_82_ = i_88_;
-                i_88_ = i_94_;
-                i_90_ = i_89_ = buf1.readSmart() + i_90_;
-                is_70_[i_92_] = i_82_;
-                is_71_[i_92_] = i_88_;
-                is_72_[i_92_] = i_89_;
-            }
-            i_91_ = ++i_92_;
-        }
+        buf2.setOffset(faceCompressTypeOffset);
+        readTriangleVerticesIdk(buf1, buf2);
         buf1.setOffset(simpleTexturesOffset);
-        buffer_1.setOffset(complexTexturesOffset);
+        buf2.setOffset(complexTexturesOffset);
         buffer_2.setOffset(texturesScaleOffset);
         buffer_3.setOffset(texturesRotationOffset);
         buffer_4.setOffset(texturesDirectionOffset);
         buffer_5.setOffset(texturesTranslationOffset);
+        int i_92_;
         int i_95_ = i_92_ = 0;
         while (i_95_ < textureTriangleCount) {
             int i_96_;
@@ -1836,9 +1714,9 @@ public final class Model extends Renderable {
                 is_77_[i_92_] = buf1.readUnsignedShort();
             }
             if (i_96_ == 1) {
-                is_75_[i_92_] = buffer_1.readUnsignedShort();
-                is_76_[i_92_] = buffer_1.readUnsignedShort();
-                is_77_[i_92_] = buffer_1.readUnsignedShort();
+                is_75_[i_92_] = buf2.readUnsignedShort();
+                is_76_[i_92_] = buf2.readUnsignedShort();
+                is_77_[i_92_] = buf2.readUnsignedShort();
                 is_35_[i_92_] = buffer_2.readUnsignedShort();
                 is_37_[i_92_] = buffer_2.readUnsignedShort();
                 is_36_[i_92_] = buffer_2.readUnsignedShort();
@@ -1847,9 +1725,9 @@ public final class Model extends Renderable {
                 is_31_[i_92_] = buffer_5.readByte();
             }
             if (i_96_ == 2) {
-                is_75_[i_92_] = buffer_1.readUnsignedShort();
-                is_76_[i_92_] = buffer_1.readUnsignedShort();
-                is_77_[i_92_] = buffer_1.readUnsignedShort();
+                is_75_[i_92_] = buf2.readUnsignedShort();
+                is_76_[i_92_] = buf2.readUnsignedShort();
+                is_77_[i_92_] = buf2.readUnsignedShort();
                 is_35_[i_92_] = buffer_2.readUnsignedShort();
                 is_37_[i_92_] = buffer_2.readUnsignedShort();
                 is_36_[i_92_] = buffer_2.readUnsignedShort();
@@ -1860,9 +1738,9 @@ public final class Model extends Renderable {
                 is_30_[i_92_] = buffer_5.readByte();
             }
             if (i_96_ == 3) {
-                is_75_[i_92_] = buffer_1.readUnsignedShort();
-                is_76_[i_92_] = buffer_1.readUnsignedShort();
-                is_77_[i_92_] = buffer_1.readUnsignedShort();
+                is_75_[i_92_] = buf2.readUnsignedShort();
+                is_76_[i_92_] = buf2.readUnsignedShort();
+                is_77_[i_92_] = buf2.readUnsignedShort();
                 is_35_[i_92_] = buffer_2.readUnsignedShort();
                 is_37_[i_92_] = buffer_2.readUnsignedShort();
                 is_36_[i_92_] = buffer_2.readUnsignedShort();
@@ -1885,9 +1763,6 @@ public final class Model extends Renderable {
         anIntArray_205 = is_67_;
         anIntArray_191 = is_68_;
         anIntArray_189 = is_69_;
-        triangleVertex1 = is_70_;
-        triangleVertex2 = is_71_;
-        triangleVertex3 = is_72_;
     }
 
     public void void_method67() {
@@ -2921,6 +2796,139 @@ public final class Model extends Renderable {
                         animation.translator_z[linkIndex]);
                 pointer = ++linkIndex;
             }
+        }
+    }
+
+
+    private void readTriangleVertices(InputBuffer buf1, InputBuffer buf2) {
+        int i_557_ = 0;
+        int i_563_ = 0;
+        int i_564_ = 0;
+        int i_565_ = 0;
+        int i_567_;
+        int i_566_ = i_567_ = 0;
+        while (i_566_ < triangleCount) {
+            int i_568_ = buf2.readUnsignedByte();
+            if (i_568_ == 1) {
+                i_565_ = i_557_ = buf1.readSmart() + i_565_;
+                i_565_ = i_563_ = buf1.readSmart() + i_565_;
+                i_565_ = i_564_ = buf1.readSmart() + i_565_;
+                triangleVertex1[i_567_] = i_557_;
+                triangleVertex2[i_567_] = i_563_;
+                triangleVertex3[i_567_] = i_564_;
+            }
+            if (i_568_ == 2) {
+                i_563_ = i_564_;
+                i_565_ = i_564_ = buf1.readSmart() + i_565_;
+                triangleVertex1[i_567_] = i_557_;
+                triangleVertex2[i_567_] = i_563_;
+                triangleVertex3[i_567_] = i_564_;
+            }
+            if (i_568_ == 3) {
+                i_557_ = i_564_;
+                i_565_ = i_564_ = buf1.readSmart() + i_565_;
+                triangleVertex1[i_567_] = i_557_;
+                triangleVertex2[i_567_] = i_563_;
+                triangleVertex3[i_567_] = i_564_;
+            }
+            if (i_568_ == 4) {
+                int i_569_ = i_557_;
+                i_557_ = i_563_;
+                i_563_ = i_569_;
+                i_565_ = i_564_ = buf1.readSmart() + i_565_;
+                triangleVertex1[i_567_] = i_557_;
+                triangleVertex2[i_567_] = i_563_;
+                triangleVertex3[i_567_] = i_564_;
+            }
+            i_566_ = ++i_567_;
+        }
+    }
+
+    private void readTriangleVerticesIdk(InputBuffer buf1, InputBuffer buf2) {
+        int i_82_ = 0;
+        int i_88_ = 0;
+        int i_89_ = 0;
+        int i_90_ = 0;
+        int i_92_;
+        int i_91_ = i_92_ = 0;
+        while (i_91_ < triangleCount) {
+            int i_93_;
+            if ((i_93_ = buf2.readUnsignedByte()) == 1) {
+                i_90_ = i_82_ = buf1.readSmart() + i_90_;
+                i_90_ = i_88_ = buf1.readSmart() + i_90_;
+                i_90_ = i_89_ = buf1.readSmart() + i_90_;
+                triangleVertex1[i_92_] = i_82_;
+                triangleVertex2[i_92_] = i_88_;
+                triangleVertex3[i_92_] = i_89_;
+            }
+            if (i_93_ == 2) {
+                i_88_ = i_89_;
+                i_90_ = i_89_ = buf1.readSmart() + i_90_;
+                triangleVertex1[i_92_] = i_82_;
+                triangleVertex2[i_92_] = i_88_;
+                triangleVertex3[i_92_] = i_89_;
+            }
+            if (i_93_ == 3) {
+                i_82_ = i_89_;
+                i_90_ = i_89_ = buf1.readSmart() + i_90_;
+                triangleVertex1[i_92_] = i_82_;
+                triangleVertex2[i_92_] = i_88_;
+                triangleVertex3[i_92_] = i_89_;
+            }
+            if (i_93_ == 4) {
+                int i_94_ = i_82_;
+                i_82_ = i_88_;
+                i_88_ = i_94_;
+                i_90_ = i_89_ = buf1.readSmart() + i_90_;
+                triangleVertex1[i_92_] = i_82_;
+                triangleVertex2[i_92_] = i_88_;
+                triangleVertex3[i_92_] = i_89_;
+            }
+            i_91_ = ++i_92_;
+        }
+    }
+
+    private void readTriangleVerticesIdk2(InputBuffer buf1, InputBuffer buf2) {
+        int vertex1 = 0;
+        int vertex2 = 0;
+        int i_259_ = 0;
+        int i_260_ = 0;
+        int i_262_;
+        int i_261_ = i_262_ = 0;
+        while (i_261_ < triangleCount) {
+            int i_263_ = buf2.readUnsignedByte();
+            if (i_263_ == 1) {
+                i_260_ = vertex1 = buf1.readSmart() + i_260_;
+                i_260_ = vertex2 = buf1.readSmart() + i_260_;
+                i_260_ = i_259_ = buf1.readSmart() + i_260_;
+                triangleVertex1[i_262_] = vertex1;
+                triangleVertex2[i_262_] = vertex2;
+                triangleVertex3[i_262_] = i_259_;
+            }
+            if (i_263_ == 2) {
+                vertex2 = i_259_;
+                i_260_ = i_259_ = buf1.readSmart() + i_260_;
+                triangleVertex1[i_262_] = vertex1;
+                triangleVertex2[i_262_] = vertex2;
+                triangleVertex3[i_262_] = i_259_;
+            }
+            if (i_263_ == 3) {
+                vertex1 = i_259_;
+                i_260_ = i_259_ = buf1.readSmart() + i_260_;
+                triangleVertex1[i_262_] = vertex1;
+                triangleVertex2[i_262_] = vertex2;
+                triangleVertex3[i_262_] = i_259_;
+            }
+            if (i_263_ == 4) {
+                int i_264_ = vertex1;
+                vertex1 = vertex2;
+                vertex2 = i_264_;
+                i_260_ = i_259_ = buf1.readSmart() + i_260_;
+                triangleVertex1[i_262_] = vertex1;
+                triangleVertex2[i_262_] = vertex2;
+                triangleVertex3[i_262_] = i_259_;
+            }
+            i_261_ = ++i_262_;
         }
     }
 }
