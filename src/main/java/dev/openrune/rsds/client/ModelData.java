@@ -41,7 +41,7 @@ public class ModelData {
         buf1.setOffset(data.length - 23);
         this.vertexCount = buf1.readUnsignedShort();
         this.triangleCount = buf1.readUnsignedShort();
-        this.textureTriangleCount = buf1.readUnsignedByte();
+        int textureTriangleCount = buf1.readUnsignedByte();
         int footerFlags = buf1.readUnsignedByte();
         boolean hasFaceTypes = (footerFlags & 0x1) == 1;
         int modelPriority = buf1.readUnsignedByte();
@@ -205,7 +205,7 @@ public class ModelData {
         buf4.setOffset(texturesRotationOffset);
         buf5.setOffset(texturesDirectionOffset);
         buf6.setOffset(texturesTranslationOffset);
-        readVersionedTextures(buf1, buf2, buf3, buf4, buf5, buf6, 12, textureRenderTypes, textureTransV, textureDirection, textureTransU, textureRotation, textureScaleY, textureScaleZ, textureScaleX, textureSpeed);
+        readVersionedTextures(buf1, buf2, buf3, buf4, buf5, buf6, textureTriangleCount, 12, textureRenderTypes, textureTransV, textureDirection, textureTransU, textureRotation, textureScaleY, textureScaleZ, textureScaleX, textureSpeed);
         if (modelPriority != 255) {
             int index;
             int carat = index = 0;
@@ -239,7 +239,7 @@ public class ModelData {
         buf1.setOffset(is.length - 23);
         this.vertexCount = buf1.readUnsignedShort();
         this.triangleCount = buf1.readUnsignedShort();
-        this.textureTriangleCount = buf1.readUnsignedByte();
+        int textureTriangleCount = buf1.readUnsignedByte();
         int footerFlags = buf1.readUnsignedByte();
         boolean hasFaceTypes = (footerFlags & 0x1) == 1;//FACE_TYPES_FLAG
         boolean hasVersion = (footerFlags & 0x8) == 8;//VERSION_FLAG
@@ -424,7 +424,7 @@ public class ModelData {
             buf4.setOffset(texturesRotationOffset);
             buf5.setOffset(texturesDirectionOffset);
             buf6.setOffset(texturesTranslationOffset);
-            readVersionedTextures(buf1, buf2, buf3, buf4, buf5, buf6, version, textureRenderTypes, textureTransV, textureDirection, textureTransU, textureRotation, textureScaleY, textureScaleZ, textureScaleX, textureSpeed);
+            readVersionedTextures(buf1, buf2, buf3, buf4, buf5, buf6, textureTriangleCount, version, textureRenderTypes, textureTransV, textureDirection, textureTransU, textureRotation, textureScaleY, textureScaleZ, textureScaleX, textureSpeed);
             if (modelPriority != 255) {
                 int index ;
                 int carat = index = 0;
@@ -713,8 +713,7 @@ public class ModelData {
         }
     }
 
-
-    private void readVersionedTextures(InputBuffer buf1, InputBuffer buf2, InputBuffer buf3, InputBuffer buf4, InputBuffer buf5, InputBuffer buf6, int version, byte[] textureRenderTypes, byte[] textureTransV, byte[] textureDirection, byte[] textureTransU, byte[] textureRotation, byte[] textureScaleY, int[] textureScaleZ, int[] textureScaleX, int[] textureSpeed) {
+    private void readVersionedTextures(InputBuffer buf1, InputBuffer buf2, InputBuffer buf3, InputBuffer buf4, InputBuffer buf5, InputBuffer buf6, int textureTriangleCount, int version, byte[] textureRenderTypes, byte[] textureTransV, byte[] textureDirection, byte[] textureTransU, byte[] textureRotation, byte[] textureScaleY, int[] textureScaleZ, int[] textureScaleX, int[] textureSpeed) {
         int index;
         int carat = index = 0;
         while (carat < textureTriangleCount) {

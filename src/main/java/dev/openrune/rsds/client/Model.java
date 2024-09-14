@@ -136,9 +136,9 @@ public final class Model extends Renderable {
         this.vertexPositionsZ = modelData.vertexPositionsZ;
         this.vertexSkins = modelData.vertexSkins;
         this.aBoolean_217 = modelData.aBoolean_217;
-        this.textureTriangleVertex1 = modelData.textureTriangleVertex1;
-        this.textureTriangleVertex2 = modelData.textureTriangleVertex2;
-        this.textureTriangleVertex3 = modelData.textureTriangleVertex3;
+        this.textureTriangleVertex1 = modelData.textureTriangleCount > 0 ? modelData.textureTriangleVertex1 : null;
+        this.textureTriangleVertex2 = modelData.textureTriangleCount > 0 ? modelData.textureTriangleVertex2 : null;
+        this.textureTriangleVertex3 = modelData.textureTriangleCount > 0 ? modelData.textureTriangleVertex3 : null;
         this.triangleAlphas = modelData.triangleAlphas;
         this.triangleRenderTypes = modelData.triangleRenderTypes;
         this.vertexCount = modelData.vertexCount;
