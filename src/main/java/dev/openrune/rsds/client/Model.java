@@ -1473,8 +1473,8 @@ public final class Model extends Renderable {
         InputBuffer buffer_5 = new InputBuffer(data);
         InputBuffer buffer_6 = new InputBuffer(data);
         buf1.setOffset(data.length - 23);
-        int vertexCount = buf1.readUnsignedShort();
-        int triangleCount = buf1.readUnsignedShort();
+        this.vertexCount = buf1.readUnsignedShort();
+        this.triangleCount = buf1.readUnsignedShort();
         int textureTriangleCount = buf1.readUnsignedByte();
         int footerFlags = buf1.readUnsignedByte();
         boolean hasFaceTypes = (footerFlags & 0x1) == 1;
@@ -1502,7 +1502,7 @@ public final class Model extends Renderable {
         int[] is_36_ = null;
         int[] is_37_ = null;
         short[] is_38_ = null;
-        int[] is_39_ = new int[triangleCount];
+        modelColors = new int[triangleCount];
         if (textureTriangleCount > 0) {
             textureRenderTypes = new byte[textureTriangleCount];
             buf1.setOffset(0);
@@ -1562,9 +1562,9 @@ public final class Model extends Renderable {
         int texturesDirectionOffset = offset += complexTextureFaceCount;
         int texturesTranslationOffset = offset += complexTextureFaceCount;
         offset += complexTextureFaceCount + cubeTextureFaceCount * 2;
-        int[] is_67_ = new int[vertexCount];
-        int[] is_68_ = new int[vertexCount];
-        int[] is_69_ = new int[vertexCount];
+        anIntArray_205 = new int[vertexCount];
+        anIntArray_191 = new int[vertexCount];
+        anIntArray_189 = new int[vertexCount];
         triangleVertex1 = new int[triangleCount];
         triangleVertex2 = new int[triangleCount];
         triangleVertex3 = new int[triangleCount];
@@ -1595,7 +1595,7 @@ public final class Model extends Renderable {
         if (hasTextures == 1 && textureTriangleCount > 0) {
             is_28_ = new byte[triangleCount];
         }
-        is_39_ = new int[triangleCount];
+        modelColors = new int[triangleCount];
         int[] is_75_ = null;
         int[] is_76_ = null;
         int[] is_77_ = null;
@@ -1640,12 +1640,12 @@ public final class Model extends Renderable {
             if ((i_83_ & 0x4) != 0) {
                 i_86_ = buffer_3.readSmart();
             }
-            is_67_[i_82_] = i_78_ + i_84_;
-            is_68_[i_82_] = i_79_ + i_85_;
-            is_69_[i_82_] = i_80_ + i_86_;
-            i_78_ = is_67_[i_82_];
-            i_79_ = is_68_[i_82_];
-            i_80_ = is_69_[i_82_];
+            anIntArray_205[i_82_] = i_78_ + i_84_;
+            anIntArray_191[i_82_] = i_79_ + i_85_;
+            anIntArray_189[i_82_] = i_80_ + i_86_;
+            i_78_ = anIntArray_205[i_82_];
+            i_79_ = anIntArray_191[i_82_];
+            i_80_ = anIntArray_189[i_82_];
             if (vertexSkins != null) {
                 vertexSkins[i_82_] = buffer_4.readUnsignedByte();
             }
@@ -1660,11 +1660,11 @@ public final class Model extends Renderable {
         buffer_6.setOffset(faceTextureIndicesOffset);
         int i_87_ = i_82_ = 0;
         while (i_87_ < triangleCount) {
-            is_39_[i_82_] = buf1.readUnsignedShort();
+            modelColors[i_82_] = buf1.readUnsignedShort();
             if (footerFlags == 1) {
                 triangleRenderTypes[i_82_] = buf2.readByte();
                 if (triangleRenderTypes[i_82_] == 2) {
-                    is_39_[i_82_] = 65535;
+                    modelColors[i_82_] = 65535;
                 }
                 triangleRenderTypes[i_82_] = 0;
             }
@@ -1754,12 +1754,6 @@ public final class Model extends Renderable {
                 i_97_ = ++i_92_;
             }
         }
-        modelColors = is_39_;
-        this.vertexCount = vertexCount;
-        this.triangleCount = triangleCount;
-        anIntArray_205 = is_67_;
-        anIntArray_191 = is_68_;
-        anIntArray_189 = is_69_;
     }
 
     public void void_method67() {
