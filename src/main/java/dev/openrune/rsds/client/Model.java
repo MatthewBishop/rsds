@@ -1541,51 +1541,51 @@ public final class Model extends Renderable {
         buf5.setOffset(texturesDirectionOffset);
         buf6.setOffset(texturesTranslationOffset);
         {
-            int i_92_;
-            int i_95_ = i_92_ = 0;
-            while (i_95_ < textureTriangleCount) {
+            int index;
+            int carat = index = 0;
+            while (carat < textureTriangleCount) {
                 int i_96_;
-                if ((i_96_ = textureRenderTypes[i_92_] & 0xff) == 0) {
-                    textureTriangleVertex1[i_92_] = buf1.readUnsignedShort();
-                    textureTriangleVertex2[i_92_] = buf1.readUnsignedShort();
-                    textureTriangleVertex3[i_92_] = buf1.readUnsignedShort();
+                if ((i_96_ = textureRenderTypes[index] & 0xff) == 0) {
+                    textureTriangleVertex1[index] = buf1.readUnsignedShort();
+                    textureTriangleVertex2[index] = buf1.readUnsignedShort();
+                    textureTriangleVertex3[index] = buf1.readUnsignedShort();
                 }
                 if (i_96_ == 1) {
-                    textureTriangleVertex1[i_92_] = buf2.readUnsignedShort();
-                    textureTriangleVertex2[i_92_] = buf2.readUnsignedShort();
-                    textureTriangleVertex3[i_92_] = buf2.readUnsignedShort();
-                    textureScaleZ[i_92_] = buf3.readUnsignedShort();
-                    textureSpeed[i_92_] = buf3.readUnsignedShort();
-                    textureScaleX[i_92_] = buf3.readUnsignedShort();
-                    textureRotation[i_92_] = buf4.readByte();
-                    textureScaleY[i_92_] = buf5.readByte();
-                    textureDirection[i_92_] = buf6.readByte();
+                    textureTriangleVertex1[index] = buf2.readUnsignedShort();
+                    textureTriangleVertex2[index] = buf2.readUnsignedShort();
+                    textureTriangleVertex3[index] = buf2.readUnsignedShort();
+                    textureScaleZ[index] = buf3.readUnsignedShort();
+                    textureSpeed[index] = buf3.readUnsignedShort();
+                    textureScaleX[index] = buf3.readUnsignedShort();
+                    textureRotation[index] = buf4.readByte();
+                    textureScaleY[index] = buf5.readByte();
+                    textureDirection[index] = buf6.readByte();
                 }
                 if (i_96_ == 2) {
-                    textureTriangleVertex1[i_92_] = buf2.readUnsignedShort();
-                    textureTriangleVertex2[i_92_] = buf2.readUnsignedShort();
-                    textureTriangleVertex3[i_92_] = buf2.readUnsignedShort();
-                    textureScaleZ[i_92_] = buf3.readUnsignedShort();
-                    textureSpeed[i_92_] = buf3.readUnsignedShort();
-                    textureScaleX[i_92_] = buf3.readUnsignedShort();
-                    textureRotation[i_92_] = buf4.readByte();
-                    textureScaleY[i_92_] = buf5.readByte();
-                    textureDirection[i_92_] = buf6.readByte();
-                    textureTransU[i_92_] = buf6.readByte();
-                    textureTransV[i_92_] = buf6.readByte();
+                    textureTriangleVertex1[index] = buf2.readUnsignedShort();
+                    textureTriangleVertex2[index] = buf2.readUnsignedShort();
+                    textureTriangleVertex3[index] = buf2.readUnsignedShort();
+                    textureScaleZ[index] = buf3.readUnsignedShort();
+                    textureSpeed[index] = buf3.readUnsignedShort();
+                    textureScaleX[index] = buf3.readUnsignedShort();
+                    textureRotation[index] = buf4.readByte();
+                    textureScaleY[index] = buf5.readByte();
+                    textureDirection[index] = buf6.readByte();
+                    textureTransU[index] = buf6.readByte();
+                    textureTransV[index] = buf6.readByte();
                 }
                 if (i_96_ == 3) {
-                    textureTriangleVertex1[i_92_] = buf2.readUnsignedShort();
-                    textureTriangleVertex2[i_92_] = buf2.readUnsignedShort();
-                    textureTriangleVertex3[i_92_] = buf2.readUnsignedShort();
-                    textureScaleZ[i_92_] = buf3.readUnsignedShort();
-                    textureSpeed[i_92_] = buf3.readUnsignedShort();
-                    textureScaleX[i_92_] = buf3.readUnsignedShort();
-                    textureRotation[i_92_] = buf4.readByte();
-                    textureScaleY[i_92_] = buf5.readByte();
-                    textureDirection[i_92_] = buf6.readByte();
+                    textureTriangleVertex1[index] = buf2.readUnsignedShort();
+                    textureTriangleVertex2[index] = buf2.readUnsignedShort();
+                    textureTriangleVertex3[index] = buf2.readUnsignedShort();
+                    textureScaleZ[index] = buf3.readUnsignedShort();
+                    textureSpeed[index] = buf3.readUnsignedShort();
+                    textureScaleX[index] = buf3.readUnsignedShort();
+                    textureRotation[index] = buf4.readByte();
+                    textureScaleY[index] = buf5.readByte();
+                    textureDirection[index] = buf6.readByte();
                 }
-                i_95_ = ++i_92_;
+                carat = ++index;
             }
         }
         int i_92_;
