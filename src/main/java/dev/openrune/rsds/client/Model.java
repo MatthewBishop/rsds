@@ -411,7 +411,6 @@ public final class Model extends Renderable {
         textureTriangleVertex3 = var_a_sub_46_329_.textureTriangleVertex3;
     }
 
-    @SuppressWarnings("InverseElseComparator")
     public Model(byte[] is) {
         InputBuffer buf1 = new InputBuffer(is);
         InputBuffer buf2 = new InputBuffer(is);
@@ -612,24 +611,24 @@ public final class Model extends Renderable {
             buf5.setOffset(texturesDirectionOffset);
             buf6.setOffset(texturesTranslationOffset);
             readVersionedTextures(buf1, buf2, buf3, buf4, buf5, buf6, textureTriangleCount, version, textureRenderTypes, textureTransV, textureDirection, textureTransU, textureRotation, textureScaleY, textureScaleZ, textureScaleX, textureSpeed, textureTriangleVertex1, textureTriangleVertex2, textureTriangleVertex3);
-            int i_262_ ;
             if (modelPriority != 255) {
-                int i_267_ = i_262_ = 0;
-                while (i_267_ < triangleCount) {
-                    triangleRenderPriorities[i_262_] = modelPriority;
-                    i_267_ = ++i_262_;
+                int index ;
+                int carat = index = 0;
+                while (carat < triangleCount) {
+                    triangleRenderPriorities[index] = modelPriority;
+                    carat = ++index;
                 }
             }
             if (triangleRenderPriorities != null) {
-                int i_268_ = i_262_ = 0;
-                while (i_268_ < triangleRenderPriorities.length) {
-                    triangleRenderPriorities[i_262_] = 10;
-                    i_268_ = ++i_262_;
+                int index ;
+                int carat = index = 0;
+                while (carat < triangleRenderPriorities.length) {
+                    triangleRenderPriorities[index] = 10;
+                    carat = ++index;
                 }
             }
             if (this.vertexCount > 4096) {
-                System.out
-                        .println("Too many vertices for this poor 317 rendering engine.");
+                System.out.println("Too many vertices for this poor 317 rendering engine.");
             }
         }
     }
@@ -1464,12 +1463,12 @@ public final class Model extends Renderable {
         buf5.setOffset(texturesDirectionOffset);
         buf6.setOffset(texturesTranslationOffset);
         readVersionedTextures(buf1, buf2, buf3, buf4, buf5, buf6, textureTriangleCount, 12, textureRenderTypes, textureTransV, textureDirection, textureTransU, textureRotation, textureScaleY, textureScaleZ, textureScaleX, textureSpeed, textureTriangleVertex1, textureTriangleVertex2, textureTriangleVertex3);
-        int i_92_;
         if (modelPriority != 255) {
-            int i_97_ = i_92_ = 0;
-            while (i_97_ < triangleCount) {
-                triangleRenderPriorities[i_92_] = modelPriority;
-                i_97_ = ++i_92_;
+            int index;
+            int carat = index = 0;
+            while (carat < triangleCount) {
+                triangleRenderPriorities[index] = modelPriority;
+                carat = ++index;
             }
         }
     }
