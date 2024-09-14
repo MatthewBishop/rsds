@@ -99,11 +99,11 @@ public final class Model extends Renderable {
 
     public int[][] anIntArrayArray_173;
     public int[][] anIntArrayArray_209;
-    public int[] anIntArray_146;
+    public int[] triangleVertex2;
     private int[] triangleSkins;
-    private int[] anIntArray_155;
+    private int[] textureTriangleVertex2;
     private int[] anIntArray_156;
-    private int[] anIntArray_163;
+    private int[] textureTriangleVertex1;
     public int[] triangleRenderPriorities;
     public int[] modelColors;
     public int[] triangleRenderTypes;
@@ -112,11 +112,11 @@ public final class Model extends Renderable {
     private int[] anIntArray_182;
     private int[] triangleAlphas;
     public int[] anIntArray_189;
-    public int[] anIntArray_190;
+    public int[] triangleVertex3;
     public int[] anIntArray_191;
-    public int[] anIntArray_204;
+    public int[] triangleVertex1;
     public int[] anIntArray_205;
-    private int[] anIntArray_208;
+    private int[] textureTriangleVertex3;
     VertexNormal[] aVertexNormaArray;
     public boolean aBoolean_211 = false;
     public boolean aBoolean_217;
@@ -126,9 +126,9 @@ public final class Model extends Renderable {
     public int anInt_170;
     private int anInt_172;
     public int anInt_181;
-    private int anInt_186;
+    private int textureTriangleCount;
     private int anInt_196;
-    public int modelCount;
+    public int triangleCount;
     public int anInt_201;
     public int anInt_210;
     private int anInt_213;
@@ -146,8 +146,8 @@ public final class Model extends Renderable {
         boolean bool_350_ = false;
         boolean bool_351_ = false;
         vertexCount = 0;
-        modelCount = 0;
-        anInt_186 = 0;
+        triangleCount = 0;
+        textureTriangleCount = 0;
         anInt_213 = -1;
         int i_353_;
         int i_352_ = i_353_ = 0;
@@ -155,8 +155,8 @@ public final class Model extends Renderable {
             Model var_a_sub_46_354_;
             if ((var_a_sub_46_354_ = models[i_353_]) != null) {
                 vertexCount += var_a_sub_46_354_.vertexCount;
-                modelCount += var_a_sub_46_354_.modelCount;
-                anInt_186 += var_a_sub_46_354_.anInt_186;
+                triangleCount += var_a_sub_46_354_.triangleCount;
+                textureTriangleCount += var_a_sub_46_354_.textureTriangleCount;
                 bool = bool | var_a_sub_46_354_.triangleRenderTypes != null;
                 if (var_a_sub_46_354_.triangleRenderPriorities != null) {
                     bool_349_ = true;
@@ -177,30 +177,30 @@ public final class Model extends Renderable {
         anIntArray_205 = new int[vertexCount];
         anIntArray_191 = new int[vertexCount];
         anIntArray_189 = new int[vertexCount];
-        anIntArray_204 = new int[modelCount];
-        anIntArray_146 = new int[modelCount];
-        anIntArray_190 = new int[modelCount];
-        anIntArray_182 = new int[modelCount];
-        anIntArray_156 = new int[modelCount];
-        anIntArray_171 = new int[modelCount];
-        anIntArray_163 = new int[anInt_186];
-        anIntArray_155 = new int[anInt_186];
-        anIntArray_208 = new int[anInt_186];
+        triangleVertex1 = new int[triangleCount];
+        triangleVertex2 = new int[triangleCount];
+        triangleVertex3 = new int[triangleCount];
+        anIntArray_182 = new int[triangleCount];
+        anIntArray_156 = new int[triangleCount];
+        anIntArray_171 = new int[triangleCount];
+        textureTriangleVertex1 = new int[textureTriangleCount];
+        textureTriangleVertex2 = new int[textureTriangleCount];
+        textureTriangleVertex3 = new int[textureTriangleCount];
         if (bool) {
-            triangleRenderTypes = new int[modelCount];
+            triangleRenderTypes = new int[triangleCount];
         }
         if (bool_349_) {
-            triangleRenderPriorities = new int[modelCount];
+            triangleRenderPriorities = new int[triangleCount];
         }
         if (bool_350_) {
-            triangleAlphas = new int[modelCount];
+            triangleAlphas = new int[triangleCount];
         }
         if (bool_351_) {
-            modelColors = new int[modelCount];
+            modelColors = new int[triangleCount];
         }
         vertexCount = 0;
-        modelCount = 0;
-        anInt_186 = 0;
+        triangleCount = 0;
+        textureTriangleCount = 0;
         i_353_ = 0;
         int i_356_;
         int i_355_ = i_356_ = 0;
@@ -218,59 +218,59 @@ public final class Model extends Renderable {
                     i_359_ = ++i_360_;
                 }
                 int i_361_ = i_360_ = 0;
-                while (i_361_ < var_a_sub_46_357_.modelCount) {
-                    anIntArray_204[modelCount] = var_a_sub_46_357_.anIntArray_204[i_360_]
+                while (i_361_ < var_a_sub_46_357_.triangleCount) {
+                    triangleVertex1[triangleCount] = var_a_sub_46_357_.triangleVertex1[i_360_]
                             + i_358_;
-                    anIntArray_146[modelCount] = var_a_sub_46_357_.anIntArray_146[i_360_]
+                    triangleVertex2[triangleCount] = var_a_sub_46_357_.triangleVertex2[i_360_]
                             + i_358_;
-                    anIntArray_190[modelCount] = var_a_sub_46_357_.anIntArray_190[i_360_]
+                    triangleVertex3[triangleCount] = var_a_sub_46_357_.triangleVertex3[i_360_]
                             + i_358_;
-                    anIntArray_182[modelCount] = var_a_sub_46_357_.anIntArray_182[i_360_];
-                    anIntArray_156[modelCount] = var_a_sub_46_357_.anIntArray_156[i_360_];
-                    anIntArray_171[modelCount] = var_a_sub_46_357_.anIntArray_171[i_360_];
+                    anIntArray_182[triangleCount] = var_a_sub_46_357_.anIntArray_182[i_360_];
+                    anIntArray_156[triangleCount] = var_a_sub_46_357_.anIntArray_156[i_360_];
+                    anIntArray_171[triangleCount] = var_a_sub_46_357_.anIntArray_171[i_360_];
                     if (bool) {
                         if (var_a_sub_46_357_.triangleRenderTypes == null) {
-                            triangleRenderTypes[modelCount] = 0;
+                            triangleRenderTypes[triangleCount] = 0;
                         } else {
                             int i_362_;
                             if (((i_362_ = var_a_sub_46_357_.triangleRenderTypes[i_360_]) & 0x2) == 2) {
                                 i_362_ += i_353_ << 2;
                             }
-                            triangleRenderTypes[modelCount] = i_362_;
+                            triangleRenderTypes[triangleCount] = i_362_;
                         }
                     }
                     if (bool_349_) {
                         if (var_a_sub_46_357_.triangleRenderPriorities == null) {
-                            triangleRenderPriorities[modelCount] = var_a_sub_46_357_.anInt_213;
+                            triangleRenderPriorities[triangleCount] = var_a_sub_46_357_.anInt_213;
                         } else {
-                            triangleRenderPriorities[modelCount] = var_a_sub_46_357_.triangleRenderPriorities[i_360_];
+                            triangleRenderPriorities[triangleCount] = var_a_sub_46_357_.triangleRenderPriorities[i_360_];
                         }
                     }
                     if (bool_350_) {
                         if (var_a_sub_46_357_.triangleAlphas == null) {
-                            triangleAlphas[modelCount] = 0;
+                            triangleAlphas[triangleCount] = 0;
                         } else {
-                            triangleAlphas[modelCount] = var_a_sub_46_357_.triangleAlphas[i_360_];
+                            triangleAlphas[triangleCount] = var_a_sub_46_357_.triangleAlphas[i_360_];
                         }
                     }
                     if (bool_351_ && var_a_sub_46_357_.modelColors != null) {
-                        modelColors[modelCount] = var_a_sub_46_357_.modelColors[i_360_];
+                        modelColors[triangleCount] = var_a_sub_46_357_.modelColors[i_360_];
                     }
-                    modelCount++;
+                    triangleCount++;
                     i_361_ = ++i_360_;
                 }
                 int i_363_ = i_360_ = 0;
-                while (i_363_ < var_a_sub_46_357_.anInt_186) {
-                    anIntArray_163[anInt_186] = var_a_sub_46_357_.anIntArray_163[i_360_]
+                while (i_363_ < var_a_sub_46_357_.textureTriangleCount) {
+                    textureTriangleVertex1[textureTriangleCount] = var_a_sub_46_357_.textureTriangleVertex1[i_360_]
                             + i_358_;
-                    anIntArray_155[anInt_186] = var_a_sub_46_357_.anIntArray_155[i_360_]
+                    textureTriangleVertex2[textureTriangleCount] = var_a_sub_46_357_.textureTriangleVertex2[i_360_]
                             + i_358_;
-                    anIntArray_208[anInt_186] = var_a_sub_46_357_.anIntArray_208[i_360_]
+                    textureTriangleVertex3[textureTriangleCount] = var_a_sub_46_357_.textureTriangleVertex3[i_360_]
                             + i_358_;
-                    anInt_186++;
+                    textureTriangleCount++;
                     i_363_ = ++i_360_;
                 }
-                i_353_ += var_a_sub_46_357_.anInt_186;
+                i_353_ += var_a_sub_46_357_.textureTriangleCount;
             }
             i_355_ = ++i_356_;
         }
@@ -280,8 +280,8 @@ public final class Model extends Renderable {
     public Model(boolean bool, boolean bool_142_, Model var_a_sub_46_143_) {
         aBoolean_217 = false;
         vertexCount = var_a_sub_46_143_.vertexCount;
-        modelCount = var_a_sub_46_143_.modelCount;
-        anInt_186 = var_a_sub_46_143_.anInt_186;
+        triangleCount = var_a_sub_46_143_.triangleCount;
+        textureTriangleCount = var_a_sub_46_143_.textureTriangleCount;
         if (bool) {
             anIntArray_191 = new int[vertexCount];
             System.arraycopy(var_a_sub_46_143_.anIntArray_191, 0,
@@ -290,27 +290,27 @@ public final class Model extends Renderable {
             anIntArray_191 = var_a_sub_46_143_.anIntArray_191;
         }
         if (bool_142_) {
-            anIntArray_182 = new int[modelCount];
-            anIntArray_156 = new int[modelCount];
-            anIntArray_171 = new int[modelCount];
+            anIntArray_182 = new int[triangleCount];
+            anIntArray_156 = new int[triangleCount];
+            anIntArray_171 = new int[triangleCount];
             int i_144_;
             int i = i_144_ = 0;
-            while (i < modelCount) {
+            while (i < triangleCount) {
                 anIntArray_182[i_144_] = var_a_sub_46_143_.anIntArray_182[i_144_];
                 anIntArray_156[i_144_] = var_a_sub_46_143_.anIntArray_156[i_144_];
                 anIntArray_171[i_144_] = var_a_sub_46_143_.anIntArray_171[i_144_];
                 i = ++i_144_;
             }
-            triangleRenderTypes = new int[modelCount];
+            triangleRenderTypes = new int[triangleCount];
             if (var_a_sub_46_143_.triangleRenderTypes == null) {
                 int i_145_ = i_144_ = 0;
-                while (i_145_ < modelCount) {
+                while (i_145_ < triangleCount) {
                     triangleRenderTypes[i_144_] = 0;
                     i_145_ = ++i_144_;
                 }
             } else {
                 System.arraycopy(var_a_sub_46_143_.triangleRenderTypes, 0,
-                        triangleRenderTypes, 0, modelCount);
+                        triangleRenderTypes, 0, triangleCount);
             }
             vertexNormals = new VertexNormal[vertexCount];
             int i_146_ = i_144_ = 0;
@@ -336,12 +336,12 @@ public final class Model extends Renderable {
         triangleAlphas = var_a_sub_46_143_.triangleAlphas;
         triangleRenderPriorities = var_a_sub_46_143_.triangleRenderPriorities;
         anInt_213 = var_a_sub_46_143_.anInt_213;
-        anIntArray_204 = var_a_sub_46_143_.anIntArray_204;
-        anIntArray_146 = var_a_sub_46_143_.anIntArray_146;
-        anIntArray_190 = var_a_sub_46_143_.anIntArray_190;
-        anIntArray_163 = var_a_sub_46_143_.anIntArray_163;
-        anIntArray_155 = var_a_sub_46_143_.anIntArray_155;
-        anIntArray_208 = var_a_sub_46_143_.anIntArray_208;
+        triangleVertex1 = var_a_sub_46_143_.triangleVertex1;
+        triangleVertex2 = var_a_sub_46_143_.triangleVertex2;
+        triangleVertex3 = var_a_sub_46_143_.triangleVertex3;
+        textureTriangleVertex1 = var_a_sub_46_143_.textureTriangleVertex1;
+        textureTriangleVertex2 = var_a_sub_46_143_.textureTriangleVertex2;
+        textureTriangleVertex3 = var_a_sub_46_143_.textureTriangleVertex3;
         modelHeight = var_a_sub_46_143_.modelHeight;
         anInt_181 = var_a_sub_46_143_.anInt_181;
         anInt_170 = var_a_sub_46_143_.anInt_170;
@@ -357,8 +357,8 @@ public final class Model extends Renderable {
                  Model var_a_sub_46_329_) {
         aBoolean_217 = false;
         vertexCount = var_a_sub_46_329_.vertexCount;
-        modelCount = var_a_sub_46_329_.modelCount;
-        anInt_186 = var_a_sub_46_329_.anInt_186;
+        triangleCount = var_a_sub_46_329_.triangleCount;
+        textureTriangleCount = var_a_sub_46_329_.textureTriangleCount;
         if (bool_328_) {
             anIntArray_205 = var_a_sub_46_329_.anIntArray_205;
             anIntArray_191 = var_a_sub_46_329_.anIntArray_191;
@@ -379,37 +379,37 @@ public final class Model extends Renderable {
         if (bool) {
             modelColors = var_a_sub_46_329_.modelColors;
         } else {
-            modelColors = new int[modelCount];
+            modelColors = new int[triangleCount];
             System.arraycopy(var_a_sub_46_329_.modelColors, 0, modelColors, 0,
-                    modelCount);
+                    triangleCount);
         }
         if (bool_327_) {
             triangleAlphas = var_a_sub_46_329_.triangleAlphas;
         } else {
-            triangleAlphas = new int[modelCount];
+            triangleAlphas = new int[triangleCount];
             if (var_a_sub_46_329_.triangleAlphas == null) {
                 int i_331_;
                 int i = i_331_ = 0;
-                while (i < modelCount) {
+                while (i < triangleCount) {
                     triangleAlphas[i_331_] = 0;
                     i = ++i_331_;
                 }
             } else {
                 System.arraycopy(var_a_sub_46_329_.triangleAlphas, 0,
-                        triangleAlphas, 0, modelCount);
+                        triangleAlphas, 0, triangleCount);
             }
         }
         vertexSkins = var_a_sub_46_329_.vertexSkins;
         triangleSkins = var_a_sub_46_329_.triangleSkins;
         triangleRenderTypes = var_a_sub_46_329_.triangleRenderTypes;
-        anIntArray_204 = var_a_sub_46_329_.anIntArray_204;
-        anIntArray_146 = var_a_sub_46_329_.anIntArray_146;
-        anIntArray_190 = var_a_sub_46_329_.anIntArray_190;
+        triangleVertex1 = var_a_sub_46_329_.triangleVertex1;
+        triangleVertex2 = var_a_sub_46_329_.triangleVertex2;
+        triangleVertex3 = var_a_sub_46_329_.triangleVertex3;
         triangleRenderPriorities = var_a_sub_46_329_.triangleRenderPriorities;
         anInt_213 = var_a_sub_46_329_.anInt_213;
-        anIntArray_163 = var_a_sub_46_329_.anIntArray_163;
-        anIntArray_155 = var_a_sub_46_329_.anIntArray_155;
-        anIntArray_208 = var_a_sub_46_329_.anIntArray_208;
+        textureTriangleVertex1 = var_a_sub_46_329_.textureTriangleVertex1;
+        textureTriangleVertex2 = var_a_sub_46_329_.textureTriangleVertex2;
+        textureTriangleVertex3 = var_a_sub_46_329_.textureTriangleVertex3;
     }
 
     @SuppressWarnings("InverseElseComparator")
@@ -799,13 +799,13 @@ public final class Model extends Renderable {
             }
             modelColors = is_208_;
             this.vertexCount = vertexCount;
-            modelCount = triangleCount;
+            this.triangleCount = triangleCount;
             anIntArray_205 = vertexPositionsX;
             anIntArray_191 = vertexPositionsY;
             anIntArray_189 = vertexPositionsZ;
-            anIntArray_204 = is_240_;
-            anIntArray_146 = is_241_;
-            anIntArray_190 = is_242_;
+            triangleVertex1 = is_240_;
+            triangleVertex2 = is_241_;
+            triangleVertex3 = is_242_;
             if (triangleRenderPriorities != null) {
                 int i_268_ = i_262_ = 0;
                 while (i_268_ < triangleRenderPriorities.length) {
@@ -898,39 +898,39 @@ public final class Model extends Renderable {
         aBoolean_217 = false;
         ModelHeader class_i = modelHeaders[i];
         vertexCount = class_i.vertexCount;
-        modelCount = class_i.triangleCount;
-        anInt_186 = class_i.textureTriangleCount;
+        triangleCount = class_i.triangleCount;
+        textureTriangleCount = class_i.textureTriangleCount;
         anIntArray_205 = new int[vertexCount];
         anIntArray_191 = new int[vertexCount];
         anIntArray_189 = new int[vertexCount];
-        anIntArray_204 = new int[modelCount];
-        anIntArray_146 = new int[modelCount];
-        anIntArray_190 = new int[modelCount];
-        anIntArray_163 = new int[anInt_186];
-        anIntArray_155 = new int[anInt_186];
-        anIntArray_208 = new int[anInt_186];
+        triangleVertex1 = new int[triangleCount];
+        triangleVertex2 = new int[triangleCount];
+        triangleVertex3 = new int[triangleCount];
+        textureTriangleVertex1 = new int[textureTriangleCount];
+        textureTriangleVertex2 = new int[textureTriangleCount];
+        textureTriangleVertex3 = new int[textureTriangleCount];
         if (class_i.vertexSkinsOffset >= 0) {
             vertexSkins = new int[vertexCount];
         }
         if (class_i.faceTypesOffset >= 0) {
-            triangleRenderTypes = new int[modelCount];
+            triangleRenderTypes = new int[triangleCount];
         }
         if (class_i.facePrioritiesOffset >= 0) {
-            triangleRenderPriorities = new int[modelCount];
+            triangleRenderPriorities = new int[triangleCount];
         } else {
             anInt_213 = -class_i.facePrioritiesOffset - 1;
         }
         if (class_i.faceAlphasOffset >= 0) {
-            triangleAlphas = new int[modelCount];
+            triangleAlphas = new int[triangleCount];
         }
         if (class_i.faceSkinsOffset >= 0) {
-            triangleSkins = new int[modelCount];
+            triangleSkins = new int[triangleCount];
         }
-        modelColors = new int[modelCount];
-        InputBuffer class_k = new InputBuffer(class_i.aByteArray_442);
-        class_k.setOffset(class_i.vertexFlagsOffset);
-        InputBuffer class_k_549_ = new InputBuffer(class_i.aByteArray_442);
-        class_k_549_.setOffset(class_i.vertexXOffsetOffset);
+        modelColors = new int[triangleCount];
+        InputBuffer buf1 = new InputBuffer(class_i.aByteArray_442);
+        buf1.setOffset(class_i.vertexFlagsOffset);
+        InputBuffer buf2 = new InputBuffer(class_i.aByteArray_442);
+        buf2.setOffset(class_i.vertexXOffsetOffset);
         InputBuffer class_k_550_ = new InputBuffer(class_i.aByteArray_442);
         class_k_550_.setOffset(class_i.vertexYOffsetOffset);
         InputBuffer class_k_551_ = new InputBuffer(class_i.aByteArray_442);
@@ -943,10 +943,10 @@ public final class Model extends Renderable {
         int i_557_;
         int i_556_ = i_557_ = 0;
         while (i_556_ < vertexCount) {
-            int i_558_ = class_k.readUnsignedByte();
+            int i_558_ = buf1.readUnsignedByte();
             int i_559_ = 0;
             if ((i_558_ & 0x1) != 0) {
-                i_559_ = class_k_549_.readSmart();
+                i_559_ = buf2.readSmart();
             }
             int i_560_ = 0;
             if ((i_558_ & 0x2) != 0) {
@@ -967,16 +967,16 @@ public final class Model extends Renderable {
             }
             i_556_ = ++i_557_;
         }
-        class_k.setOffset(class_i.faceColorsOffset);
-        class_k_549_.setOffset(class_i.faceTypesOffset);
+        buf1.setOffset(class_i.faceColorsOffset);
+        buf2.setOffset(class_i.faceTypesOffset);
         class_k_550_.setOffset(class_i.facePrioritiesOffset);
         class_k_551_.setOffset(class_i.faceAlphasOffset);
         class_k_552_.setOffset(class_i.faceSkinsOffset);
         int i_562_ = i_557_ = 0;
-        while (i_562_ < modelCount) {
-            modelColors[i_557_] = class_k.readUnsignedShort();
+        while (i_562_ < triangleCount) {
+            modelColors[i_557_] = buf1.readUnsignedShort();
             if (triangleRenderTypes != null) {
-                triangleRenderTypes[i_557_] = class_k_549_.readUnsignedByte();
+                triangleRenderTypes[i_557_] = buf2.readUnsignedByte();
             }
             if (triangleRenderPriorities != null) {
                 triangleRenderPriorities[i_557_] = class_k_550_.readUnsignedByte();
@@ -989,55 +989,64 @@ public final class Model extends Renderable {
             }
             i_562_ = ++i_557_;
         }
-        class_k.setOffset(class_i.faceIndicesOffset);
-        class_k_549_.setOffset(class_i.facesCompressTypeOffset);
-        i_557_ = 0;
+        buf1.setOffset(class_i.faceIndicesOffset);
+        buf2.setOffset(class_i.facesCompressTypeOffset);
+        readTriangleVertices(buf1, buf2);
+        buf1.setOffset(class_i.faceMappingsOffset);
+        readUnversionedTextureVertices(buf1);
+    }
+
+    private void readTriangleVertices(InputBuffer buf1, InputBuffer buf2) {
+        int i_557_ = 0;
         int i_563_ = 0;
         int i_564_ = 0;
         int i_565_ = 0;
         int i_567_;
         int i_566_ = i_567_ = 0;
-        while (i_566_ < modelCount) {
-            int i_568_;
-            if ((i_568_ = class_k_549_.readUnsignedByte()) == 1) {
-                i_565_ = i_557_ = class_k.readSmart() + i_565_;
-                i_565_ = i_563_ = class_k.readSmart() + i_565_;
-                i_565_ = i_564_ = class_k.readSmart() + i_565_;
-                anIntArray_204[i_567_] = i_557_;
-                anIntArray_146[i_567_] = i_563_;
-                anIntArray_190[i_567_] = i_564_;
+        while (i_566_ < triangleCount) {
+            int i_568_ = buf2.readUnsignedByte();
+            if (i_568_ == 1) {
+                i_565_ = i_557_ = buf1.readSmart() + i_565_;
+                i_565_ = i_563_ = buf1.readSmart() + i_565_;
+                i_565_ = i_564_ = buf1.readSmart() + i_565_;
+                triangleVertex1[i_567_] = i_557_;
+                triangleVertex2[i_567_] = i_563_;
+                triangleVertex3[i_567_] = i_564_;
             }
             if (i_568_ == 2) {
                 i_563_ = i_564_;
-                i_565_ = i_564_ = class_k.readSmart() + i_565_;
-                anIntArray_204[i_567_] = i_557_;
-                anIntArray_146[i_567_] = i_563_;
-                anIntArray_190[i_567_] = i_564_;
+                i_565_ = i_564_ = buf1.readSmart() + i_565_;
+                triangleVertex1[i_567_] = i_557_;
+                triangleVertex2[i_567_] = i_563_;
+                triangleVertex3[i_567_] = i_564_;
             }
             if (i_568_ == 3) {
                 i_557_ = i_564_;
-                i_565_ = i_564_ = class_k.readSmart() + i_565_;
-                anIntArray_204[i_567_] = i_557_;
-                anIntArray_146[i_567_] = i_563_;
-                anIntArray_190[i_567_] = i_564_;
+                i_565_ = i_564_ = buf1.readSmart() + i_565_;
+                triangleVertex1[i_567_] = i_557_;
+                triangleVertex2[i_567_] = i_563_;
+                triangleVertex3[i_567_] = i_564_;
             }
             if (i_568_ == 4) {
                 int i_569_ = i_557_;
                 i_557_ = i_563_;
                 i_563_ = i_569_;
-                i_565_ = i_564_ = class_k.readSmart() + i_565_;
-                anIntArray_204[i_567_] = i_557_;
-                anIntArray_146[i_567_] = i_563_;
-                anIntArray_190[i_567_] = i_564_;
+                i_565_ = i_564_ = buf1.readSmart() + i_565_;
+                triangleVertex1[i_567_] = i_557_;
+                triangleVertex2[i_567_] = i_563_;
+                triangleVertex3[i_567_] = i_564_;
             }
             i_566_ = ++i_567_;
         }
-        class_k.setOffset(class_i.faceMappingsOffset);
+    }
+
+    private void readUnversionedTextureVertices(InputBuffer buf1) {
+        int i_567_;
         int i_570_ = i_567_ = 0;
-        while (i_570_ < anInt_186) {
-            anIntArray_163[i_567_] = class_k.readUnsignedShort();
-            anIntArray_155[i_567_] = class_k.readUnsignedShort();
-            anIntArray_208[i_567_] = class_k.readUnsignedShort();
+        while (i_570_ < textureTriangleCount) {
+            textureTriangleVertex1[i_567_] = buf1.readUnsignedShort();
+            textureTriangleVertex2[i_567_] = buf1.readUnsignedShort();
+            textureTriangleVertex3[i_567_] = buf1.readUnsignedShort();
             i_570_ = ++i_567_;
         }
     }
@@ -1049,8 +1058,8 @@ public final class Model extends Renderable {
         boolean bool_149_ = false;
         boolean bool_150_ = false;
         vertexCount = 0;
-        modelCount = 0;
-        anInt_186 = 0;
+        triangleCount = 0;
+        textureTriangleCount = 0;
         anInt_213 = -1;
         int i_152_;
         int i_151_ = i_152_ = 0;
@@ -1058,8 +1067,8 @@ public final class Model extends Renderable {
             Model var_a_sub_46_153_;
             if ((var_a_sub_46_153_ = var_a_sub_46s[i_152_]) != null) {
                 vertexCount += var_a_sub_46_153_.vertexCount;
-                modelCount += var_a_sub_46_153_.modelCount;
-                anInt_186 += var_a_sub_46_153_.anInt_186;
+                triangleCount += var_a_sub_46_153_.triangleCount;
+                textureTriangleCount += var_a_sub_46_153_.textureTriangleCount;
                 bool = bool | var_a_sub_46_153_.triangleRenderTypes != null;
                 if (var_a_sub_46_153_.triangleRenderPriorities != null) {
                     bool_148_ = true;
@@ -1082,28 +1091,28 @@ public final class Model extends Renderable {
         anIntArray_191 = new int[vertexCount];
         anIntArray_189 = new int[vertexCount];
         vertexSkins = new int[vertexCount];
-        anIntArray_204 = new int[modelCount];
-        anIntArray_146 = new int[modelCount];
-        anIntArray_190 = new int[modelCount];
-        anIntArray_163 = new int[anInt_186];
-        anIntArray_155 = new int[anInt_186];
-        anIntArray_208 = new int[anInt_186];
+        triangleVertex1 = new int[triangleCount];
+        triangleVertex2 = new int[triangleCount];
+        triangleVertex3 = new int[triangleCount];
+        textureTriangleVertex1 = new int[textureTriangleCount];
+        textureTriangleVertex2 = new int[textureTriangleCount];
+        textureTriangleVertex3 = new int[textureTriangleCount];
         if (bool) {
-            triangleRenderTypes = new int[modelCount];
+            triangleRenderTypes = new int[triangleCount];
         }
         if (bool_148_) {
-            triangleRenderPriorities = new int[modelCount];
+            triangleRenderPriorities = new int[triangleCount];
         }
         if (bool_149_) {
-            triangleAlphas = new int[modelCount];
+            triangleAlphas = new int[triangleCount];
         }
         if (bool_150_) {
-            triangleSkins = new int[modelCount];
+            triangleSkins = new int[triangleCount];
         }
-        modelColors = new int[modelCount];
+        modelColors = new int[triangleCount];
         vertexCount = 0;
-        modelCount = 0;
-        anInt_186 = 0;
+        triangleCount = 0;
+        textureTriangleCount = 0;
         i_152_ = 0;
         int i_155_;
         int i_154_ = i_155_ = 0;
@@ -1112,60 +1121,60 @@ public final class Model extends Renderable {
             if ((var_a_sub_46_156_ = var_a_sub_46s[i_155_]) != null) {
                 int i_158_;
                 int i_157_ = i_158_ = 0;
-                while (i_157_ < var_a_sub_46_156_.modelCount) {
+                while (i_157_ < var_a_sub_46_156_.triangleCount) {
                     if (bool) {
                         if (var_a_sub_46_156_.triangleRenderTypes == null) {
-                            triangleRenderTypes[modelCount] = 0;
+                            triangleRenderTypes[triangleCount] = 0;
                         } else {
                             int i_159_;
                             if (((i_159_ = var_a_sub_46_156_.triangleRenderTypes[i_158_]) & 0x2) == 2) {
                                 i_159_ += i_152_ << 2;
                             }
-                            triangleRenderTypes[modelCount] = i_159_;
+                            triangleRenderTypes[triangleCount] = i_159_;
                         }
                     }
                     if (bool_148_) {
                         if (var_a_sub_46_156_.triangleRenderPriorities == null) {
-                            triangleRenderPriorities[modelCount] = var_a_sub_46_156_.anInt_213;
+                            triangleRenderPriorities[triangleCount] = var_a_sub_46_156_.anInt_213;
                         } else {
-                            triangleRenderPriorities[modelCount] = var_a_sub_46_156_.triangleRenderPriorities[i_158_];
+                            triangleRenderPriorities[triangleCount] = var_a_sub_46_156_.triangleRenderPriorities[i_158_];
                         }
                     }
                     if (bool_149_) {
                         if (var_a_sub_46_156_.triangleAlphas == null) {
-                            triangleAlphas[modelCount] = 0;
+                            triangleAlphas[triangleCount] = 0;
                         } else {
-                            triangleAlphas[modelCount] = var_a_sub_46_156_.triangleAlphas[i_158_];
+                            triangleAlphas[triangleCount] = var_a_sub_46_156_.triangleAlphas[i_158_];
                         }
                     }
                     if (bool_150_ && var_a_sub_46_156_.triangleSkins != null) {
-                        triangleSkins[modelCount] = var_a_sub_46_156_.triangleSkins[i_158_];
+                        triangleSkins[triangleCount] = var_a_sub_46_156_.triangleSkins[i_158_];
                     }
-                    modelColors[modelCount] = var_a_sub_46_156_.modelColors[i_158_];
-                    anIntArray_204[modelCount] = int_method72(
+                    modelColors[triangleCount] = var_a_sub_46_156_.modelColors[i_158_];
+                    triangleVertex1[triangleCount] = int_method72(
                             var_a_sub_46_156_,
-                            var_a_sub_46_156_.anIntArray_204[i_158_]);
-                    anIntArray_146[modelCount] = int_method72(
+                            var_a_sub_46_156_.triangleVertex1[i_158_]);
+                    triangleVertex2[triangleCount] = int_method72(
                             var_a_sub_46_156_,
-                            var_a_sub_46_156_.anIntArray_146[i_158_]);
-                    anIntArray_190[modelCount] = int_method72(
+                            var_a_sub_46_156_.triangleVertex2[i_158_]);
+                    triangleVertex3[triangleCount] = int_method72(
                             var_a_sub_46_156_,
-                            var_a_sub_46_156_.anIntArray_190[i_158_]);
-                    modelCount++;
+                            var_a_sub_46_156_.triangleVertex3[i_158_]);
+                    triangleCount++;
                     i_157_ = ++i_158_;
                 }
                 int i_160_ = i_158_ = 0;
-                while (i_160_ < var_a_sub_46_156_.anInt_186) {
-                    anIntArray_163[anInt_186] = int_method72(var_a_sub_46_156_,
-                            var_a_sub_46_156_.anIntArray_163[i_158_]);
-                    anIntArray_155[anInt_186] = int_method72(var_a_sub_46_156_,
-                            var_a_sub_46_156_.anIntArray_155[i_158_]);
-                    anIntArray_208[anInt_186] = int_method72(var_a_sub_46_156_,
-                            var_a_sub_46_156_.anIntArray_208[i_158_]);
-                    anInt_186++;
+                while (i_160_ < var_a_sub_46_156_.textureTriangleCount) {
+                    textureTriangleVertex1[textureTriangleCount] = int_method72(var_a_sub_46_156_,
+                            var_a_sub_46_156_.textureTriangleVertex1[i_158_]);
+                    textureTriangleVertex2[textureTriangleCount] = int_method72(var_a_sub_46_156_,
+                            var_a_sub_46_156_.textureTriangleVertex2[i_158_]);
+                    textureTriangleVertex3[textureTriangleCount] = int_method72(var_a_sub_46_156_,
+                            var_a_sub_46_156_.textureTriangleVertex3[i_158_]);
+                    textureTriangleCount++;
                     i_160_ = ++i_158_;
                 }
-                i_152_ += var_a_sub_46_156_.anInt_186;
+                i_152_ += var_a_sub_46_156_.textureTriangleCount;
             }
             i_154_ = ++i_155_;
         }
@@ -1242,7 +1251,7 @@ public final class Model extends Renderable {
     public void recolor(int oldColor, int newColor) {
         int color;
         int i_162_ = color = 0;
-        while (i_162_ < modelCount) {
+        while (i_162_ < triangleCount) {
             if (modelColors[color] == oldColor) {
                 modelColors[color] = newColor;
             }
@@ -1346,7 +1355,7 @@ public final class Model extends Renderable {
                             anIntArray_148[i_401_] = -5000;
                             bool = true;
                         }
-                        if (bool || anInt_186 > 0) {
+                        if (bool || textureTriangleCount > 0) {
                             anIntArray_188[i_401_] = i_402_;
                             anIntArray_160[i_401_] = i_403_;
                             anIntArray_195[i_401_] = i_404_;
@@ -1407,7 +1416,7 @@ public final class Model extends Renderable {
             anIntArray_207[i_471_] = i_474_ - i_468_;
             anIntArray_148[i_471_] = i_458_ + (i_472_ << 9) / i_474_;
             anIntArray_199[i_471_] = i_459_ + (i_473_ << 9) / i_474_;
-            if (anInt_186 > 0) {
+            if (textureTriangleCount > 0) {
                 anIntArray_188[i_471_] = i_472_;
                 anIntArray_160[i_471_] = i_473_;
                 anIntArray_195[i_471_] = i_474_;
@@ -1455,7 +1464,7 @@ public final class Model extends Renderable {
             int i = 0;
             int i_339_;
             int i_338_ = i_339_ = 0;
-            while (i_338_ < modelCount) {
+            while (i_338_ < triangleCount) {
                 int i_340_ = triangleSkins[i_339_];
                 is[i_340_]++;
                 if (i_340_ > i) {
@@ -1471,7 +1480,7 @@ public final class Model extends Renderable {
                 i_341_ = ++i_339_;
             }
             int i_342_ = i_339_ = 0;
-            while (i_342_ < modelCount) {
+            while (i_342_ < triangleCount) {
                 int i_343_ = triangleSkins[i_339_];
                 anIntArrayArray_173[i_343_][is[i_343_]++] = i_339_;
                 i_342_ = ++i_339_;
@@ -1869,13 +1878,13 @@ public final class Model extends Renderable {
         }
         modelColors = is_39_;
         this.vertexCount = vertexCount;
-        modelCount = triangleCount;
+        this.triangleCount = triangleCount;
         anIntArray_205 = is_67_;
         anIntArray_191 = is_68_;
         anIntArray_189 = is_69_;
-        anIntArray_204 = is_70_;
-        anIntArray_146 = is_71_;
-        anIntArray_190 = is_72_;
+        triangleVertex1 = is_70_;
+        triangleVertex2 = is_71_;
+        triangleVertex3 = is_72_;
     }
 
     public void void_method67() {
@@ -1909,11 +1918,11 @@ public final class Model extends Renderable {
             i_101_ = ++i_102_;
         }
         int i_103_ = i_102_ = 0;
-        while (i_103_ < modelCount) {
+        while (i_103_ < triangleCount) {
             if (triangleRenderTypes == null || triangleRenderTypes[i_102_] != -1) {
-                int i_104_ = anIntArray_204[i_102_];
-                int i_105_ = anIntArray_146[i_102_];
-                int i_106_ = anIntArray_190[i_102_];
+                int i_104_ = triangleVertex1[i_102_];
+                int i_105_ = triangleVertex2[i_102_];
+                int i_106_ = triangleVertex3[i_102_];
                 int i_107_ = anIntArray_148[i_104_];
                 int i_108_ = anIntArray_148[i_105_];
                 int i_109_ = anIntArray_148[i_106_];
@@ -2126,8 +2135,8 @@ public final class Model extends Renderable {
 
     public void void_method69(Model var_a_sub_46_164_, boolean bool) {
         vertexCount = var_a_sub_46_164_.vertexCount;
-        modelCount = var_a_sub_46_164_.modelCount;
-        anInt_186 = var_a_sub_46_164_.anInt_186;
+        triangleCount = var_a_sub_46_164_.triangleCount;
+        textureTriangleCount = var_a_sub_46_164_.textureTriangleCount;
         if (anIntArray_193.length < vertexCount) {
             anIntArray_193 = new int[vertexCount + 100];
             anIntArray_202 = new int[vertexCount + 100];
@@ -2147,19 +2156,19 @@ public final class Model extends Renderable {
         if (bool) {
             triangleAlphas = var_a_sub_46_164_.triangleAlphas;
         } else {
-            if (anIntArray_161.length < modelCount) {
-                anIntArray_161 = new int[modelCount + 100];
+            if (anIntArray_161.length < triangleCount) {
+                anIntArray_161 = new int[triangleCount + 100];
             }
             triangleAlphas = anIntArray_161;
             if (var_a_sub_46_164_.triangleAlphas == null) {
                 int i_166_ = i_165_ = 0;
-                while (i_166_ < modelCount) {
+                while (i_166_ < triangleCount) {
                     triangleAlphas[i_165_] = 0;
                     i_166_ = ++i_165_;
                 }
             } else {
                 System.arraycopy(var_a_sub_46_164_.triangleAlphas, 0,
-                        triangleAlphas, 0, modelCount);
+                        triangleAlphas, 0, triangleCount);
             }
         }
         triangleRenderTypes = var_a_sub_46_164_.triangleRenderTypes;
@@ -2168,15 +2177,15 @@ public final class Model extends Renderable {
         anInt_213 = var_a_sub_46_164_.anInt_213;
         anIntArrayArray_173 = var_a_sub_46_164_.anIntArrayArray_173;
         anIntArrayArray_209 = var_a_sub_46_164_.anIntArrayArray_209;
-        anIntArray_204 = var_a_sub_46_164_.anIntArray_204;
-        anIntArray_146 = var_a_sub_46_164_.anIntArray_146;
-        anIntArray_190 = var_a_sub_46_164_.anIntArray_190;
+        triangleVertex1 = var_a_sub_46_164_.triangleVertex1;
+        triangleVertex2 = var_a_sub_46_164_.triangleVertex2;
+        triangleVertex3 = var_a_sub_46_164_.triangleVertex3;
         anIntArray_182 = var_a_sub_46_164_.anIntArray_182;
         anIntArray_156 = var_a_sub_46_164_.anIntArray_156;
         anIntArray_171 = var_a_sub_46_164_.anIntArray_171;
-        anIntArray_163 = var_a_sub_46_164_.anIntArray_163;
-        anIntArray_155 = var_a_sub_46_164_.anIntArray_155;
-        anIntArray_208 = var_a_sub_46_164_.anIntArray_208;
+        textureTriangleVertex1 = var_a_sub_46_164_.textureTriangleVertex1;
+        textureTriangleVertex2 = var_a_sub_46_164_.textureTriangleVertex2;
+        textureTriangleVertex3 = var_a_sub_46_164_.textureTriangleVertex3;
     }
 
     public void void_method71() {
@@ -2187,10 +2196,10 @@ public final class Model extends Renderable {
             i = ++i_269_;
         }
         int i_270_ = i_269_ = 0;
-        while (i_270_ < modelCount) {
-            int i_271_ = anIntArray_204[i_269_];
-            anIntArray_204[i_269_] = anIntArray_190[i_269_];
-            anIntArray_190[i_269_] = i_271_;
+        while (i_270_ < triangleCount) {
+            int i_271_ = triangleVertex1[i_269_];
+            triangleVertex1[i_269_] = triangleVertex3[i_269_];
+            triangleVertex3[i_269_] = i_271_;
             i_270_ = ++i_269_;
         }
     }
@@ -2199,9 +2208,9 @@ public final class Model extends Renderable {
         int i_278_ = Rasterizer3D.anInt_132;
         int i_279_ = Rasterizer3D.anInt_135;
         int i_280_ = 0;
-        int i_281_ = anIntArray_204[i];
-        int i_282_ = anIntArray_146[i];
-        int i_283_ = anIntArray_190[i];
+        int i_281_ = triangleVertex1[i];
+        int i_282_ = triangleVertex2[i];
+        int i_283_ = triangleVertex3[i];
         int i_284_ = anIntArray_195[i_281_];
         int i_285_ = anIntArray_195[i_282_];
         int i_286_ = anIntArray_195[i_283_];
@@ -2341,9 +2350,9 @@ public final class Model extends Renderable {
                             i_303_, i_304_, anIntArray_154[anIntArray_182[i]]);
                 } else if (i_308_ == 2) {
                     int i_309_ = triangleRenderTypes[i] >> 2;
-                    int i_310_ = anIntArray_163[i_309_];
-                    int i_311_ = anIntArray_155[i_309_];
-                    int i_312_ = anIntArray_208[i_309_];
+                    int i_310_ = textureTriangleVertex1[i_309_];
+                    int i_311_ = textureTriangleVertex2[i_309_];
+                    int i_312_ = textureTriangleVertex3[i_309_];
                     Rasterizer3D.void_method59(i_305_, i_306_, i_307_, i_302_,
                             i_303_, i_304_, anIntArray_187[0],
                             anIntArray_187[1], anIntArray_187[2],
@@ -2354,9 +2363,9 @@ public final class Model extends Renderable {
                             anIntArray_195[i_312_], modelColors[i]);
                 } else if (i_308_ == 3) {
                     int i_313_ = triangleRenderTypes[i] >> 2;
-                    int i_314_ = anIntArray_163[i_313_];
-                    int i_315_ = anIntArray_155[i_313_];
-                    int i_316_ = anIntArray_208[i_313_];
+                    int i_314_ = textureTriangleVertex1[i_313_];
+                    int i_315_ = textureTriangleVertex2[i_313_];
+                    int i_316_ = textureTriangleVertex3[i_313_];
                     Rasterizer3D.void_method59(i_305_, i_306_, i_307_, i_302_,
                             i_303_, i_304_, anIntArray_182[i],
                             anIntArray_182[i], anIntArray_182[i],
@@ -2398,9 +2407,9 @@ public final class Model extends Renderable {
                             i_302_, i_304_, anIntArray_214[3], i_318_);
                 } else if (i_317_ == 2) {
                     int i_319_ = triangleRenderTypes[i] >> 2;
-                    int i_320_ = anIntArray_163[i_319_];
-                    int i_321_ = anIntArray_155[i_319_];
-                    int i_322_ = anIntArray_208[i_319_];
+                    int i_320_ = textureTriangleVertex1[i_319_];
+                    int i_321_ = textureTriangleVertex2[i_319_];
+                    int i_322_ = textureTriangleVertex3[i_319_];
                     Rasterizer3D.void_method59(i_305_, i_306_, i_307_, i_302_,
                             i_303_, i_304_, anIntArray_187[0],
                             anIntArray_187[1], anIntArray_187[2],
@@ -2420,9 +2429,9 @@ public final class Model extends Renderable {
                             anIntArray_195[i_322_], modelColors[i]);
                 } else if (i_317_ == 3) {
                     int i_323_ = triangleRenderTypes[i] >> 2;
-                    int i_324_ = anIntArray_163[i_323_];
-                    int i_325_ = anIntArray_155[i_323_];
-                    int i_326_ = anIntArray_208[i_323_];
+                    int i_324_ = textureTriangleVertex1[i_323_];
+                    int i_325_ = textureTriangleVertex2[i_323_];
+                    int i_326_ = textureTriangleVertex3[i_323_];
                     Rasterizer3D.void_method59(i_305_, i_306_, i_307_, i_302_,
                             i_303_, i_304_, anIntArray_182[i],
                             anIntArray_182[i], anIntArray_182[i],
@@ -2464,9 +2473,9 @@ public final class Model extends Renderable {
         if (aBooleanArray_198[i]) {
             void_method73(i);
         } else {
-            int i_407_ = anIntArray_204[i];
-            int i_408_ = anIntArray_146[i];
-            int i_409_ = anIntArray_190[i];
+            int i_407_ = triangleVertex1[i];
+            int i_408_ = triangleVertex2[i];
+            int i_409_ = triangleVertex3[i];
             Rasterizer3D.aBoolean_128 = aBooleanArray_152[i];
             if (triangleAlphas == null) {
                 Rasterizer3D.anInt_126 = 0;
@@ -2493,9 +2502,9 @@ public final class Model extends Renderable {
                         anIntArray_154[anIntArray_182[i]]);
             } else if (i_410_ == 2) {
                 int i_411_ = triangleRenderTypes[i] >> 2;
-                int i_412_ = anIntArray_163[i_411_];
-                int i_413_ = anIntArray_155[i_411_];
-                int i_414_ = anIntArray_208[i_411_];
+                int i_412_ = textureTriangleVertex1[i_411_];
+                int i_413_ = textureTriangleVertex2[i_411_];
+                int i_414_ = textureTriangleVertex3[i_411_];
                 Rasterizer3D.void_method59(anIntArray_199[i_407_],
                         anIntArray_199[i_408_], anIntArray_199[i_409_],
                         anIntArray_148[i_407_], anIntArray_148[i_408_],
@@ -2508,9 +2517,9 @@ public final class Model extends Renderable {
                         anIntArray_195[i_414_], modelColors[i]);
             } else if (i_410_ == 3) {
                 int i_415_ = triangleRenderTypes[i] >> 2;
-                int i_416_ = anIntArray_163[i_415_];
-                int i_417_ = anIntArray_155[i_415_];
-                int i_418_ = anIntArray_208[i_415_];
+                int i_416_ = textureTriangleVertex1[i_415_];
+                int i_417_ = textureTriangleVertex2[i_415_];
+                int i_418_ = textureTriangleVertex3[i_415_];
                 Rasterizer3D.void_method59(anIntArray_199[i_407_],
                         anIntArray_199[i_408_], anIntArray_199[i_409_],
                         anIntArray_148[i_407_], anIntArray_148[i_408_],
@@ -2542,9 +2551,9 @@ public final class Model extends Renderable {
                 * i_423_ + i_424_ * i_424_));
         int i_426_ = i_421_ * i_425_ >> 8;
         if (anIntArray_182 == null) {
-            anIntArray_182 = new int[modelCount];
-            anIntArray_156 = new int[modelCount];
-            anIntArray_171 = new int[modelCount];
+            anIntArray_182 = new int[triangleCount];
+            anIntArray_156 = new int[triangleCount];
+            anIntArray_171 = new int[triangleCount];
         }
         if (vertexNormals == null) {
             vertexNormals = new VertexNormal[vertexCount];
@@ -2557,14 +2566,14 @@ public final class Model extends Renderable {
         }
         int i_430_;
         int i_429_ = i_430_ = 0;
-        while (i_429_ < modelCount) {
+        while (i_429_ < triangleCount) {
             if (modelColors != null && triangleAlphas != null
                     && modelColors[i_430_] == 55232) {
                 modelColors[i_430_] = 6798;
             }
-            int i_431_ = anIntArray_204[i_430_];
-            int i_432_ = anIntArray_146[i_430_];
-            int i_433_ = anIntArray_190[i_430_];
+            int i_431_ = triangleVertex1[i_430_];
+            int i_432_ = triangleVertex2[i_430_];
+            int i_433_ = triangleVertex3[i_430_];
             int i_434_ = anIntArray_205[i_432_] - anIntArray_205[i_431_];
             int i_435_ = anIntArray_191[i_432_] - anIntArray_191[i_431_];
             int i_436_ = anIntArray_189[i_432_] - anIntArray_189[i_431_];
@@ -2808,10 +2817,10 @@ public final class Model extends Renderable {
                               int i_574_) {
         int i_576_;
         int i_575_ = i_576_ = 0;
-        while (i_575_ < modelCount) {
-            int i_577_ = anIntArray_204[i_576_];
-            int i_578_ = anIntArray_146[i_576_];
-            int i_579_ = anIntArray_190[i_576_];
+        while (i_575_ < triangleCount) {
+            int i_577_ = triangleVertex1[i_576_];
+            int i_578_ = triangleVertex2[i_576_];
+            int i_579_ = triangleVertex3[i_576_];
             if (triangleRenderTypes == null) {
                 int i_580_ = modelColors[i_576_];
                 VertexNormal class_w = vertexNormals[i_577_];
@@ -2868,7 +2877,7 @@ public final class Model extends Renderable {
         triangleSkins = null;
         if (triangleRenderTypes != null) {
             int i_585_ = i_576_ = 0;
-            while (i_585_ < modelCount) {
+            while (i_585_ < triangleCount) {
                 if ((triangleRenderTypes[i_576_] & 0x2) == 2) {
                     return;
                 }
