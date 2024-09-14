@@ -593,36 +593,7 @@ public final class Model extends Renderable {
             buf3.setOffset(vertexYOffsetOffset);
             buf4.setOffset(vertexZOffsetOffset);
             buf5.setOffset(vertexSkinsOffset);
-            int lastXOffset = 0;
-            int lastYOffset = 0;
-            int lastZOffset = 0;
-            int index;
-            int i_251_ = index = 0;
-            while (i_251_ < vertexCount) {
-                int pflag = buf1.readUnsignedByte();
-                int xOffset = 0;
-                if ((pflag & 0x1) != 0) {
-                    xOffset = buf2.readSmart();
-                }
-                int yOffset = 0;
-                if ((pflag & 0x2) != 0) {
-                    yOffset = buf3.readSmart();
-                }
-                int zOffset = 0;
-                if ((pflag & 0x4) != 0) {
-                    zOffset = buf4.readSmart();
-                }
-                vertexPositionsX[index] = lastXOffset + xOffset;
-                vertexPositionsY[index] = lastYOffset + yOffset;
-                vertexPositionsZ[index] = lastZOffset + zOffset;
-                lastXOffset = vertexPositionsX[index];
-                lastYOffset = vertexPositionsY[index];
-                lastZOffset = vertexPositionsZ[index];
-                if (vertexSkins != null) {
-                    vertexSkins[index] = buf5.readUnsignedByte();
-                }
-                i_251_ = ++index;
-            }
+            readVertexPositions(buf1, buf2, buf3, buf4, buf5);
             buf1.setOffset(faceColorsOffset);
             buf2.setOffset(faceTypesOffset);
             buf3.setOffset(facePrioritiesOffset);
@@ -630,6 +601,7 @@ public final class Model extends Renderable {
             buf5.setOffset(faceSkinsOffset);
             buf6.setOffset(faceMaterialsOffset);
             buf7.setOffset(faceTextureIndicesOffset);
+            int index;
             int i_257_ = index = 0;
             while (i_257_ < triangleCount) {
                 modelColors[index] = buf1.readUnsignedShort();
@@ -894,39 +866,6 @@ public final class Model extends Renderable {
         readTriangleVertices(buf1, buf2);
         buf1.setOffset(class_i.faceMappingsOffset);
         readUnversionedTextureVertices(buf1);
-    }
-
-    private void readVertexPositions(InputBuffer buf1, InputBuffer buf2, InputBuffer buf3, InputBuffer buf4, InputBuffer buf5) {
-        int i_553_ = 0;
-        int i_554_ = 0;
-        int i_555_ = 0;
-        int i_557_;
-        int i_556_ = i_557_ = 0;
-        while (i_556_ < vertexCount) {
-            int i_558_ = buf1.readUnsignedByte();
-            int i_559_ = 0;
-            if ((i_558_ & 0x1) != 0) {
-                i_559_ = buf2.readSmart();
-            }
-            int i_560_ = 0;
-            if ((i_558_ & 0x2) != 0) {
-                i_560_ = buf3.readSmart();
-            }
-            int i_561_ = 0;
-            if ((i_558_ & 0x4) != 0) {
-                i_561_ = buf4.readSmart();
-            }
-            vertexPositionsX[i_557_] = i_553_ + i_559_;
-            vertexPositionsY[i_557_] = i_554_ + i_560_;
-            vertexPositionsZ[i_557_] = i_555_ + i_561_;
-            i_553_ = vertexPositionsX[i_557_];
-            i_554_ = vertexPositionsY[i_557_];
-            i_555_ = vertexPositionsZ[i_557_];
-            if (vertexSkins != null) {
-                vertexSkins[i_557_] = buf5.readUnsignedByte();
-            }
-            i_556_ = ++i_557_;
-        }
     }
 
     private void readUnversionedTriangleInfo(InputBuffer buf1, InputBuffer buf2, InputBuffer buf3, InputBuffer buf4, InputBuffer buf5) {
@@ -1614,36 +1553,7 @@ public final class Model extends Renderable {
         buf3.setOffset(vertexYOffsetOffset);
         buf4.setOffset(vertexZOffsetOffset);
         buf5.setOffset(vertexSkinsOffset);
-        int i_78_ = 0;
-        int i_79_ = 0;
-        int i_80_ = 0;
-        int i_82_;
-        int i_81_ = i_82_ = 0;
-        while (i_81_ < vertexCount) {
-            int i_83_ = buf1.readUnsignedByte();
-            int i_84_ = 0;
-            if ((i_83_ & 0x1) != 0) {
-                i_84_ = buf2.readSmart();
-            }
-            int i_85_ = 0;
-            if ((i_83_ & 0x2) != 0) {
-                i_85_ = buf3.readSmart();
-            }
-            int i_86_ = 0;
-            if ((i_83_ & 0x4) != 0) {
-                i_86_ = buf4.readSmart();
-            }
-            vertexPositionsX[i_82_] = i_78_ + i_84_;
-            vertexPositionsY[i_82_] = i_79_ + i_85_;
-            vertexPositionsZ[i_82_] = i_80_ + i_86_;
-            i_78_ = vertexPositionsX[i_82_];
-            i_79_ = vertexPositionsY[i_82_];
-            i_80_ = vertexPositionsZ[i_82_];
-            if (vertexSkins != null) {
-                vertexSkins[i_82_] = buf5.readUnsignedByte();
-            }
-            i_81_ = ++i_82_;
-        }
+        readVertexPositions(buf1, buf2, buf3, buf4, buf5);
         buf1.setOffset(faceColorsOffset);
         buf2.setOffset(faceTypesOffset);
         buf3.setOffset(facePrioritiesOffset);
@@ -1651,6 +1561,7 @@ public final class Model extends Renderable {
         buf5.setOffset(faceSkinsOffset);
         buf6.setOffset(faceMaterialsOffset);
         buf7.setOffset(faceTextureIndicesOffset);
+        int i_82_;
         int i_87_ = i_82_ = 0;
         while (i_87_ < triangleCount) {
             modelColors[i_82_] = buf1.readUnsignedShort();
@@ -2783,6 +2694,38 @@ public final class Model extends Renderable {
         }
     }
 
+    private void readVertexPositions(InputBuffer buf1, InputBuffer buf2, InputBuffer buf3, InputBuffer buf4, InputBuffer buf5) {
+        int lastXOffset = 0;
+        int lastYOffset = 0;
+        int lastZOffset = 0;
+        int index;
+        int carat = index = 0;
+        while (carat < vertexCount) {
+            int pflag = buf1.readUnsignedByte();
+            int xOffset = 0;
+            if ((pflag & 0x1) != 0) {
+                xOffset = buf2.readSmart();
+            }
+            int yOffset = 0;
+            if ((pflag & 0x2) != 0) {
+                yOffset = buf3.readSmart();
+            }
+            int zOffset = 0;
+            if ((pflag & 0x4) != 0) {
+                zOffset = buf4.readSmart();
+            }
+            vertexPositionsX[index] = lastXOffset + xOffset;
+            vertexPositionsY[index] = lastYOffset + yOffset;
+            vertexPositionsZ[index] = lastZOffset + zOffset;
+            lastXOffset = vertexPositionsX[index];
+            lastYOffset = vertexPositionsY[index];
+            lastZOffset = vertexPositionsZ[index];
+            if (vertexSkins != null) {
+                vertexSkins[index] = buf5.readUnsignedByte();
+            }
+            carat = ++index;
+        }
+    }
 
     private void readTriangleVertices(InputBuffer buf1, InputBuffer buf2) {
         int vertex1 = 0;
