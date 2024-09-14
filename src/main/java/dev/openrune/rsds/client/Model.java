@@ -87,15 +87,6 @@ public final class Model extends Renderable {
         return (i & 0xff80) + i_547_;
     }
 
-    public static Model createModel(byte[] is) {
-        return new Model(is);
-    }
-
-    public static Model decode1(byte[] is) {
-        int i = 0;//lmfao
-        return new Model(is, i);
-    }
-
     public int[][] anIntArrayArray_173;
     public int[][] anIntArrayArray_209;
     public int[] triangleVertex2;
@@ -410,10 +401,16 @@ public final class Model extends Renderable {
         textureTriangleVertex3 = var_a_sub_46_329_.textureTriangleVertex3;
     }
 
-    public Model(byte[] is) {
-        decode2(is);
+    public static Model loadModel(byte[] buffer) {
+        Model model = new Model();
+        if (buffer[buffer.length - 1] == -1 && buffer[buffer.length - 2] == -1) {
+            model.decode2(buffer);
+        } else {
+            model.decode1(buffer);
+        }
+        return model;
     }
-    
+
     @SuppressWarnings("InverseElseComparator")
     private void decode2(byte[] is) {
         InputBuffer buf1 = new InputBuffer(is);
@@ -637,7 +634,7 @@ public final class Model extends Renderable {
         }
     }
 
-    private Model(byte[] is, int junk) {
+    private void decode1(byte[] is) {
         InputBuffer buf1 = new InputBuffer(is);
         InputBuffer buf2 = new InputBuffer(is);
         InputBuffer buf3 = new InputBuffer(is);

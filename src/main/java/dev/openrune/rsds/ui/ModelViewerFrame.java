@@ -47,14 +47,7 @@ public class ModelViewerFrame extends JFrame {
         if (buffer == null) {
             System.out.println("model" + file + " data is null");
         }
-        Model model;
-
-        if (buffer[buffer.length - 1] == -1 && buffer[buffer.length - 2] == -1) {
-            model = Model.createModel(buffer);
-        } else {
-            model = Model.decode1(buffer);
-        }
-        return model;
+        return Model.loadModel(buffer);
     }
 
     static void processWindowEvent(ModelViewerFrame modelViewerFrame,
