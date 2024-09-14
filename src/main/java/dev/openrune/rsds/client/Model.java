@@ -931,12 +931,28 @@ public final class Model extends Renderable {
         buf1.setOffset(class_i.vertexFlagsOffset);
         InputBuffer buf2 = new InputBuffer(class_i.aByteArray_442);
         buf2.setOffset(class_i.vertexXOffsetOffset);
-        InputBuffer class_k_550_ = new InputBuffer(class_i.aByteArray_442);
-        class_k_550_.setOffset(class_i.vertexYOffsetOffset);
-        InputBuffer class_k_551_ = new InputBuffer(class_i.aByteArray_442);
-        class_k_551_.setOffset(class_i.vertexZOffsetOffset);
-        InputBuffer class_k_552_ = new InputBuffer(class_i.aByteArray_442);
-        class_k_552_.setOffset(class_i.vertexSkinsOffset);
+        InputBuffer buf3 = new InputBuffer(class_i.aByteArray_442);
+        buf3.setOffset(class_i.vertexYOffsetOffset);
+        InputBuffer buf4 = new InputBuffer(class_i.aByteArray_442);
+        buf4.setOffset(class_i.vertexZOffsetOffset);
+        InputBuffer buf5 = new InputBuffer(class_i.aByteArray_442);
+        buf5.setOffset(class_i.vertexSkinsOffset);
+        readVertexPositions(buf1, buf2, buf3, buf4, buf5);
+        buf1.setOffset(class_i.faceColorsOffset);
+        buf2.setOffset(class_i.faceTypesOffset);
+        buf3.setOffset(class_i.facePrioritiesOffset);
+        buf4.setOffset(class_i.faceAlphasOffset);
+        buf5.setOffset(class_i.faceSkinsOffset);
+        readUnversionedTriangleInfo(buf1, buf2, buf3, buf4, buf5);
+
+        buf1.setOffset(class_i.faceIndicesOffset);
+        buf2.setOffset(class_i.facesCompressTypeOffset);
+        readTriangleVertices(buf1, buf2);
+        buf1.setOffset(class_i.faceMappingsOffset);
+        readUnversionedTextureVertices(buf1);
+    }
+
+    private void readVertexPositions(InputBuffer buf1, InputBuffer buf2, InputBuffer buf3, InputBuffer buf4, InputBuffer buf5) {
         int i_553_ = 0;
         int i_554_ = 0;
         int i_555_ = 0;
@@ -950,11 +966,11 @@ public final class Model extends Renderable {
             }
             int i_560_ = 0;
             if ((i_558_ & 0x2) != 0) {
-                i_560_ = class_k_550_.readSmart();
+                i_560_ = buf3.readSmart();
             }
             int i_561_ = 0;
             if ((i_558_ & 0x4) != 0) {
-                i_561_ = class_k_551_.readSmart();
+                i_561_ = buf4.readSmart();
             }
             anIntArray_205[i_557_] = i_553_ + i_559_;
             anIntArray_191[i_557_] = i_554_ + i_560_;
@@ -963,15 +979,14 @@ public final class Model extends Renderable {
             i_554_ = anIntArray_191[i_557_];
             i_555_ = anIntArray_189[i_557_];
             if (vertexSkins != null) {
-                vertexSkins[i_557_] = class_k_552_.readUnsignedByte();
+                vertexSkins[i_557_] = buf5.readUnsignedByte();
             }
             i_556_ = ++i_557_;
         }
-        buf1.setOffset(class_i.faceColorsOffset);
-        buf2.setOffset(class_i.faceTypesOffset);
-        class_k_550_.setOffset(class_i.facePrioritiesOffset);
-        class_k_551_.setOffset(class_i.faceAlphasOffset);
-        class_k_552_.setOffset(class_i.faceSkinsOffset);
+    }
+
+    private void readUnversionedTriangleInfo(InputBuffer buf1, InputBuffer buf2, InputBuffer buf3, InputBuffer buf4, InputBuffer buf5) {
+        int i_557_;
         int i_562_ = i_557_ = 0;
         while (i_562_ < triangleCount) {
             modelColors[i_557_] = buf1.readUnsignedShort();
@@ -979,21 +994,16 @@ public final class Model extends Renderable {
                 triangleRenderTypes[i_557_] = buf2.readUnsignedByte();
             }
             if (triangleRenderPriorities != null) {
-                triangleRenderPriorities[i_557_] = class_k_550_.readUnsignedByte();
+                triangleRenderPriorities[i_557_] = buf3.readUnsignedByte();
             }
             if (triangleAlphas != null) {
-                triangleAlphas[i_557_] = class_k_551_.readUnsignedByte();
+                triangleAlphas[i_557_] = buf4.readUnsignedByte();
             }
             if (triangleSkins != null) {
-                triangleSkins[i_557_] = class_k_552_.readUnsignedByte();
+                triangleSkins[i_557_] = buf5.readUnsignedByte();
             }
             i_562_ = ++i_557_;
         }
-        buf1.setOffset(class_i.faceIndicesOffset);
-        buf2.setOffset(class_i.facesCompressTypeOffset);
-        readTriangleVertices(buf1, buf2);
-        buf1.setOffset(class_i.faceMappingsOffset);
-        readUnversionedTextureVertices(buf1);
     }
 
     private void readTriangleVertices(InputBuffer buf1, InputBuffer buf2) {
