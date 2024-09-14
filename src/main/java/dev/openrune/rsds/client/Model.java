@@ -410,8 +410,12 @@ public final class Model extends Renderable {
         textureTriangleVertex3 = var_a_sub_46_329_.textureTriangleVertex3;
     }
 
-    @SuppressWarnings("InverseElseComparator")
     public Model(byte[] is) {
+        decode2(is);
+    }
+    
+    @SuppressWarnings("InverseElseComparator")
+    private void decode2(byte[] is) {
         InputBuffer buf1 = new InputBuffer(is);
         InputBuffer buf2 = new InputBuffer(is);
         InputBuffer buf3 = new InputBuffer(is);
@@ -427,7 +431,7 @@ public final class Model extends Renderable {
         boolean hasFaceTypes = (footerFlags & 0x1) == 1;//FACE_TYPES_FLAG
         boolean hasVersion = (footerFlags & 0x8) == 8;//VERSION_FLAG
         if (!hasVersion) {
-            idkDecode(is, 0); // version 12. default.
+            decode2v12(is, 0); // version 12. default.
         } else {
             int version = 0;
             if (hasVersion) {
@@ -1275,7 +1279,7 @@ public final class Model extends Renderable {
         }
     }
 
-    public void idkDecode(byte[] data, int i) {
+    public void decode2v12(byte[] data, int i) {
         InputBuffer buf1 = new InputBuffer(data);
         InputBuffer buf2 = new InputBuffer(data);
         InputBuffer buf3 = new InputBuffer(data);
