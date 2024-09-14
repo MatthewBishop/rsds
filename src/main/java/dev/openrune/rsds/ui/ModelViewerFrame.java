@@ -51,9 +51,6 @@ public class ModelViewerFrame extends JFrame {
 
         if (buffer[buffer.length - 1] == -1 && buffer[buffer.length - 2] == -1) {
             model = Model.createModel(buffer);
-            if (model.aBoolean_211) {
-                model.void_method79(4);
-            }
         } else {
             model = Model.decode1(buffer);
         }

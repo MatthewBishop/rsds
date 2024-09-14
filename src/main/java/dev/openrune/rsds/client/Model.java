@@ -117,7 +117,6 @@ public final class Model extends Renderable {
     public int[] vertexPositionsX;
     private int[] textureTriangleVertex3;
     VertexNormal[] aVertexNormaArray;
-    public boolean aBoolean_211 = false;
     public boolean aBoolean_217;
     public int vertexCount;
     public int anInt_149;
@@ -428,16 +427,13 @@ public final class Model extends Renderable {
         boolean hasFaceTypes = (footerFlags & 0x1) == 1;//FACE_TYPES_FLAG
         boolean hasVersion = (footerFlags & 0x8) == 8;//VERSION_FLAG
         if (!hasVersion) {
-            idkDecode(is, 0);
+            idkDecode(is, 0); // version 12. default.
         } else {
             int version = 0;
             if (hasVersion) {
                 buf1.setOffset(buf1.getOffset() - 7);
                 version = buf1.readUnsignedByte();
                 buf1.setOffset(buf1.getOffset() + 6);
-            }
-            if (version == 15) {
-                aBoolean_211 = true;
             }
             int modelPriority = buf1.readUnsignedByte();
             int hasFaceAlphas = buf1.readUnsignedByte();
@@ -630,6 +626,9 @@ public final class Model extends Renderable {
             }
             if (this.vertexCount > 4096) {
                 System.out.println("Too many vertices for this poor 317 rendering engine.");
+            }
+            if (version == 15) {
+                model.downscale(2);
             }
         }
     }
@@ -2147,13 +2146,13 @@ public final class Model extends Renderable {
         }
     }
 
-    public void void_method79(int i) {
+    public void downscale(int factor) {
         int i_420_;
         int i_419_ = i_420_ = 0;
         while (i_419_ < vertexCount) {
-            vertexPositionsX[i_420_] = vertexPositionsX[i_420_] / i;
-            vertexPositionsY[i_420_] = vertexPositionsY[i_420_] / i;
-            vertexPositionsZ[i_420_] = vertexPositionsZ[i_420_] / i;
+            vertexPositionsX[i_420_] = vertexPositionsX[i_420_] >> factor;
+            vertexPositionsY[i_420_] = vertexPositionsY[i_420_] >> factor;
+            vertexPositionsZ[i_420_] = vertexPositionsZ[i_420_] >> factor;
             i_419_ = ++i_420_;
         }
     }
