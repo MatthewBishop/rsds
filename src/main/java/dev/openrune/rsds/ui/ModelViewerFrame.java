@@ -52,8 +52,7 @@ public class ModelViewerFrame extends JFrame {
                 model.void_method79(4);
             }
         } else {
-            Model.decode1(buffer, 0);
-            model = Model.createModel(0);
+            model = Model.createModel(buffer, 0);
         }
         return model;
     }
@@ -189,8 +188,7 @@ public class ModelViewerFrame extends JFrame {
                     var_a_sub_46.void_method79(4);
                 }
             } else {
-                Model.decode1(is, 0);
-                var_a_sub_46 = Model.createModel(0);
+                var_a_sub_46 = Model.createModel(is, 0);
             }
             var_a_sub_46.light(84, 1000, -90, -580, -90, true);
             model = var_a_sub_46;

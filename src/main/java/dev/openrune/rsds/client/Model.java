@@ -71,13 +71,6 @@ public final class Model extends Renderable {
         anIntArray_151 = Rasterizer3D.anIntArray_133;
     }
 
-    public static boolean boolean_method74(int i) {
-        if (modelHeaders == null) {
-            return false;
-        }
-        return true;
-    }
-
     private static int int_method85(int i, int i_547_, int i_548_) {
         if ((i_548_ & 0x2) == 2) {
             if (i_547_ < 0) {
@@ -99,7 +92,8 @@ public final class Model extends Renderable {
         return new Model(is);
     }
 
-    public static Model createModel(int i) {
+    public static Model createModel(byte[] data, int i) {
+        Model.decode1(data, 0);
         if (modelHeaders == null) {
             return null;
         }
@@ -108,33 +102,6 @@ public final class Model extends Renderable {
 
     public static void resetModelHeaders(int i) {
         modelHeaders = new ModelHeader[i];
-    }
-
-    public static void clearFields() {
-        modelHeaders = null;
-        aBooleanArray_152 = null;
-        aBooleanArray_198 = null;
-        anIntArray_148 = null;
-        anIntArray_199 = null;
-        anIntArray_207 = null;
-        anIntArray_188 = null;
-        anIntArray_160 = null;
-        anIntArray_195 = null;
-        anIntArray_200 = null;
-        anIntArrayArray_177 = null;
-        anIntArray_158 = null;
-        anIntArrayArray_194 = null;
-        anIntArray_203 = null;
-        anIntArray_179 = null;
-        anIntArray_175 = null;
-        anIntArray_150 = null;
-        anIntArray_164 = null;
-        anIntArray_154 = null;
-        anIntArray_151 = null;
-    }
-
-    public static void void_method70(int i) {
-        modelHeaders[i] = null;
     }
 
     public static void decode1(byte[] is, int i) {
