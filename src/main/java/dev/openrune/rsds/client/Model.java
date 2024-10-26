@@ -1,6 +1,5 @@
 package dev.openrune.rsds.client;
 
-import com.displee.io.impl.InputBuffer;
 import dev.openrune.rsds.fs.def.Animation;
 import dev.openrune.rsds.fs.def.Skins;
 
@@ -148,6 +147,29 @@ public final class Model extends Renderable {
         this.modelColors = modelData.modelColors;
         this.triangleRenderPriorities = modelData.triangleRenderPriorities;
         this.anInt_213 = modelData.anInt_213;
+    }
+
+    public Model(ModelData742 modelData) {
+        this.triangleVertex1 = modelData.faceIndicesA;
+        this.triangleVertex2 = modelData.faceIndicesB;
+        this.triangleVertex3 = modelData.faceIndicesC;
+        this.vertexPositionsX = modelData.verticesX;
+        this.vertexPositionsY = modelData.verticesY;
+        this.vertexPositionsZ = modelData.verticesZ;
+        this.vertexSkins = modelData.vertexSkins;
+        this.aBoolean_217 = modelData.aBoolean_217;
+        this.textureTriangleVertex1 = modelData.numTextures > 0 ? modelData.textureMappingP : null;
+        this.textureTriangleVertex2 = modelData.numTextures > 0 ? modelData.textureMappingM : null;
+        this.textureTriangleVertex3 = modelData.numTextures > 0 ? modelData.textureMappingN : null;
+        this.triangleAlphas = modelData.faceAlphas;
+        this.triangleRenderTypes = modelData.faceTypes;
+        this.vertexCount = modelData.numVertices;
+        this.triangleCount = modelData.numFaces;
+        this.textureTriangleCount = modelData.numTextures;//TODO set to 0
+        this.triangleSkins = modelData.faceSkins;
+        this.modelColors = modelData.faceColors;
+        this.triangleRenderPriorities = modelData.facePriorities;
+        this.anInt_213 = modelData.priority;
     }
 
     public Model(Model[] models) {
