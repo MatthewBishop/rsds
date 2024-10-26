@@ -1,6 +1,7 @@
 package com.wycody.engine.media.mesh;
 
 
+import com.displee.io.impl.InputBuffer;
 import com.wycody.core.bytepacking.*;
 import com.wycody.engine.media.particle.*;
 
@@ -31,7 +32,7 @@ public class RsMesh extends Mesh {
      *            the amount of vertices within this mesh.
      * @param numFaces
      *            the amount of faces within this mesh.
-     * @param numTexturedFaces
+     * @param numTextures
      *            the amount of textures within this mesh.
      */
     public RsMesh(int numVertices, int numFaces, int numTextures) {
@@ -47,13 +48,13 @@ public class RsMesh extends Mesh {
     @Override
     public void decode(byte[] data) {
         if (data[data.length - 1] == -1 && data[data.length - 2] == -1) {
-            Buffer first = new FixedBuffer(data);
-            Buffer second = new FixedBuffer(data);
-            Buffer third = new FixedBuffer(data);
-            Buffer fourth = new FixedBuffer(data);
-            Buffer fifth = new FixedBuffer(data);
-            Buffer sixth = new FixedBuffer(data);
-            Buffer seventh = new FixedBuffer(data);
+            InputBuffer first = new InputBuffer(data);
+            InputBuffer second = new InputBuffer(data);
+            InputBuffer third = new InputBuffer(data);
+            InputBuffer fourth = new InputBuffer(data);
+            InputBuffer fifth = new InputBuffer(data);
+            InputBuffer sixth = new InputBuffer(data);
+            InputBuffer seventh = new InputBuffer(data);
             first.setOffset(data.length - 23);
             numVertices = first.readUnsignedShort();
             numFaces = first.readUnsignedShort();
@@ -249,7 +250,7 @@ public class RsMesh extends Mesh {
                 baseZ = verticesZ[vertex];
                 if (hasVertexSkins == 1) {
                     if (hasExtendedVertexSkins) {
-                        vertexSkins[vertex] = fifth.readSmartNS();
+                        vertexSkins[vertex] = fifth.readUnsignedSmart() -1;//TODO readSmartNS
                     } else {
                         vertexSkins[vertex] = fifth.readUnsignedByte();
                         if (vertexSkins[vertex] == 255) {
@@ -278,7 +279,7 @@ public class RsMesh extends Mesh {
                 }
                 if (hasFaceSkins == 1) {
                     if (hasExtendedTriangleSkins) {
-                        faceSkins[face] = fifth.readSmartNS();
+                        faceSkins[face] = fifth.readUnsignedSmart() -1;//TODO readSmartNS
                     } else {
                         faceSkins[face] = fifth.readUnsignedByte();
                         if (faceSkins[face] == 255) {
@@ -344,7 +345,7 @@ public class RsMesh extends Mesh {
                         int face = first.readUnsignedShort();
                         int skin;
                         if (hasExtendedBillboards) {
-                            skin = first.readSmartNS();
+                            skin = first.readUnsignedSmart() -1;//TODO readSmartNS
                         } else {
                             skin = first.readUnsignedByte();
                             if (skin == 255) {
@@ -359,11 +360,11 @@ public class RsMesh extends Mesh {
         } else {
             boolean usesFaceTypes = false;
             boolean usesMaterials = false;
-            Buffer first = new FixedBuffer(data);
-            Buffer second = new FixedBuffer(data);
-            Buffer third = new FixedBuffer(data);
-            Buffer fourth = new FixedBuffer(data);
-            Buffer fifth = new FixedBuffer(data);
+            InputBuffer first = new InputBuffer(data);
+            InputBuffer second = new InputBuffer(data);
+            InputBuffer third = new InputBuffer(data);
+            InputBuffer fourth = new InputBuffer(data);
+            InputBuffer fifth = new InputBuffer(data);
             first.setOffset(data.length - 18);
             numVertices = first.readUnsignedShort();
             numFaces = first.readUnsignedShort();
@@ -846,7 +847,7 @@ public class RsMesh extends Mesh {
      * @param typesBuffer
      *            the face type buffer.
      */
-    private void decodeIndices(Buffer indicesBuffer, Buffer typesBuffer) {
+    private void decodeIndices(InputBuffer indicesBuffer, InputBuffer typesBuffer) {
         short a = 0;
         short b = 0;
         short c = 0;
@@ -929,7 +930,7 @@ public class RsMesh extends Mesh {
      * @param translationBuffer
      *            the textures translation buffer.
      */
-    private void decodeMapping(Buffer simpleBuffer, Buffer complexBuffer, Buffer scaleBuffer, Buffer rotationBuffer, Buffer directionBuffer, Buffer translationBuffer) {
+    private void decodeMapping(InputBuffer simpleBuffer, InputBuffer complexBuffer, InputBuffer scaleBuffer, InputBuffer rotationBuffer, InputBuffer directionBuffer, InputBuffer translationBuffer) {
         for (int index = 0; index < numTextures; index++) {
             int type = faceMappings[index] & 0xff;
             if (type == 0) {
@@ -946,13 +947,13 @@ public class RsMesh extends Mesh {
                     if (version < 14) {
                         textureScaleY[index] = scaleBuffer.readUnsignedShort();
                     } else {
-                        textureScaleY[index] = scaleBuffer.readUnsignedTriByte();
+                        textureScaleY[index] = scaleBuffer.read24BitInt();
                     }
                     textureScaleZ[index] = scaleBuffer.readUnsignedShort();
                 } else {
-                    textureScaleX[index] = scaleBuffer.readUnsignedTriByte();
-                    textureScaleY[index] = scaleBuffer.readUnsignedTriByte();
-                    textureScaleZ[index] = scaleBuffer.readUnsignedTriByte();
+                    textureScaleX[index] = scaleBuffer.read24BitInt();
+                    textureScaleY[index] = scaleBuffer.read24BitInt();
+                    textureScaleZ[index] = scaleBuffer.read24BitInt();
                 }
                 textureRotation[index] = (byte) rotationBuffer.readByte();
                 textureDirection[index] = (byte) directionBuffer.readByte();
@@ -967,13 +968,13 @@ public class RsMesh extends Mesh {
                     if (version < 14) {
                         textureScaleY[index] = scaleBuffer.readUnsignedShort();
                     } else {
-                        textureScaleY[index] = scaleBuffer.readUnsignedTriByte();
+                        textureScaleY[index] = scaleBuffer.read24BitInt();
                     }
                     textureScaleZ[index] = scaleBuffer.readUnsignedShort();
                 } else {
-                    textureScaleX[index] = scaleBuffer.readUnsignedTriByte();
-                    textureScaleY[index] = scaleBuffer.readUnsignedTriByte();
-                    textureScaleZ[index] = scaleBuffer.readUnsignedTriByte();
+                    textureScaleX[index] = scaleBuffer.read24BitInt();
+                    textureScaleY[index] = scaleBuffer.read24BitInt();
+                    textureScaleZ[index] = scaleBuffer.read24BitInt();
                 }
                 textureRotation[index] = (byte) rotationBuffer.readByte();
                 textureDirection[index] = (byte) directionBuffer.readByte();
@@ -990,13 +991,13 @@ public class RsMesh extends Mesh {
                     if (version < 14) {
                         textureScaleY[index] = scaleBuffer.readUnsignedShort();
                     } else {
-                        textureScaleY[index] = scaleBuffer.readUnsignedTriByte();
+                        textureScaleY[index] = scaleBuffer.read24BitInt();
                     }
                     textureScaleZ[index] = scaleBuffer.readUnsignedShort();
                 } else {
-                    textureScaleX[index] = scaleBuffer.readUnsignedTriByte();
-                    textureScaleY[index] = scaleBuffer.readUnsignedTriByte();
-                    textureScaleZ[index] = scaleBuffer.readUnsignedTriByte();
+                    textureScaleX[index] = scaleBuffer.read24BitInt();
+                    textureScaleY[index] = scaleBuffer.read24BitInt();
+                    textureScaleZ[index] = scaleBuffer.read24BitInt();
                 }
                 textureRotation[index] = (byte) rotationBuffer.readByte();
                 textureDirection[index] = (byte) directionBuffer.readByte();
