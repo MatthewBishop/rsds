@@ -69,21 +69,21 @@ public final class Model extends Renderable {
         reciprocal16 = Rasterizer3D.reciprocal16;
     }
 
-    private static int int_method85(int i, int i_547_, int i_548_) {
-        if ((i_548_ & 0x2) == 2) {
-            if (i_547_ < 0) {
-                i_547_ = 0;
-            } else if (i_547_ > 127) {
-                i_547_ = 127;
+    private static int mulColorLightness(int hsl, int scalar, int faceInfo) {
+        if ((faceInfo & 0x2) == 2) {
+            if (scalar < 0) {
+                scalar = 0;
+            } else if (scalar > 127) {
+                scalar = 127;
             }
-            return i_547_ = 127 - i_547_;
+            return scalar = 127 - scalar;
         }
-        if ((i_547_ = i_547_ * (i & 0x7f) >> 7) < 2) {
-            i_547_ = 2;
-        } else if (i_547_ > 126) {
-            i_547_ = 126;
+        if ((scalar = scalar * (hsl & 0x7f) >> 7) < 2) {
+            scalar = 2;
+        } else if (scalar > 126) {
+            scalar = 126;
         }
-        return (i & 0xff80) + i_547_;
+        return (hsl & 0xff80) + scalar;
     }
 
     public int[][] anIntArrayArray_173;
@@ -352,10 +352,10 @@ public final class Model extends Renderable {
             while (i_146_ < vertexCount) {
                 VertexNormal class_w = vertexNormals[i_144_] = new VertexNormal();
                 VertexNormal class_w_147_ = var_a_sub_46_143_.aVertexNormaArray[i_144_];
-                class_w.an_int_116 = class_w_147_.an_int_116;
-                class_w.an_int_118 = class_w_147_.an_int_118;
-                class_w.an_int_115 = class_w_147_.an_int_115;
-                class_w.an_int_117 = class_w_147_.an_int_117;
+                class_w.x = class_w_147_.x;
+                class_w.y = class_w_147_.y;
+                class_w.z = class_w_147_.z;
+                class_w.w = class_w_147_.w;
                 i_146_ = ++i_144_;
             }
             aVertexNormaArray = var_a_sub_46_143_.aVertexNormaArray;
@@ -1647,39 +1647,39 @@ public final class Model extends Renderable {
             i_442_ = i_442_ * 256 / i_444_;
             if (triangleRenderTypes == null || (triangleRenderTypes[i_430_] & 0x1) == 0) {
                 VertexNormal vertexNormal;
-                (vertexNormal = vertexNormals[i_431_]).an_int_116 += i_440_;
-                vertexNormal.an_int_118 += i_441_;
-                vertexNormal.an_int_115 += i_442_;
-                vertexNormal.an_int_117++;
-                (vertexNormal = vertexNormals[i_432_]).an_int_116 += i_440_;
-                vertexNormal.an_int_118 += i_441_;
-                vertexNormal.an_int_115 += i_442_;
-                vertexNormal.an_int_117++;
-                (vertexNormal = vertexNormals[i_433_]).an_int_116 += i_440_;
-                vertexNormal.an_int_118 += i_441_;
-                vertexNormal.an_int_115 += i_442_;
-                vertexNormal.an_int_117++;
+                (vertexNormal = vertexNormals[i_431_]).x += i_440_;
+                vertexNormal.y += i_441_;
+                vertexNormal.z += i_442_;
+                vertexNormal.w++;
+                (vertexNormal = vertexNormals[i_432_]).x += i_440_;
+                vertexNormal.y += i_441_;
+                vertexNormal.z += i_442_;
+                vertexNormal.w++;
+                (vertexNormal = vertexNormals[i_433_]).x += i_440_;
+                vertexNormal.y += i_441_;
+                vertexNormal.z += i_442_;
+                vertexNormal.w++;
             } else {
                 int i_445_ = i
                         + (i_422_ * i_440_ + i_423_ * i_441_ + i_424_ * i_442_)
                         / (i_426_ + i_426_ / 2);
-                anIntArray_182[i_430_] = int_method85(modelColors[i_430_],
+                anIntArray_182[i_430_] = mulColorLightness(modelColors[i_430_],
                         i_445_, triangleRenderTypes[i_430_]);
             }
             i_429_ = ++i_430_;
         }
         if (bool) {
-            void_method86(i, i_426_, i_422_, i_423_, i_424_);
+            applyLighting(i, i_426_, i_422_, i_423_, i_424_);
         } else {
             aVertexNormaArray = new VertexNormal[vertexCount];
             int i_446_ = i_430_ = 0;
             while (i_446_ < vertexCount) {
                 VertexNormal class_w = vertexNormals[i_430_];
                 VertexNormal class_w_447_ = aVertexNormaArray[i_430_] = new VertexNormal();
-                class_w_447_.an_int_116 = class_w.an_int_116;
-                class_w_447_.an_int_118 = class_w.an_int_118;
-                class_w_447_.an_int_115 = class_w.an_int_115;
-                class_w_447_.an_int_117 = class_w.an_int_117;
+                class_w_447_.x = class_w.x;
+                class_w_447_.y = class_w.y;
+                class_w_447_.z = class_w.z;
+                class_w_447_.w = class_w.w;
                 i_446_ = ++i_430_;
             }
         }
@@ -1859,77 +1859,74 @@ public final class Model extends Renderable {
         }
     }
 
-    public void void_method86(int i, int i_571_, int i_572_, int i_573_,
-                              int i_574_) {
-        int i_576_;
-        int i_575_ = i_576_ = 0;
-        while (i_575_ < triangleCount) {
-            int i_577_ = triangleVertex1[i_576_];
-            int i_578_ = triangleVertex2[i_576_];
-            int i_579_ = triangleVertex3[i_576_];
+    public void applyLighting(int lightAmbient, int lightAttenuation, int lightSrcX, int lightSrcY,
+                              int lightSrcZ) {
+        for (int f = 0; f < triangleCount; f++) {
+            int a = triangleVertex1[f];
+            int b = triangleVertex2[f];
+            int c = triangleVertex3[f];
             if (triangleRenderTypes == null) {
-                int i_580_ = modelColors[i_576_];
-                VertexNormal class_w = vertexNormals[i_577_];
-                int i_581_ = i
-                        + (i_572_ * class_w.an_int_116 + i_573_
-                        * class_w.an_int_118 + i_574_
-                        * class_w.an_int_115)
-                        / (i_571_ * class_w.an_int_117);
-                anIntArray_182[i_576_] = int_method85(i_580_, i_581_, 0);
-                class_w = vertexNormals[i_578_];
-                i_581_ = i
-                        + (i_572_ * class_w.an_int_116 + i_573_
-                        * class_w.an_int_118 + i_574_
-                        * class_w.an_int_115)
-                        / (i_571_ * class_w.an_int_117);
-                anIntArray_156[i_576_] = int_method85(i_580_, i_581_, 0);
-                class_w = vertexNormals[i_579_];
-                i_581_ = i
-                        + (i_572_ * class_w.an_int_116 + i_573_
-                        * class_w.an_int_118 + i_574_
-                        * class_w.an_int_115)
-                        / (i_571_ * class_w.an_int_117);
-                anIntArray_171[i_576_] = int_method85(i_580_, i_581_, 0);
-            } else if ((triangleRenderTypes[i_576_] & 0x1) == 0) {
-                int i_582_ = modelColors[i_576_];
-                int i_583_ = triangleRenderTypes[i_576_];
-                VertexNormal class_w = vertexNormals[i_577_];
-                int i_584_ = i
-                        + (i_572_ * class_w.an_int_116 + i_573_
-                        * class_w.an_int_118 + i_574_
-                        * class_w.an_int_115)
-                        / (i_571_ * class_w.an_int_117);
-                anIntArray_182[i_576_] = int_method85(i_582_, i_584_, i_583_);
-                class_w = vertexNormals[i_578_];
-                i_584_ = i
-                        + (i_572_ * class_w.an_int_116 + i_573_
-                        * class_w.an_int_118 + i_574_
-                        * class_w.an_int_115)
-                        / (i_571_ * class_w.an_int_117);
-                anIntArray_156[i_576_] = int_method85(i_582_, i_584_, i_583_);
-                class_w = vertexNormals[i_579_];
-                i_584_ = i
-                        + (i_572_ * class_w.an_int_116 + i_573_
-                        * class_w.an_int_118 + i_574_
-                        * class_w.an_int_115)
-                        / (i_571_ * class_w.an_int_117);
-                anIntArray_171[i_576_] = int_method85(i_582_, i_584_, i_583_);
+                int color = modelColors[f];
+                VertexNormal n = vertexNormals[a];
+                int lightness = lightAmbient
+                        + (lightSrcX * n.x + lightSrcY
+                        * n.y + lightSrcZ
+                        * n.z)
+                        / (lightAttenuation * n.w);
+                anIntArray_182[f] = mulColorLightness(color, lightness, 0);
+                n = vertexNormals[b];
+                lightness = lightAmbient
+                        + (lightSrcX * n.x + lightSrcY
+                        * n.y + lightSrcZ
+                        * n.z)
+                        / (lightAttenuation * n.w);
+                anIntArray_156[f] = mulColorLightness(color, lightness, 0);
+                n = vertexNormals[c];
+                lightness = lightAmbient
+                        + (lightSrcX * n.x + lightSrcY
+                        * n.y + lightSrcZ
+                        * n.z)
+                        / (lightAttenuation * n.w);
+                anIntArray_171[f] = mulColorLightness(color, lightness, 0);
+            } else if ((triangleRenderTypes[f] & 0x1) == 0) {
+                int i_582_ = modelColors[f];
+                int i_583_ = triangleRenderTypes[f];
+                VertexNormal class_w = vertexNormals[a];
+                int i_584_ = lightAmbient
+                        + (lightSrcX * class_w.x + lightSrcY
+                        * class_w.y + lightSrcZ
+                        * class_w.z)
+                        / (lightAttenuation * class_w.w);
+                anIntArray_182[f] = mulColorLightness(i_582_, i_584_, i_583_);
+                class_w = vertexNormals[b];
+                i_584_ = lightAmbient
+                        + (lightSrcX * class_w.x + lightSrcY
+                        * class_w.y + lightSrcZ
+                        * class_w.z)
+                        / (lightAttenuation * class_w.w);
+                anIntArray_156[f] = mulColorLightness(i_582_, i_584_, i_583_);
+                class_w = vertexNormals[c];
+                i_584_ = lightAmbient
+                        + (lightSrcX * class_w.x + lightSrcY
+                        * class_w.y + lightSrcZ
+                        * class_w.z)
+                        / (lightAttenuation * class_w.w);
+                anIntArray_171[f] = mulColorLightness(i_582_, i_584_, i_583_);
             }
-            i_575_ = ++i_576_;
         }
         vertexNormals = null;
         aVertexNormaArray = null;
         vertexSkins = null;
         triangleSkins = null;
+
         if (triangleRenderTypes != null) {
-            int i_585_ = i_576_ = 0;
-            while (i_585_ < triangleCount) {
-                if ((triangleRenderTypes[i_576_] & 0x2) == 2) {
+            for (int f = 0; f < triangleCount; f++) {
+                if ((triangleRenderTypes[f] & 2) == 2) {
                     return;
                 }
-                i_585_ = ++i_576_;
             }
         }
+
         modelColors = null;
     }
 

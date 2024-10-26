@@ -5,10 +5,10 @@ package dev.openrune.rsds.client;
 
 final class VertexNormal {
 
-    int an_int_115;
-    int an_int_116;
-    int an_int_117;
-    int an_int_118;
+    int z;
+    int x;
+    int w;
+    int y;
 
     public VertexNormal() {
         /* empty */

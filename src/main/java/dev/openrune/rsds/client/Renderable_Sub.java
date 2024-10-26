@@ -7,7 +7,7 @@ import dev.openrune.rsds.fs.def.AnimFrameset;
 public class Renderable_Sub extends Renderable {
 
     public int animationId;
-    private int anInt_418;
+    private int frameCycle;
     public int frameId;
     public Model model;
     public AnimationDefinition animationDefinition;
@@ -42,11 +42,11 @@ public class Renderable_Sub extends Renderable {
 
     public void method38() {
         if (animationDefinition != null) {
-            anInt_418 += 5;
+            frameCycle += 5;
             int delay = animationDefinition.getDelay(frameId);
-            if (anInt_418 >= delay) {
+            if (frameCycle >= delay) {
                 frameId++;
-                anInt_418 = 0;
+                frameCycle = 0;
             }
             if (frameId >= animationDefinition.frameCount || frameId < 0) {
                 frameId = 0;
