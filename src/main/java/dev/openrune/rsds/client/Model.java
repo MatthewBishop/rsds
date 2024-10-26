@@ -134,7 +134,7 @@ public final class Model extends Renderable {
         this.vertexPositionsY = modelData.vertexPositionsY;
         this.vertexPositionsZ = modelData.vertexPositionsZ;
         this.vertexSkins = modelData.vertexSkins;
-        this.aBoolean_217 = modelData.aBoolean_217;
+        this.aBoolean_217 = modelData.aBoolean_217;//useless, always false.
         this.textureTriangleVertex1 = modelData.textureTriangleCount > 0 ? modelData.textureTriangleVertex1 : null;
         this.textureTriangleVertex2 = modelData.textureTriangleCount > 0 ? modelData.textureTriangleVertex2 : null;
         this.textureTriangleVertex3 = modelData.textureTriangleCount > 0 ? modelData.textureTriangleVertex3 : null;
@@ -157,7 +157,7 @@ public final class Model extends Renderable {
         this.vertexPositionsY = modelData.verticesY;
         this.vertexPositionsZ = modelData.verticesZ;
         this.vertexSkins = modelData.vertexSkins;
-        this.aBoolean_217 = modelData.aBoolean_217;
+        this.aBoolean_217 = modelData.aBoolean_217;//useless, always false.
 //        this.textureTriangleVertex1 = modelData.numTextures > 0 ? modelData.textureMappingP : null;
 //        this.textureTriangleVertex2 = modelData.numTextures > 0 ? modelData.textureMappingM : null;
 //        this.textureTriangleVertex3 = modelData.numTextures > 0 ? modelData.textureMappingN : null;
