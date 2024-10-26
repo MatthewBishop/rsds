@@ -164,8 +164,7 @@ public class GraphicDefinition {
                 animationId = buffer.readUnsignedShort();
             }
             try {
-                animationDefinition = AnimationDefinition.getDefinition(
-                        GUI.cache, animationId);
+                animationDefinition = AnimationDefinition.getDefinition(GUI.cache, animationId);
             } catch (Exception exception) {
             }
         } else if (opcode == 4) {
@@ -217,7 +216,16 @@ public class GraphicDefinition {
                 i_10_++;
                 i_11_ = i_9_;
             }
+        } else if (opcode == 44) {
+            buffer.readUnsignedShort();
+        } else if (opcode == 45) {
+            buffer.readUnsignedShort();
+        } else if (opcode == 46) {
+            //TODO skip
+        } else {
+            System.out.println("Unregistered Opcode: " + opcode);
         }
+
     }
 
     private void loadGraphicDefinitions(CacheLibrary cache) {
