@@ -29,6 +29,8 @@ public class ModelData {
     public int[] modelColors;
     public int[] triangleRenderPriorities;
     int anInt_213;
+    private boolean hasExtendedVertexSkins;
+    private boolean hasExtendedTriangleSkins;
 
     public void decode2v12(byte[] data, int i) {
         InputBuffer buf1 = new InputBuffer(data);
@@ -242,7 +244,12 @@ public class ModelData {
         int textureTriangleCount = buf1.readUnsignedByte();
         int footerFlags = buf1.readUnsignedByte();
         boolean hasFaceTypes = (footerFlags & 0x1) == 1;//FACE_TYPES_FLAG
+        boolean hasParticleEffects = (footerFlags & 0x2) == 2;
+        boolean hasBillboards = (footerFlags & 0x4) == 4;
         boolean hasVersion = (footerFlags & 0x8) == 8;//VERSION_FLAG
+        hasExtendedVertexSkins = (footerFlags & 0x10) == 16;
+        hasExtendedTriangleSkins = (footerFlags & 0x20) == 32;
+        boolean hasExtendedBillboards = (footerFlags & 0x40) == 64;
         if (!hasVersion) {
             decode2v12(is, 0); // version 12. default.
         } else {
@@ -262,6 +269,24 @@ public class ModelData {
             int modelVerticesZ = buf1.readUnsignedShort();
             int faceIndices = buf1.readUnsignedShort();
             int textureIndices = buf1.readUnsignedShort();
+
+            int numVertexSkins;
+            if (hasExtendedVertexSkins) {
+                numVertexSkins = buf1.readUnsignedShort();
+            } else if (hasVertexSkins == 1) {
+                numVertexSkins = vertexCount;
+            } else {
+                numVertexSkins = 0;
+            }
+            int numFaceSkins;
+            if (hasExtendedTriangleSkins) {
+                numFaceSkins = buf1.readUnsignedShort();
+            } else if (hasFaceSkins == 1) {
+                numFaceSkins = triangleCount;
+            } else {
+                numFaceSkins = 0;
+            }
+
             int simpleTextureFaceCount = 0;
             int complexTextureFaceCount = 0;
             int cubeTextureFaceCount = 0;
@@ -312,11 +337,11 @@ public class ModelData {
             }
             int faceSkinsOffset = offset;
             if (hasFaceSkins == 1) {
-                offset += triangleCount;
+                offset += numFaceSkins;
             }
             int vertexSkinsOffset = offset;
             if (hasVertexSkins == 1) {
-                offset += vertexCount;
+                offset += numVertexSkins;
             }
             int faceAlphasOffset = offset;
             if (hasFaceAlphas == 1) {
@@ -618,7 +643,14 @@ public class ModelData {
                 }
             }
             if (hasFaceSkins == 1) {
-                triangleSkins[index] = buf5.readUnsignedByte();
+                if (hasExtendedTriangleSkins) {
+                    triangleSkins[index] = buf5.readUnsignedSmart() -1;//TODO readSmartNS
+                } else {
+                    triangleSkins[index] = buf5.readUnsignedByte();
+                    if (triangleSkins[index] == 255) {
+                        triangleSkins[index] = -1;
+                    }
+                }
             }
             if (hasTextures == 1) {
                 triangleTextures[index] = (short) (buf6.readUnsignedShort() - 1);
@@ -663,7 +695,14 @@ public class ModelData {
             lastYOffset = vertexPositionsY[index];
             lastZOffset = vertexPositionsZ[index];
             if (vertexSkins != null) {
-                vertexSkins[index] = buf5.readUnsignedByte();
+                if (hasExtendedVertexSkins) {
+                    vertexSkins[index] = buf5.readUnsignedSmart() -1;//TODO readSmartNS
+                } else {
+                    vertexSkins[index] = buf5.readUnsignedByte();
+                    if (vertexSkins[index] == 255) {
+                        vertexSkins[index] = -1;
+                    }
+                }
             }
             carat = ++index;
         }

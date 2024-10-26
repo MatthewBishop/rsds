@@ -231,6 +231,10 @@ public class ModelData742 {
     protected FaceBillboard[] billboards;
 
 
+    public static ModelData742 loadModel(byte[] buffer) {
+        return new ModelData742(buffer);
+    }
+
     /**
      * Constructs a new {@link ModelData742} object instance.
      * 
@@ -483,15 +487,15 @@ public class ModelData742 {
                 int pflag = first.readUnsignedByte();
                 int xOffset = 0;
                 if ((pflag & 0x1) != 0) {
-                    xOffset = second.readUnsignedSmart();
+                    xOffset = second.readSmart();
                 }
                 int yOffset = 0;
                 if ((pflag & 0x2) != 0) {
-                    yOffset = third.readUnsignedSmart();
+                    yOffset = third.readSmart();
                 }
                 int zOffset = 0;
                 if ((pflag & 0x4) != 0) {
-                    zOffset = fourth.readUnsignedSmart();
+                    zOffset = fourth.readSmart();
                 }
                 verticesX[vertex] = baseX + xOffset;
                 verticesY[vertex] = baseY + yOffset;
@@ -504,9 +508,9 @@ public class ModelData742 {
                         vertexSkins[vertex] = fifth.readUnsignedSmart() -1;//TODO readSmartNS
                     } else {
                         vertexSkins[vertex] = fifth.readUnsignedByte();
-                        if (vertexSkins[vertex] == 255) {
-                            vertexSkins[vertex] = -1;
-                        }
+//                        if (vertexSkins[vertex] == 255) {
+//                            vertexSkins[vertex] = -1;
+//                        }
                     }
                 }
             }
@@ -533,9 +537,9 @@ public class ModelData742 {
                         faceSkins[face] = fifth.readUnsignedSmart() -1;//TODO readSmartNS
                     } else {
                         faceSkins[face] = fifth.readUnsignedByte();
-                        if (faceSkins[face] == 255) {
-                            faceSkins[face] = -1;
-                        }
+//                        if (faceSkins[face] == 255) {
+//                            faceSkins[face] = -1;
+//                        }
                     }
                 }
                 if (hasFaceTextures == 1) {
@@ -607,6 +611,9 @@ public class ModelData742 {
                         billboards[index] = new FaceBillboard(id, face, skin, distance);
                     }
                 }
+            }
+            if (version == 15) {
+                downscale(2);
             }
         } else {
             aBoolean_217 = false;
@@ -711,15 +718,15 @@ public class ModelData742 {
                 int pflag = first.readUnsignedByte();
                 int xOffset = 0;
                 if ((pflag & 0x1) != 0) {
-                    xOffset = second.readUnsignedSmart();
+                    xOffset = second.readSmart();
                 }
                 int yOffset = 0;
                 if ((pflag & 0x2) != 0) {
-                    yOffset = third.readUnsignedSmart();
+                    yOffset = third.readSmart();
                 }
                 int zOffset = 0;
                 if ((pflag & 0x4) != 0) {
-                    zOffset = fourth.readUnsignedSmart();
+                    zOffset = fourth.readSmart();
                 }
                 verticesX[vertex] = baseX + xOffset;
                 verticesY[vertex] = baseY + yOffset;
@@ -778,11 +785,11 @@ public class ModelData742 {
             for (int face = 0; face < numFaces; face++) {
                 int type = second.readUnsignedByte();
                 if (type == 1) {
-                    a = (short) (first.readUnsignedSmart() + acc);
+                    a = (short) (first.readSmart() + acc);
                     acc = a;
-                    b = (short) (first.readUnsignedSmart() + acc);
+                    b = (short) (first.readSmart() + acc);
                     acc = b;
-                    c = (short) (first.readUnsignedSmart() + acc);
+                    c = (short) (first.readSmart() + acc);
                     acc = c;
                     faceIndicesA[face] = a;
                     faceIndicesB[face] = b;
@@ -799,7 +806,7 @@ public class ModelData742 {
                 }
                 if (type == 2) {
                     b = c;
-                    c = (short) (first.readUnsignedSmart() + acc);
+                    c = (short) (first.readSmart() + acc);
                     acc = c;
                     faceIndicesA[face] = a;
                     faceIndicesB[face] = b;
@@ -810,7 +817,7 @@ public class ModelData742 {
                 }
                 if (type == 3) {
                     a = c;
-                    c = (short) (first.readUnsignedSmart() + acc);
+                    c = (short) (first.readSmart() + acc);
                     acc = c;
                     faceIndicesA[face] = a;
                     faceIndicesB[face] = b;
@@ -823,7 +830,7 @@ public class ModelData742 {
                     short i_149_ = a;
                     a = b;
                     b = i_149_;
-                    c = (short) (first.readUnsignedSmart() + acc);
+                    c = (short) (first.readSmart() + acc);
                     acc = c;
                     faceIndicesA[face] = a;
                     faceIndicesB[face] = b;
@@ -882,11 +889,11 @@ public class ModelData742 {
         for (int face = 0; face < numFaces; face++) {
             int type = typesBuffer.readUnsignedByte();
             if (type == 1) {
-                a = (short) (indicesBuffer.readUnsignedSmart() + acc);
+                a = (short) (indicesBuffer.readSmart() + acc);
                 acc = a;
-                b = (short) (indicesBuffer.readUnsignedSmart() + acc);
+                b = (short) (indicesBuffer.readSmart() + acc);
                 acc = b;
-                c = (short) (indicesBuffer.readUnsignedSmart() + acc);
+                c = (short) (indicesBuffer.readSmart() + acc);
                 acc = c;
                 faceIndicesA[face] = a;
                 faceIndicesB[face] = b;
@@ -903,7 +910,7 @@ public class ModelData742 {
             }
             if (type == 2) {
                 b = c;
-                c = (short) (indicesBuffer.readUnsignedSmart() + acc);
+                c = (short) (indicesBuffer.readSmart() + acc);
                 acc = c;
                 faceIndicesA[face] = a;
                 faceIndicesB[face] = b;
@@ -914,7 +921,7 @@ public class ModelData742 {
             }
             if (type == 3) {
                 a = c;
-                c = (short) (indicesBuffer.readUnsignedSmart() + acc);
+                c = (short) (indicesBuffer.readSmart() + acc);
                 acc = c;
                 faceIndicesA[face] = a;
                 faceIndicesB[face] = b;
@@ -927,7 +934,7 @@ public class ModelData742 {
                 short bk = a;
                 a = b;
                 b = bk;
-                c = (short) (indicesBuffer.readUnsignedSmart() + acc);
+                c = (short) (indicesBuffer.readSmart() + acc);
                 acc = c;
                 faceIndicesA[face] = a;
                 faceIndicesB[face] = b;
@@ -1030,6 +1037,17 @@ public class ModelData742 {
                 textureDirection[index] = (byte) directionBuffer.readByte();
                 textureSpeed[index] = translationBuffer.readByte();
             }
+        }
+    }
+
+    public void downscale(int factor) {
+        int i_420_;
+        int i_419_ = i_420_ = 0;
+        while (i_419_ < numVertices) {
+            verticesX[i_420_] = verticesX[i_420_] >> factor;
+            verticesY[i_420_] = verticesY[i_420_] >> factor;
+            verticesZ[i_420_] = verticesZ[i_420_] >> factor;
+            i_419_ = ++i_420_;
         }
     }
 }
