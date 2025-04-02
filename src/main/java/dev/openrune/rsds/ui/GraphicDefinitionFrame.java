@@ -52,20 +52,12 @@ public class GraphicDefinitionFrame extends JFrame {
     public static long aLong_710 = 0L;
     public static ProducingGraphicsBuffer graphicsBuffer;
 
-    static void method291(GraphicDefinitionFrame frame, KeyEvent keyevent) {
-        frame.method102(keyevent);
-    }
-
     static void method292(GraphicDefinitionFrame frame, MouseEvent mouseevent) {
         frame.resetMouseEventCoords(mouseevent);
     }
 
     static void method293(GraphicDefinitionFrame frame, ActionEvent actionevent) {
         frame.save(actionevent);
-    }
-
-    static void method294(GraphicDefinitionFrame frame, KeyEvent keyevent) {
-        frame.method113(keyevent);
     }
 
     static void method295(GraphicDefinitionFrame frame, MouseEvent mouseevent) {
@@ -94,10 +86,6 @@ public class GraphicDefinitionFrame extends JFrame {
         frame.saveGraphics(actionevent);
     }
 
-    static void void_method301(GraphicDefinitionFrame frame, KeyEvent keyevent) {
-        frame.void_method96(keyevent);
-    }
-
     static void method302(GraphicDefinitionFrame frame,
                           ComponentEvent componentevent) {
         frame.method37(componentevent);
@@ -118,15 +106,12 @@ public class GraphicDefinitionFrame extends JFrame {
     private JButton saveFullDumpButton;
     private JButton saveGfxModels;
     JFileChooser fileChooser;
-    private JLabel end;
     private JLabel dump;
     private JLabel selectedGfxId;
     private JLabel graphicLabel;
     private JLabel animFrameIdLabel;
-    private JLabel prefixLabel;
     private JLabel graphicsList;
     private JLabel aJLabel_732;
-    private JLabel start;
     private JLabel previewLabel;
     private JLabel totalGfxs;
     public JLabel aJLabel_738;
@@ -136,9 +121,6 @@ public class GraphicDefinitionFrame extends JFrame {
     private JScrollPane aJScrollPane_712;
     private JScrollPane aJScrollPane_728;
     private JTextArea aJTextArea_720;
-    private JTextField aJTextField_707;
-    private JTextField aJTextField_709;
-    private JTextField aJTextField_724;
     public GraphicDefinition definition;
     GraphicDefinition graphicDefinition;
     public Model model;
@@ -155,62 +137,68 @@ public class GraphicDefinitionFrame extends JFrame {
     }
 
     public String getDefinitionAsCode(int id) {
-        String string = this.aJTextField_707.getText().replaceAll("tab/", "\t")
-                .replaceAll("id/", "" + id);
-        String string_2 = this.aJTextField_724.getText()
-                .replaceAll("tab/", "\t").replaceAll("id/", "" + id);
-        String string_4 = this.aJTextField_709.getText()
-                .replaceAll("tab/", "\t").replaceAll("id/", "" + id);
+//        String string = this.aJTextField_707.getText().replaceAll("tab/", "\t")
+//                .replaceAll("id/", "" + id);
+//        String string_2 = this.aJTextField_724.getText()
+//                .replaceAll("tab/", "\t").replaceAll("id/", "" + id);
+//        String string_4 = this.aJTextField_709.getText()
+//                .replaceAll("tab/", "\t").replaceAll("id/", "" + id);
+
+        /*
+        [graphics]
+id=2001
+inherit=678
+originalcolours=[39896, 39498, 39351]
+replacementcolours=[[255, 106, 50], [255, 106, 50], [255, 106, 50]]
+         */
+
         GraphicDefinition definition = GraphicDefinition
                 .getDefinition(GUI.cache, id, true);
         String string_2_ = "";
-        string_2_ = string_2_ + string_2 +
-                "\n";
+        string_2_ = string_2_ + "[graphics]\n";
+        string_2_ = string_2_ + "id=" + id + "\n";
         if (graphicDefinition == null) {
             graphicDefinition = GraphicDefinition.getDefinition(
                     GUI.cache, 20000, false);
         }
         if (definition.modelId != graphicDefinition.modelId) {
-            string_2_ = string_2_ + string +
-                    "anInt405 = " + definition.modelId +
-                    ";\n";
+            string_2_ = string_2_ +
+                    "model=" + definition.modelId +
+                    "\n";//missing
         }
         if (definition.animationId != graphicDefinition.animationId) {
-            string_2_ = string_2_ + string +
-                    "anInt406 = " + definition.animationId +
-                    ";\n";
-            string_2_ = string_2_ + string +
-                    "aAnimation_407 = Animation.anims[" +
-                    definition.animationId + "];\n";
+            string_2_ = string_2_ +
+                    "animation=" + definition.animationId +
+                    "\n";
         }
         if (definition.resizeX != graphicDefinition.resizeX) {
-            string_2_ = string_2_ + string +
-                    "anInt410 = " + definition.resizeX +
-                    ";\n";
+            string_2_ = string_2_ +
+                    "resizex=" + definition.resizeX +
+                    "\n";
         }
         if (definition.resizeY != graphicDefinition.resizeY) {
-            string_2_ = string_2_ + string +
-                    "anInt411 = " + definition.resizeY +
-                    ";\n";
+            string_2_ = string_2_ +
+                    "resizey=" + definition.resizeY +
+                    "\n";
         }
         if (definition.rotation != graphicDefinition.rotation) {
-            string_2_ = string_2_ + string +
-                    "anInt412 = " + definition.rotation +
-                    ";\n";
+            string_2_ = string_2_ +
+                    "rotation=" + definition.rotation +
+                    "\n";//missing
         }
         if (definition.ambient != graphicDefinition.ambient) {
-            string_2_ = string_2_ + string +
-                    "anInt413 = " + definition.ambient +
-                    ";\n";
+            string_2_ = string_2_ +
+                    "ambient=" + definition.ambient +
+                    "\n";
         }
         if (definition.contrast != graphicDefinition.contrast) {
-            string_2_ = string_2_ + string +
-                    "anInt414 = " + definition.contrast +
-                    ";\n";
+            string_2_ = string_2_ +
+                    "contrast=" + definition.contrast +
+                    "\n";
         }
         if (definition.recolorToFind != null) {
-            string_2_ = string_2_ + string +
-                    "anIntArray408 = new int[]{";
+            string_2_ = string_2_ +
+                    "originalcolours=[";
             int i_4_;
             int i_3_ = i_4_ = 0;
             while (i_3_ < definition.recolorToFind.length - 1) {
@@ -221,11 +209,11 @@ public class GraphicDefinitionFrame extends JFrame {
             }
             string_2_ = string_2_ +
                     definition.recolorToFind[definition.recolorToFind.length - 1] +
-                    "};\n";
+                    "]\n";
         }
         if (definition.recolorToReplace != null) {
-            string_2_ = string_2_ + string +
-                    "anIntArray409 = new int[]{";
+            string_2_ = string_2_ +
+                    "replacementcolours=[";
             int color;
             int i_5_ = color = 0;
             while (i_5_ < definition.recolorToReplace.length - 1) {
@@ -236,18 +224,9 @@ public class GraphicDefinitionFrame extends JFrame {
             }
             string_2_ = string_2_ +
                     definition.recolorToReplace[definition.recolorToReplace.length - 1] +
-                    "};\n";
+                    "]\n";
         }
-        return string_2_ = string_2_ +
-                string_4 + "\n";
-    }
-
-    private void method102(KeyEvent keyevent) {
-        displayDefinitionAsJavaCode();
-    }
-
-    private void method113(KeyEvent keyevent) {
-        displayDefinitionAsJavaCode();
+        return string_2_ + "\n\n";
     }
 
     private void save(ActionEvent actionevent) {
@@ -323,20 +302,14 @@ public class GraphicDefinitionFrame extends JFrame {
         packSpotAnim = new JButton();
         selectedGfxId = new JLabel();
         totalGfxs = new JLabel();
-        end = new JLabel();
         graphicLabel = new JLabel();
         saveDump = new JButton();
         aJScrollPane_712 = new JScrollPane();
         aJTextArea_720 = new JTextArea();
         dump = new JLabel();
         progessBar = new JProgressBar();
-        prefixLabel = new JLabel();
-        aJTextField_707 = new JTextField();
         aJScrollPane_728 = new JScrollPane();
         aJList_725 = new JList<Object>();
-        aJTextField_724 = new JTextField();
-        aJTextField_709 = new JTextField();
-        start = new JLabel();
         saveGfxModels = new JButton();
         aJPanel_716 = new JPanel();
         previewLabel = new JLabel();
@@ -380,8 +353,6 @@ public class GraphicDefinitionFrame extends JFrame {
         selectedGfxId.setText("Selected GFX Id:");
         totalGfxs.setFont(new Font("Tahoma", 1, 11));
         totalGfxs.setText("Total gfxs:");
-        end.setFont(new Font("Tahoma", 1, 11));
-        end.setText("End:");
         graphicLabel.setText("loading...");
         saveDump.setText("Save Dump");
         saveDump.setFocusable(false);
@@ -399,20 +370,10 @@ public class GraphicDefinitionFrame extends JFrame {
         aJTextArea_720.setRows(5);
         aJScrollPane_712.setViewportView(aJTextArea_720);
         dump.setFont(new Font("Tahoma", 1, 11));
-        dump.setText("Dump:");
+        dump.setText("Toml:");
         progessBar.setString("");
         progessBar.setStringPainted(true);
-        prefixLabel.setFont(new Font("Tahoma", 1, 11));
-        prefixLabel.setText("Var. prefix:");
-        aJTextField_707.setText("tab/tab/cache[j].");
-        aJTextField_707.addKeyListener(new KeyAdapter() {
 
-            final GraphicDefinitionFrame frame = GraphicDefinitionFrame.this;
-
-            public void keyReleased(KeyEvent keyevent) {
-                void_method301(frame, keyevent);
-            }
-        });
         aJList_725.setModel(new AbstractListModel<Object>() {
 
             String[] strings;
@@ -438,26 +399,7 @@ public class GraphicDefinitionFrame extends JFrame {
             }
         });
         aJScrollPane_728.setViewportView(aJList_725);
-        aJTextField_724.setText("tab/case id/:");
-        aJTextField_724.addKeyListener(new KeyAdapter() {
 
-            final GraphicDefinitionFrame frame = GraphicDefinitionFrame.this;
-
-            public void keyReleased(KeyEvent keyevent) {
-                method294(frame, keyevent);
-            }
-        });
-        aJTextField_709.setText("tab/break;");
-        aJTextField_709.addKeyListener(new KeyAdapter() {
-
-            final GraphicDefinitionFrame frame = GraphicDefinitionFrame.this;
-
-            public void keyReleased(KeyEvent keyevent) {
-                method291(frame, keyevent);
-            }
-        });
-        start.setFont(new Font("Tahoma", 1, 11));
-        start.setText("Start:");
         saveGfxModels.setText("Save GXF Models");
         saveGfxModels.setEnabled(false);
         saveGfxModels.setFocusable(false);
@@ -551,39 +493,18 @@ public class GraphicDefinitionFrame extends JFrame {
                                                                 .addGroup(
                                                                         layout.createParallelGroup(
                                                                                         GroupLayout.Alignment.LEADING)
-                                                                                .addGroup(
+                                                                                .addGroup(//TODO ADVO
                                                                                         layout.createSequentialGroup()
-                                                                                                .addComponent(
-                                                                                                        prefixLabel)
                                                                                                 .addPreferredGap(
                                                                                                         LayoutStyle.ComponentPlacement.RELATED)
-                                                                                                .addComponent(
-                                                                                                        aJTextField_707,
-                                                                                                        -2,
-                                                                                                        99,
-                                                                                                        -2)
                                                                                                 .addPreferredGap(
                                                                                                         LayoutStyle.ComponentPlacement.RELATED)
-                                                                                                .addComponent(
-                                                                                                        start)
                                                                                                 .addPreferredGap(
                                                                                                         LayoutStyle.ComponentPlacement.RELATED)
-                                                                                                .addComponent(
-                                                                                                        aJTextField_724,
-                                                                                                        -2,
-                                                                                                        99,
-                                                                                                        -2)
                                                                                                 .addPreferredGap(
                                                                                                         LayoutStyle.ComponentPlacement.RELATED)
-                                                                                                .addComponent(
-                                                                                                        end)
                                                                                                 .addPreferredGap(
-                                                                                                        LayoutStyle.ComponentPlacement.RELATED)
-                                                                                                .addComponent(
-                                                                                                        aJTextField_709,
-                                                                                                        -2,
-                                                                                                        99,
-                                                                                                        -2))
+                                                                                                        LayoutStyle.ComponentPlacement.RELATED))
                                                                                 .addGroup(
                                                                                         layout.createSequentialGroup()
                                                                                                 .addComponent(
@@ -728,28 +649,7 @@ public class GraphicDefinitionFrame extends JFrame {
                                                                                                         LayoutStyle.ComponentPlacement.RELATED)
                                                                                                 .addGroup(
                                                                                                         layout.createParallelGroup(
-                                                                                                                        GroupLayout.Alignment.BASELINE)
-                                                                                                                .addComponent(
-                                                                                                                        prefixLabel)
-                                                                                                                .addComponent(
-                                                                                                                        aJTextField_707,
-                                                                                                                        -2,
-                                                                                                                        -1,
-                                                                                                                        -2)
-                                                                                                                .addComponent(
-                                                                                                                        start)
-                                                                                                                .addComponent(
-                                                                                                                        aJTextField_724,
-                                                                                                                        -2,
-                                                                                                                        -1,
-                                                                                                                        -2)
-                                                                                                                .addComponent(
-                                                                                                                        end)
-                                                                                                                .addComponent(
-                                                                                                                        aJTextField_709,
-                                                                                                                        -2,
-                                                                                                                        -1,
-                                                                                                                        -2))
+                                                                                                                        GroupLayout.Alignment.BASELINE))//TODO ADVO
                                                                                                 .addGap(22,
                                                                                                         22,
                                                                                                         22)
@@ -897,10 +797,6 @@ public class GraphicDefinitionFrame extends JFrame {
     public void displayDefinitionAsJavaCode() {
         String string = getDefinitionAsCode(graphicId);
         aJTextArea_720.setText(string);
-    }
-
-    private void void_method96(KeyEvent keyevent) {
-        displayDefinitionAsJavaCode();
     }
 
 }

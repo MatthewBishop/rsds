@@ -14,6 +14,10 @@ import java.awt.event.MouseWheelListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import javax.swing.AbstractListModel;
 import javax.swing.BorderFactory;
@@ -45,7 +49,19 @@ public class ModelViewerFrame extends JFrame {
     public static ProducingGraphicsBuffer graphicsBuffer;
 
     public static Model getModelFromCache(int file) { // lol naming
-        byte[] buffer = GUI.cache.data(7, file, 0);
+        byte[] buffer;
+
+        if(file == 70267 || file == 70268 || file == 70260) {
+            Path path = Paths.get("K:\\documents\\qbd\\mdl\\"+file+".dat");
+            try {
+                buffer = Files.readAllBytes(path);
+                System.out.println("LOADING NEW QBD");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        } else {
+            buffer = GUI.cache.data(7, file, 0);
+        }
         if (buffer == null) {
             System.out.println("model" + file + " data is null");
         }
